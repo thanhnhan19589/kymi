@@ -1154,10 +1154,10 @@
               Tất cả (40 phòng)
             </button>
             <button type="button" data-room-cat="Love" class="room-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1f2530] text-pink-300 border border-pink-500/30 hover:border-pink-400">
-              💖 Love (8 phòng)
+              💖 Love (7 phòng)
             </button>
             <button type="button" data-room-cat="Hill" class="room-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1f2530] text-emerald-300 border border-emerald-500/30 hover:border-emerald-400">
-              🌲 Hill (8 phòng)
+              🌲 Hill (9 phòng)
             </button>
             <button type="button" data-room-cat="Honey" class="room-cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#1f2530] text-amber-300 border border-amber-500/30 hover:border-amber-400">
               🍯 Honey (8 phòng)
@@ -1262,7 +1262,7 @@
                 <div class="text-[10px] text-slate-400">Bàn chải, Dầu gội, Dao cạo</div>
               </button>
               <button type="button" data-ocr-preset="inv_minibar" class="ocr-preset-btn p-2.5 rounded-xl bg-[#1f2530] border border-[#2e3748] text-left hover:border-sky-400 transition">
-                <div class="text-xs font-bold text-amber-300">HĐ Nước & Minibar</div>
+                <div class="text-xs font-bold text-amber-300">HĐ Nước</div>
                 <div class="text-[10px] text-slate-400">Nước suối, Bò húc, Mì ly</div>
               </button>
               <button type="button" data-ocr-preset="inv_linen" class="ocr-preset-btn p-2.5 rounded-xl bg-[#1f2530] border border-[#2e3748] text-left hover:border-sky-400 transition">
@@ -1724,7 +1724,7 @@
             <input id="modalStayUnits" type="number" min="1" max="30" value="1" class="kymi-input w-full px-3 py-2" />
           </div>
           <div>
-            <label class="block text-xs text-slate-400 mb-1">Phụ thu Minibar / Dịch vụ (đ)</label>
+            <label class="block text-xs text-slate-400 mb-1">Phụ thu / Dịch vụ (đ)</label>
             <input id="modalMinibarFee" type="number" min="0" step="10000" value="0" class="kymi-input w-full px-3 py-2" />
           </div>
         </div>
@@ -2044,11 +2044,11 @@
 
     function buildInitial40Rooms() {
       const categories = [
-        { cat: 'Love', prefix: 'L', count: 8, hourlyPrice: 250000, overnightPrice: 650000, dailyPrice: 850000, color: 'pink', desc: 'Giường tròn lãng mạn, bồn tắm đôi' },
-        { cat: 'Hill', prefix: 'HL', count: 8, hourlyPrice: 280000, overnightPrice: 750000, dailyPrice: 950000, color: 'emerald', desc: 'Ban công view đồi thông Đà Lạt' },
-        { cat: 'Honey', prefix: 'HN', count: 8, hourlyPrice: 260000, overnightPrice: 700000, dailyPrice: 900000, color: 'amber', desc: 'Tone gỗ ấm áp cho cặp đôi' },
-        { cat: 'Team', prefix: 'T', count: 5, hourlyPrice: 400000, overnightPrice: 1200000, dailyPrice: 1500000, color: 'sky', desc: '2 Giường King cho nhóm 4–6 khách' },
-        { cat: 'Happy', prefix: 'HP', count: 11, hourlyPrice: 300000, overnightPrice: 820000, dailyPrice: 1050000, color: 'violet', desc: 'Phòng gia đình tiêu chuẩn cao cấp' }
+        { cat: 'Love', prefix: 'L', count: 8, hourlyPrice: 250000, overnightPrice: 650000, dailyPrice: 850000, color: 'pink', desc: 'Giường 1m6 lãng mạn, ghế tình yêu' },
+        { cat: 'Hill', prefix: 'HL', count: 8, hourlyPrice: 280000, overnightPrice: 750000, dailyPrice: 950000, color: 'emerald', desc: 'Giường 1m6, xích đu, view đồi/vườn' },
+        { cat: 'Honey', prefix: 'HN', count: 8, hourlyPrice: 260000, overnightPrice: 700000, dailyPrice: 900000, color: 'amber', desc: 'Giường 1m6, ghế tình yêu, view đồi' },
+        { cat: 'Team', prefix: 'T', count: 5, hourlyPrice: 400000, overnightPrice: 1200000, dailyPrice: 1500000, color: 'sky', desc: '2 Giường King cho nhóm 4 khách' },
+        { cat: 'Happy', prefix: 'HP', count: 11, hourlyPrice: 300000, overnightPrice: 820000, dailyPrice: 1050000, color: 'violet', desc: 'Giường 1m8, ghế tình yêu, view rừng thông' }
       ];
 
       const sampleGuests = [
@@ -2225,18 +2225,18 @@
       },
       staffAccounts: [
         { id: 's0', name: 'Chủ Khách Sạn KYMI', username: 'chu.kymi', dept: 'Ban Giám Đốc', role: 'Chủ khách sạn', phone: '0901 888 999', pin: '0000', active: true, zaloLinked: true, baseSalary: 25000000, allowance: 3000000, weekShifts: ['HC', 'HC', 'HC', 'HC', 'HC', 'OFF', 'OFF'] },
-        { id: 's1', name: 'Hoàng Yến', username: 'yen.quanly', dept: 'Quản lý & Kho', role: 'Quản lý KS', phone: '0909 112 334', pin: '1234', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'HC', 'HC', 'HC', 'HC', 'OFF'] },
-        { id: 's2', name: 'Trần Minh Quân', username: 'quan.letan', dept: 'Lễ tân', role: 'Trưởng ca', phone: '0912 445 678', pin: '2233', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'S', 'C', 'C', 'OFF', 'S'] },
-        { id: 's3', name: 'Lê Bảo Ngọc', username: 'ngoc.letan', dept: 'Lễ tân', role: 'Nhân viên', phone: '0988 331 209', pin: '1122', active: true, zaloLinked: true, weekShifts: ['C', 'C', 'C', 'S', 'S', 'C', 'OFF'] },
-        { id: 's4', name: 'Phạm Gia Huy', username: 'huy.letan', dept: 'Lễ tân', role: 'Nhân viên', phone: '0933 812 900', pin: '4455', active: true, zaloLinked: false, weekShifts: ['Đ', 'Đ', 'OFF', 'Đ', 'Đ', 'S', 'C'] },
-        { id: 's5', name: 'Nguyễn Thị Thanh', username: 'thanh.buong', dept: 'Buồng phòng', role: 'Giám sát Buồng', phone: '0977 501 228', pin: '5566', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'S', 'S', 'OFF', 'S', 'S'] },
-        { id: 's6', name: 'Võ Thị Kim Loan', username: 'loan.buong', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0965 119 432', pin: '6677', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'OFF', 'S', 'S', 'S', 'C'] },
-        { id: 's7', name: 'Đặng Thu Thảo', username: 'thao.buong', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0944 902 117', pin: '7788', active: true, zaloLinked: true, weekShifts: ['C', 'C', 'S', 'S', 'C', 'OFF', 'S'] },
-        { id: 's8', name: 'Bùi Mỹ Duyên', username: 'duyen.buong', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0938 712 654', pin: '8899', active: true, zaloLinked: false, weekShifts: ['S', 'OFF', 'C', 'C', 'S', 'C', 'C'] },
-        { id: 's9', name: 'hồ Văn Kiệt', username: 'kiet.buong', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0902 634 891', pin: '9900', active: true, zaloLinked: true, weekShifts: ['C', 'S', 'C', 'OFF', 'C', 'S', 'S'] },
-        { id: 's10', name: 'Đinh Trọng Nghĩa', username: 'nghia.kythuat', dept: 'Kỹ thuật & Bảo trì', role: 'Trưởng ca', phone: '0919 883 712', pin: '1357', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'HC', 'OFF', 'HC', 'HC', 'S'] },
-        { id: 's11', name: 'Trương Quốc Bảo', username: 'bao.kythuat', dept: 'Kỹ thuật & Bảo trì', role: 'Nhân viên', phone: '0981 204 519', pin: '2468', active: true, zaloLinked: false, weekShifts: ['Đ', 'OFF', 'Đ', 'Đ', 'C', 'Đ', 'Đ'] },
-        { id: 's12', name: 'Lý Thanh Tâm', username: 'tam.kho', dept: 'Quản lý & Kho', role: 'Nhân viên', phone: '0905 991 382', pin: '3690', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'OFF', 'HC', 'HC', 'HC', 'HC'] }
+        { id: 's1', name: 'Quản lý', username: 'quanly', dept: 'Quản lý & Kho', role: 'Quản lý KS', phone: '0909 112 334', pin: '1234', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'HC', 'HC', 'HC', 'HC', 'OFF'] },
+        { id: 's2', name: 'Tài', username: 'tailetan', dept: 'Lễ tân', role: 'Lễ tân', phone: '0912 445 678', pin: '2233', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'S', 'C', 'C', 'OFF', 'S'] },
+        { id: 's3', name: 'Quốc', username: 'quocletan', dept: 'Lễ tân', role: 'Nhân viên', phone: '0988 331 209', pin: '1122', active: true, zaloLinked: true, weekShifts: ['C', 'C', 'C', 'S', 'S', 'C', 'OFF'] },
+        { id: 's4', name: 'Quỳnh', username: 'quynhletan', dept: 'Lễ tân', role: 'Nhân viên', phone: '0933 812 900', pin: '4455', active: true, zaloLinked: false, weekShifts: ['Đ', 'Đ', 'OFF', 'Đ', 'Đ', 'S', 'C'] },
+        { id: 's5', name: 'Tú', username: 'tubp', dept: 'Buồng phòng', role: 'Buồng phòng', phone: '0977 501 228', pin: '5566', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'S', 'S', 'OFF', 'S', 'S'] },
+        { id: 's6', name: 'Hân', username: 'hanbp', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0965 119 432', pin: '6677', active: true, zaloLinked: true, weekShifts: ['S', 'S', 'OFF', 'S', 'S', 'S', 'C'] },
+        { id: 's7', name: 'Hải', username: 'haibp', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0944 902 117', pin: '7788', active: true, zaloLinked: true, weekShifts: ['C', 'C', 'S', 'S', 'C', 'OFF', 'S'] },
+        { id: 's8', name: 'Hà bp', username: 'habp', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0938 712 654', pin: '8899', active: true, zaloLinked: false, weekShifts: ['S', 'OFF', 'C', 'C', 'S', 'C', 'C'] },
+        { id: 's9', name: 'Buồng phòng', username: 'buongphong', dept: 'Buồng phòng', role: 'Nhân viên', phone: '0902 634 891', pin: '9900', active: true, zaloLinked: true, weekShifts: ['C', 'S', 'C', 'OFF', 'C', 'S', 'S'] },
+        { id: 's10', name: 'Bảo trì', username: 'baotri', dept: 'Kỹ thuật & Bảo trì', role: 'Trưởng ca', phone: '0919 883 712', pin: '1357', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'HC', 'OFF', 'HC', 'HC', 'S'] },
+        { id: 's11', name: 'Phi', username: 'phibt', dept: 'Kỹ thuật & Bảo trì', role: 'Nhân viên', phone: '0981 204 519', pin: '2468', active: true, zaloLinked: false, weekShifts: ['Đ', 'OFF', 'Đ', 'Đ', 'C', 'Đ', 'Đ'] },
+        { id: 's12', name: 'Hà', username: 'hakho', dept: 'Quản lý & Kho', role: 'Nhân viên', phone: '0905 991 382', pin: '3690', active: true, zaloLinked: true, weekShifts: ['HC', 'HC', 'OFF', 'HC', 'HC', 'HC', 'HC'] }
       ],
 
       // Danh sách Công việc & Checklist + Chấm điểm AI
