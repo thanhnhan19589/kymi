@@ -285,7 +285,7 @@
         <div>
           <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold">BƯỚC 2: CHẤM CÔNG VÀO CA</span>
           <h3 class="text-lg font-extrabold text-white mt-1">Chụp ảnh kiểm tra đồng phục</h3>
-          <p id="uniformCheckinStaffInfo" class="text-xs text-slate-400 mt-0.5">Nhân sự: Hoàng Yến · Quản lý KS</p>
+          <p id="uniformCheckinStaffInfo" class="text-xs text-slate-400 mt-0.5">Nhân sự: Quản lý · Quản lý KS</p>
         </div>
       </div>
 
@@ -847,7 +847,7 @@
         <div class="p-4 border-b border-[#262d3b] flex items-center justify-between">
           <div>
             <h3 class="text-base font-bold text-white">Bảng Phân Ca Tuần (09/11/2026 – 15/11/2026)</h3>
-            <p id="schedPublishStatusText" class="text-xs text-emerald-400 mt-0.5">Đã duyệt lần cuối lúc 08:30 08/11 bởi Quản lý Hoàng Yến</p>
+            <p id="schedPublishStatusText" class="text-xs text-emerald-400 mt-0.5">Đã duyệt lần cuối lúc 08:30 08/11 bởi Quản lý Quản lý</p>
           </div>
           <span class="text-xs text-slate-400">Bấm vào ô để đổi: S → C → Đ → HC → OFF</span>
         </div>
@@ -2044,8 +2044,8 @@
 
     function buildInitial40Rooms() {
       const categories = [
-        { cat: 'Love', prefix: 'L', count: 8, hourlyPrice: 250000, overnightPrice: 650000, dailyPrice: 850000, color: 'pink', desc: 'Giường 1m6 lãng mạn, ghế tình yêu' },
-        { cat: 'Hill', prefix: 'HL', count: 8, hourlyPrice: 280000, overnightPrice: 750000, dailyPrice: 950000, color: 'emerald', desc: 'Giường 1m6, xích đu, view đồi/vườn' },
+        { cat: 'Love', prefix: 'L', count: 7, hourlyPrice: 250000, overnightPrice: 650000, dailyPrice: 850000, color: 'pink', desc: 'Giường 1m6 lãng mạn, ghế tình yêu' },
+        { cat: 'Hill', prefix: 'HL', count: 9, hourlyPrice: 280000, overnightPrice: 750000, dailyPrice: 950000, color: 'emerald', desc: 'Giường 1m6, xích đu, view đồi/vườn' },
         { cat: 'Honey', prefix: 'HN', count: 8, hourlyPrice: 260000, overnightPrice: 700000, dailyPrice: 900000, color: 'amber', desc: 'Giường 1m6, ghế tình yêu, view đồi' },
         { cat: 'Team', prefix: 'T', count: 5, hourlyPrice: 400000, overnightPrice: 1200000, dailyPrice: 1500000, color: 'sky', desc: '2 Giường King cho nhóm 4 khách' },
         { cat: 'Happy', prefix: 'HP', count: 11, hourlyPrice: 300000, overnightPrice: 820000, dailyPrice: 1050000, color: 'violet', desc: 'Giường 1m8, ghế tình yêu, view rừng thông' }
@@ -2127,9 +2127,9 @@
       msgReadFilter: 'all', // 'all' | 'unread' | 'read'
       pendingCheckinUserId: null,
       maintenanceJobs: [
-        { id: 'mt1', priority: 1, date: '08/12/2026 09:15', target: 'HP503 (Happy)', content: 'Sửa van nước nóng vòi sen bị rỉ nước', staff: 'Đinh Trọng Nghĩa', note: 'Đã thay gioăng cao su mới, theo dõi thêm 24h', status: 'done' },
-        { id: 'mt2', priority: 2, date: '08/12/2026 11:00', target: 'HL202 (Hill)', content: 'Kiểm tra điều hòa kêu to khi chạy chế độ sưởi', staff: 'Trương Quốc Bảo', note: 'Cần vệ sinh lưới lọc và kiểm tra quạt dàn lạnh', status: 'in_progress' },
-        { id: 'mt3', priority: 3, date: '08/12/2026 13:30', target: 'Sảnh Lễ tân', content: 'Thay bóng đèn LED hắt trần quầy thu ngân', staff: 'Đinh Trọng Nghĩa', note: 'Dùng bóng ánh sáng vàng ấm 3000K', status: 'pending' }
+        { id: 'mt1', priority: 1, date: '08/12/2026 09:15', target: 'HP503 (Happy)', content: 'Sửa van nước nóng vòi sen bị rỉ nước', staff: 'Bảo trì', note: 'Đã thay gioăng cao su mới, theo dõi thêm 24h', status: 'done' },
+        { id: 'mt2', priority: 2, date: '08/12/2026 11:00', target: 'HL202 (Hill)', content: 'Kiểm tra điều hòa kêu to khi chạy chế độ sưởi', staff: 'Phi', note: 'Cần vệ sinh lưới lọc và kiểm tra quạt dàn lạnh', status: 'in_progress' },
+        { id: 'mt3', priority: 3, date: '08/12/2026 13:30', target: 'Sảnh Lễ tân', content: 'Thay bóng đèn LED hắt trần quầy thu ngân', staff: 'Bảo trì', note: 'Dùng bóng ánh sáng vàng ấm 3000K', status: 'pending' }
       ],
       internalMessages: [
         {
@@ -2145,13 +2145,13 @@
           time: '08:00 08/12',
           readBy: ['s0', 's1'],
           replies: [
-            { senderName: 'Hoàng Yến', text: 'Dạ em đã phổ biến cho toàn bộ các tổ Buồng phòng và Lễ tân nắm rõ ạ.', time: '08:15 08/12' }
+            { senderName: 'Quản lý', text: 'Dạ em đã phổ biến cho toàn bộ các tổ Buồng phòng và Lễ tân nắm rõ ạ.', time: '08:15 08/12' }
           ]
         },
         {
           id: 'msg2',
           senderId: 's1',
-          senderName: 'Hoàng Yến',
+          senderName: 'Quản lý',
           senderRole: 'Quản lý KS',
           scope: 'dept',
           targetDept: 'Buồng phòng',
@@ -2173,7 +2173,7 @@
           scope: 'dept',
           targetDept: 'Buồng phòng',
           targetStaffIds: [],
-          author: 'Hoàng Yến',
+          author: 'Quản lý',
           updatedAt: '08/12/2026'
         },
         {
@@ -2194,10 +2194,10 @@
       uniformLogs: [],
       journalCategoryFilter: 'all',
       managerJournalReports: [
-        { id: 'jr1', category: 'task', staff: 'Võ Thị Kim Loan', dept: 'Buồng phòng', time: '11:25 26/11', title: 'Hoàn thành dọn phòng L101 & Gửi ảnh AI', detail: 'AI đánh giá đạt 96/100 điểm · Ga giường phẳng, đủ Amenities.', reviewed: false },
-        { id: 'jr2', category: 'task', staff: 'Đặng Thu Thảo', dept: 'Buồng phòng', time: '13:20 26/11', title: 'Báo cáo setup phòng VIP HL202', detail: 'AI đánh giá 81/100 điểm · Lưu ý bổ sung thêm 1 chai nước suối.', reviewed: false },
-        { id: 'jr3', category: 'attendance', staff: 'Bùi Mỹ Duyên', dept: 'Buồng phòng', time: '14:42 26/11', title: 'Báo cáo đi trễ Ca Chiều (42 phút)', detail: 'Lý do: Quên bấm vân tay lúc vào ca · Chờ Quản lý xác nhận.', reviewed: false },
-        { id: 'jr4', category: 'inventory', staff: 'Lý Thanh Tâm', dept: 'Quản lý & Kho', time: '10:15 26/11', title: 'Nhập kho tự động qua AI OCR (HĐ #KYMI-8821)', detail: '+200 Bộ bàn chải tre, +150 Dầu gội thảo mộc.', reviewed: true }
+        { id: 'jr1', category: 'task', staff: 'Hân', dept: 'Buồng phòng', time: '11:25 26/11', title: 'Hoàn thành dọn phòng L101 & Gửi ảnh AI', detail: 'AI đánh giá đạt 96/100 điểm · Ga giường phẳng, đủ Amenities.', reviewed: false },
+        { id: 'jr2', category: 'task', staff: 'Hải', dept: 'Buồng phòng', time: '13:20 26/11', title: 'Báo cáo setup phòng VIP HL202', detail: 'AI đánh giá 81/100 điểm · Lưu ý bổ sung thêm 1 chai nước suối.', reviewed: false },
+        { id: 'jr3', category: 'attendance', staff: 'Hà bp', dept: 'Buồng phòng', time: '14:42 26/11', title: 'Báo cáo đi trễ Ca Chiều (42 phút)', detail: 'Lý do: Quên bấm vân tay lúc vào ca · Chờ Quản lý xác nhận.', reviewed: false },
+        { id: 'jr4', category: 'inventory', staff: 'Hà', dept: 'Quản lý & Kho', time: '10:15 26/11', title: 'Nhập kho tự động qua AI OCR (HĐ #KYMI-8821)', detail: '+200 Bộ bàn chải tre, +150 Dầu gội thảo mộc.', reviewed: true }
       ],
       selectedOcrPreset: 'inv_amenities',
       uploadedOcrImageDataUrl: null,
@@ -2245,7 +2245,7 @@
           id: 't1',
           title: 'Dọn phòng Checkout L101 (Hạng Love)',
           dept: 'Buồng phòng',
-          assignee: 'Võ Thị Kim Loan',
+          assignee: 'Hân',
           roomCode: 'L101',
           deadline: '11:30',
           aiScore: 96,
@@ -2263,7 +2263,7 @@
           id: 't2',
           title: 'Dọn phòng & Setup đón khách VIP HL202 (Hạng Hill)',
           dept: 'Buồng phòng',
-          assignee: 'Đặng Thu Thảo',
+          assignee: 'Hải',
           roomCode: 'HL202',
           deadline: '13:30',
           aiScore: 81,
@@ -2281,7 +2281,7 @@
           id: 't3',
           title: 'Tổng vệ sinh phòng nhóm T401 (Hạng Team - 2 giường King)',
           dept: 'Buồng phòng',
-          assignee: 'Bùi Mỹ Duyên',
+          assignee: 'Hà bp',
           roomCode: 'T401',
           deadline: '14:00',
           aiScore: 94,
@@ -2298,7 +2298,7 @@
           id: 't4',
           title: 'Kiểm tra & bàn giao ca Lễ tân sáng (Quầy sảnh chính)',
           dept: 'Lễ tân',
-          assignee: 'Trần Minh Quân',
+          assignee: 'Tài',
           roomCode: 'Sảnh Lễ Tân',
           deadline: '14:00',
           aiScore: 95,
@@ -2315,7 +2315,7 @@
           id: 't5',
           title: 'Bảo trì hệ thống nước nóng & sưởi khu phòng Happy',
           dept: 'Kỹ thuật & Bảo trì',
-          assignee: 'Đinh Trọng Nghĩa',
+          assignee: 'Bảo trì',
           roomCode: 'HP501 - HP511',
           deadline: '16:30',
           aiScore: null,
@@ -2338,7 +2338,7 @@
         {
           id: 'lv1',
           staffId: 's6',
-          staffName: 'Võ Thị Kim Loan',
+          staffName: 'Hân',
           dept: 'Buồng phòng',
           type: 'Nghỉ phép năm',
           date: '2026-11-28',
@@ -2352,7 +2352,7 @@
         {
           id: 'lv2',
           staffId: 's3',
-          staffName: 'Lê Bảo Ngọc',
+          staffName: 'Quốc',
           dept: 'Lễ tân',
           type: 'Nghỉ ốm / Khám bệnh',
           date: '2026-11-29',
@@ -2370,11 +2370,11 @@
         { id: 'bp3', staffId: 's8', type: 'penalty', amount: 100000, reason: 'Đi trễ Ca Chiều 42 phút (11/11)' }
       ],
       attendanceRecords: [
-        { id: 'at1', date: '12/11/2026 · Ca Sáng', staff: 'Võ Thị Kim Loan', dept: 'Buồng phòng', type: 'late', scheduleTime: '06:00', actualTime: '06:24', minutes: 24, note: 'Mưa lớn đường đèo Prenn', resolved: false },
-        { id: 'at2', date: '12/11/2026 · Ca Sáng', staff: 'Phạm Gia Huy', dept: 'Lễ tân', type: 'early', scheduleTime: '06:00 (Ra ca)', actualTime: '05:25', minutes: 35, note: 'Xin về sớm có việc cá nhân', resolved: true },
-        { id: 'at3', date: '11/11/2026 · Ca Chiều', staff: 'Bùi Mỹ Duyên', dept: 'Buồng phòng', type: 'late', scheduleTime: '14:00', actualTime: '14:42', minutes: 42, note: 'Quên bấm vân tay lúc vào ca', resolved: false },
-        { id: 'at4', date: '10/11/2026 · Ca Đêm', staff: 'Trương Quốc Bảo', dept: 'Kỹ thuật & Bảo trì', type: 'late', scheduleTime: '22:00', actualTime: '22:55', minutes: 55, note: 'Hỏng xe dọc đường', resolved: true },
-        { id: 'at5', date: '09/11/2026 · Hành chính', staff: 'Lý Thanh Tâm', dept: 'Quản lý & Kho', type: 'early', scheduleTime: '17:30', actualTime: '16:50', minutes: 40, note: 'Đi nhận hàng hóa đơn ngoài', resolved: true }
+        { id: 'at1', date: '12/11/2026 · Ca Sáng', staff: 'Hân', dept: 'Buồng phòng', type: 'late', scheduleTime: '06:00', actualTime: '06:24', minutes: 24, note: 'Mưa lớn đường đèo Prenn', resolved: false },
+        { id: 'at2', date: '12/11/2026 · Ca Sáng', staff: 'Quỳnh', dept: 'Lễ tân', type: 'early', scheduleTime: '06:00 (Ra ca)', actualTime: '05:25', minutes: 35, note: 'Xin về sớm có việc cá nhân', resolved: true },
+        { id: 'at3', date: '11/11/2026 · Ca Chiều', staff: 'Hà bp', dept: 'Buồng phòng', type: 'late', scheduleTime: '14:00', actualTime: '14:42', minutes: 42, note: 'Quên bấm vân tay lúc vào ca', resolved: false },
+        { id: 'at4', date: '10/11/2026 · Ca Đêm', staff: 'Phi', dept: 'Kỹ thuật & Bảo trì', type: 'late', scheduleTime: '22:00', actualTime: '22:55', minutes: 55, note: 'Hỏng xe dọc đường', resolved: true },
+        { id: 'at5', date: '09/11/2026 · Hành chính', staff: 'Hà', dept: 'Quản lý & Kho', type: 'early', scheduleTime: '17:30', actualTime: '16:50', minutes: 40, note: 'Đi nhận hàng hóa đơn ngoài', resolved: true }
       ],
 
       // Danh sách 40 phòng khách sạn
@@ -2394,9 +2394,9 @@
       ],
 
       inventoryLogs: [
-        { id: 'lg1', time: '10:15 12/11', type: 'ocr_import', title: 'Nhập tự động bằng AI OCR (HĐ #KYMI-8821)', detail: '+200 Bộ bàn chải tre, +150 Dầu gội thảo mộc', actor: 'Lý Thanh Tâm' },
-        { id: 'lg2', time: '08:30 12/11', type: 'export', title: 'Xuất vật tư cho xe đẩy Buồng phòng tầng 1-3', detail: '-40 Nước suối, -40 Bộ bàn chải, -20 Dầu gội', actor: 'Nguyễn Thị Thanh' },
-        { id: 'lg3', time: '17:10 11/11', type: 'import', title: 'Nhập bổ sung Minibar từ NPP Đà Lạt', detail: '+240 Nước suối Aquafina, +48 Lon RedBull', actor: 'Hoàng Yến' }
+        { id: 'lg1', time: '10:15 12/11', type: 'ocr_import', title: 'Nhập tự động bằng AI OCR (HĐ #KYMI-8821)', detail: '+200 Bộ bàn chải tre, +150 Dầu gội thảo mộc', actor: 'Hà' },
+        { id: 'lg2', time: '08:30 12/11', type: 'export', title: 'Xuất vật tư cho xe đẩy Buồng phòng tầng 1-3', detail: '-40 Nước suối, -40 Bộ bàn chải, -20 Dầu gội', actor: 'Tú' },
+        { id: 'lg3', time: '17:10 11/11', type: 'import', title: 'Nhập bổ sung Minibar từ NPP Đà Lạt', detail: '+240 Nước suối Aquafina, +48 Lon RedBull', actor: 'Quản lý' }
       ]
     };
 
@@ -5578,7 +5578,7 @@
         appState.attendanceRecords.unshift({
           id: 'at_' + Date.now(),
           date: '12/11/2026 · Ca Chiều',
-          staff: 'Đặng Thu Thảo',
+          staff: 'Hải',
           dept: 'Buồng phòng',
           type: 'late',
           scheduleTime: '14:00',
@@ -5729,7 +5729,7 @@
           id: 't_checkout_' + Date.now(),
           title: `Dọn phòng Checkout ${room.code} (Hạng ${room.category})`,
           dept: 'Buồng phòng',
-          assignee: 'Võ Thị Kim Loan',
+          assignee: 'Hân',
           roomCode: room.code,
           deadline: 'Ngay sau Checkout',
           aiScore: null,
