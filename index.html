@@ -10,15 +10,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #0f1216;
-      --bg-surface: #171b22;
-      --bg-elevated: #1f2530;
-      --border-line: #2a3241;
-      --accent-gold: #f59e0b;
-      --accent-emerald: #10b981;
-      --accent-sky: #38bdf8;
-      --accent-rose: #f43f5e;
-      --accent-violet: #a855f7;
+      --bg-base: #fdfbe7;
+      --bg-surface: #ffffff;
+      --bg-elevated: #f8fafc;
+      --border-line: #cbd5e1;
+      --kymi-red: #b91c1c;
+      --kymi-pink: #db2777;
+      --accent-gold: #d97706;
+      --accent-emerald: #059669;
+      --accent-sky: #0284c7;
+      --accent-rose: #e11d48;
+      --accent-violet: #7c3aed;
     }
     * {
       box-sizing: border-box;
@@ -26,66 +28,100 @@
     }
     body {
       background-color: var(--bg-base);
-      color: #f8fafc;
+      color: #1e293b;
       margin: 0;
       padding: 0;
       overflow-x: hidden;
     }
-    /* Giao diện chữ tương phản cao, dịu mắt và dễ đọc */
-    .text-white {
-      color: #f8fafc !important;
-    }
-    .text-slate-200, .text-slate-300 {
-      color: #cbd5e1 !important;
-    }
-    .text-slate-400, .text-slate-500 {
-      color: #94a3b8 !important;
-    }
-    .text-amber-400, .text-amber-300 {
-      color: #fbbf24 !important;
-    }
-    .kymi-input {
-      color: #f8fafc !important;
-    }
-    .kymi-input::placeholder {
-      color: #64748b !important;
-      opacity: 0.9;
-    }
     .kymi-card {
       background-color: var(--bg-surface);
       border: 1px solid var(--border-line);
-      border-radius: 16px;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    .kymi-red-banner {
+      background-color: #b91c1c;
+      color: #ffffff !important;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 14px;
     }
     .kymi-input {
-      background-color: #11151b;
-      border: 1px solid #2e3748;
-      border-radius: 10px;
-      color: #f8fafc;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      color: #0f172a !important;
       transition: all 0.15s ease;
+    }
+    .kymi-input::placeholder {
+      color: #94a3b8 !important;
     }
     .kymi-input:focus {
       outline: none;
-      border-color: var(--accent-gold);
-      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
+      border-color: #b91c1c;
+      box-shadow: 0 0 0 2px rgba(185, 28, 28, 0.15);
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    /* Giao diện sáng chuẩn PMS KYMI VILLA */
+    .bg-\[\#12161c\]\/95, .bg-\[\#12161c\], .bg-\[\#171b22\], .bg-\[\#181d26\], .bg-\[\#1c222b\], .bg-\[\#1b1914\] {
+      background-color: #ffffff !important;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    .bg-\[\#11151b\], .bg-\[\#1d232e\], .bg-\[\#1f2530\], .bg-\[\#252d3a\], .bg-\[\#2a3241\] {
+      background-color: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
     }
+    .bg-\[\#0c0e12\]\/98, .bg-\[\#0c0e12\]\/95 {
+      background-color: rgba(15, 23, 42, 0.65) !important;
+    }
+    .border-\[\#262d3b\], .border-\[\#283140\], .border-\[\#2a3241\], .border-\[\#2e3748\], .border-\[\#242c3a\], .border-\[\#334155\], .border-\[\#2f384a\] {
+      border-color: #cbd5e1 !important;
+    }
+    .divide-\[\#232a36\] > :not([hidden]) ~ :not([hidden]),
+    .divide-\[\#242c3a\] > :not([hidden]) ~ :not([hidden]) {
+      border-color: #e2e8f0 !important;
+    }
+    .hover\:bg-\[\#1b212b\]:hover {
+      background-color: #f8fafc !important;
+    }
+
+    /* Tương phản chữ trên nền sáng */
+    .text-white { color: #0f172a !important; }
+    .text-slate-200, .text-slate-300 { color: #1e293b !important; }
+    .text-slate-400, .text-slate-500 { color: #475569 !important; }
+    .text-amber-400, .text-amber-300 { color: #b45309 !important; }
+    .text-emerald-400, .text-emerald-300 { color: #047857 !important; }
+    .text-sky-300, .text-sky-400 { color: #0369a1 !important; }
+    .text-violet-300, .text-violet-400, .text-violet-200 { color: #6d28d9 !important; }
+    .text-rose-300, .text-rose-400, .text-rose-200 { color: #be123c !important; }
+    .text-pink-300 { color: #be185d !important; }
+
+    /* Giữ chữ trắng cho các nút và thẻ có nền màu đậm */
+    .bg-emerald-600, .bg-emerald-700, .bg-rose-600, .bg-rose-700, .bg-violet-600,
+    .bg-sky-600, .bg-red-700, .bg-pink-600, .bg-\[\#b91c1c\], .kymi-red-banner,
+    .bg-gradient-to-r.from-violet-600, .bg-gradient-to-br.from-pink-500,
+    .room-card-occupied, .room-card-hourly {
+      color: #ffffff !important;
+    }
+    .bg-emerald-600 *, .bg-rose-600 *, .bg-rose-700 *, .bg-violet-600 *,
+    .bg-sky-600 *, .bg-red-700 *, .bg-\[\#b91c1c\] *, .kymi-red-banner *,
+    .room-card-occupied *, .room-card-hourly * {
+      color: #ffffff !important;
+    }
+    .bg-amber-500, .bg-sky-500 {
+      color: #0f172a !important;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     @keyframes pulseScan {
       0%, 100% { transform: translateY(0%); opacity: 0.85; }
       50% { transform: translateY(220px); opacity: 1; }
     }
-    .scan-laser {
-      animation: pulseScan 2s infinite ease-in-out;
-    }
-    /* Chế độ Giao diện Mobile (Tối ưu cho màn hình điện thoại 430px) */
-    body.mobile-view {
-      background-color: #090b0e;
-    }
+    .scan-laser { animation: pulseScan 2s infinite ease-in-out; }
+
+    /* Chế độ Mobile & Desktop */
+    body.mobile-view { background-color: #e2e8f0; }
     body.mobile-view header,
     body.mobile-view main,
     body.mobile-view nav.fixed {
@@ -93,21 +129,11 @@
       margin-left: auto !important;
       margin-right: auto !important;
     }
-    body.mobile-view header {
-      border-left: 1px solid #262d3b;
-      border-right: 1px solid #262d3b;
-    }
     body.mobile-view main {
       padding-left: 12px !important;
       padding-right: 12px !important;
-      border-left: 1px solid #1e2430;
-      border-right: 1px solid #1e2430;
       min-height: calc(100vh - 64px);
       background-color: var(--bg-base);
-    }
-    body.mobile-view nav.fixed {
-      border-left: 1px solid #262d3b;
-      border-right: 1px solid #262d3b;
     }
     body.mobile-view .lg\:grid-cols-12,
     body.mobile-view .md\:grid-cols-4,
@@ -128,15 +154,14 @@
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
     body.mobile-view #topModuleSubtitle,
-    body.mobile-view #currentUserBadgeRole {
+    body.mobile-view #currentUserBadgeRole,
+    body.mobile-view #desktopKymiTopNav {
       display: none !important;
     }
-    body.mobile-view .sticky.top-20 {
-      position: static !important;
-    }
+    body.mobile-view .sticky.top-20 { position: static !important; }
     body.desktop-view main,
     body.desktop-view header > div {
-      max-width: 1280px !important;
+      max-width: 1320px !important;
     }
   </style>
 </head>
@@ -155,26 +180,18 @@
 
       <form id="formKymiLoginGate" class="space-y-3.5">
         <div>
-          <label for="loginGateAccountSelect" class="block text-xs font-semibold text-slate-300 mb-1">Chọn nhanh nhân sự</label>
-          <select id="loginGateAccountSelect" class="kymi-input w-full px-3.5 py-2.5 text-sm font-medium"></select>
+          <label for="loginGateUsernameInput" class="block text-xs font-semibold text-slate-300 mb-1">Tên tài khoản được cấp (Username)</label>
+          <input id="loginGateUsernameInput" type="text" autocomplete="username" placeholder="Nhập tên đăng nhập..." class="kymi-input w-full px-3.5 py-2.5 text-sm" required />
         </div>
 
         <div>
-          <label for="loginGateUsernameInput" class="block text-xs font-semibold text-slate-300 mb-1">Tên đăng nhập (Username)</label>
-          <input id="loginGateUsernameInput" type="text" placeholder="VD: yen.quanly" class="kymi-input w-full px-3.5 py-2.5 text-sm" required />
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label for="loginGatePinInput" class="block text-xs font-semibold text-slate-300">Mã PIN</label>
-            <span id="loginGatePinHint" class="text-[11px] text-slate-400">Gợi ý PIN mẫu: <strong class="text-white">1234</strong></span>
-          </div>
-          <input id="loginGatePinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Nhập mã PIN..." class="kymi-input w-full px-3.5 py-2.5 text-center text-lg tracking-widest font-bold" required />
+          <label for="loginGatePinInput" class="block text-xs font-semibold text-slate-300 mb-1">Mật khẩu / Mã PIN</label>
+          <input id="loginGatePinInput" type="password" autocomplete="current-password" maxlength="16" placeholder="Nhập mật khẩu / mã PIN..." class="kymi-input w-full px-3.5 py-2.5 text-center text-base tracking-widest font-bold" required />
         </div>
 
         <div id="loginGateErrorBox" class="hidden p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/50 text-xs text-rose-200 text-center font-medium"></div>
 
-        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition">
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg transition">
           🔐 Đăng nhập vào hệ thống
         </button>
       </form>
@@ -313,46 +330,127 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL KẾT NỐI AI VISION & OCR THỰC TẾ ==================== -->
+  <div id="modalAiConfig" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-lg kymi-card p-5 sm:p-6 space-y-4 border-violet-500/50 shadow-2xl my-auto">
+      <div class="flex items-center justify-between border-b border-[#283140] pb-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[11px] font-bold">KẾT NỐI AI THỰC TẾ</span>
+            <span id="aiModalConnBadge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">Chế độ mô phỏng</span>
+          </div>
+          <h3 class="text-base sm:text-lg font-extrabold text-white mt-1">Cấu hình API AI Chấm điểm &amp; Đọc Hoá đơn</h3>
+        </div>
+        <button id="btnCloseAiConfigModal" type="button" class="w-8 h-8 rounded-lg bg-[#1f2530] text-slate-400 hover:text-white">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-400 leading-relaxed">
+        Nhập API Key để kích hoạt <strong>AI Vision thật</strong> cho chức năng <em>Chấm điểm ảnh đồng phục, Báo cáo công việc</em> và <em>Tự động đọc ảnh hoá đơn nhập kho (OCR)</em>. Key được lưu bảo mật trên trình duyệt của bạn (hoặc dùng biến môi trường <code>GEMINI_API_KEY</code> trên Vercel).
+      </p>
+
+      <form id="formAiConfig" class="space-y-3 text-xs sm:text-sm">
+        <div>
+          <label for="aiProviderSelect" class="block text-xs font-semibold text-slate-300 mb-1">Nhà cung cấp &amp; Mô hình AI</label>
+          <select id="aiProviderSelect" class="kymi-input w-full px-3 py-2 font-semibold">
+            <option value="gemini-3.8-flash">Google Gemini 3.8 Flash (gemini-3.8-flash — Mới nhất, khuyên dùng)</option>
+            <option value="gemini-3.6-flash">Google Gemini 3.6 Flash (Thay thế 3.5 Flash)</option>
+            <option value="gemini-3.5-flash-lite">Google Gemini 3.5 Flash-Lite (Siêu nhanh &amp; tiết kiệm)</option>
+            <option value="gemini-4-neon">Google Gemini 4 Neon (Thế hệ mới nhất)</option>
+            <option value="openai">OpenAI Vision (gpt-4o-mini)</option>
+            <option value="server_proxy">Server Proxy trên Vercel (/api/ai dùng gemini-3.8-flash)</option>
+          </select>
+        </div>
+
+        <div id="aiApiKeyWrapper">
+          <div class="flex items-center justify-between mb-1">
+            <label for="aiApiKeyInput" class="block text-xs font-semibold text-slate-300">API Key của bạn</label>
+            <button id="btnToggleAiKeyVis" type="button" class="text-[11px] text-amber-400 hover:underline">Hiện / Ẩn Key</button>
+          </div>
+          <input id="aiApiKeyInput" type="password" placeholder="Dán Gemini API Key (AIza...) hoặc OpenAI Key (sk-...)" class="kymi-input w-full px-3 py-2 font-mono text-xs" />
+        </div>
+
+        <div id="aiTestResultBox" class="hidden p-3 rounded-xl text-xs"></div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#283140]">
+          <button id="btnTestAiConnection" type="button" class="px-3.5 py-2 rounded-xl bg-[#1f2530] hover:bg-[#2a3342] border border-violet-500/40 text-violet-300 font-bold text-xs transition">
+            🔌 Kiểm tra kết nối AI
+          </button>
+          <div class="flex gap-2">
+            <button id="btnDisconnectAi" type="button" class="px-3 py-2 rounded-xl bg-rose-950/60 text-rose-300 text-xs font-semibold">
+              Ngắt kết nối
+            </button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-bold text-xs">
+              💾 Lưu cấu hình AI
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
 
-  <!-- Top Header -->
-  <header class="sticky top-0 z-30 bg-[#12161c]/95 backdrop-blur border-b border-[#262d3b] px-4 py-3">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+  <!-- Top Header (Phong cách KYMI VILLA PMS) -->
+  <header class="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-3">
-        <button id="btnBrandHome" type="button" class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white font-extrabold text-xs flex items-center justify-center tracking-wider shadow-md hover:opacity-95 transition">
-          KYMI
+        <button id="btnBrandHome" type="button" class="text-left leading-none group">
+          <div class="text-lg sm:text-xl font-extrabold tracking-tight text-[#db2777]">KYMI VILLA</div>
+          <div class="text-[9px] font-bold tracking-[0.18em] text-[#be185d] uppercase">WHERE LOVE BEGINS</div>
         </button>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 id="topModuleTitle" class="text-base sm:text-lg font-bold text-white tracking-tight">Công việc & AI Đánh giá</h1>
-            <span class="hidden sm:inline-block text-[11px] px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 font-semibold">40 Phòng · Đà Lạt</span>
-          </div>
-          <p id="topModuleSubtitle" class="text-xs text-slate-400">Quản lý tiến độ, báo cáo hình ảnh & chấm điểm chất lượng tự động bằng AI</p>
+        <div class="hidden sm:block h-7 w-px bg-slate-200 mx-1"></div>
+        <div class="hidden sm:block">
+          <h1 id="topModuleTitle" class="text-sm sm:text-base font-bold text-slate-900">Công việc &amp; AI Đánh giá</h1>
+          <p id="topModuleSubtitle" class="text-[11px] text-slate-500">Quản lý tiến độ, báo cáo hình ảnh &amp; chấm điểm tự động</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 sm:gap-3">
-        <div class="hidden md:flex items-center gap-3 px-3 py-1.5 rounded-xl bg-[#181d26] border border-[#283140] text-xs">
-          <span class="text-slate-400">Công suất phòng: <strong id="headerOccupancyRate" class="text-emerald-400">45%</strong></span>
-          <span class="text-slate-600">|</span>
-          <span class="text-slate-400">Tiến độ việc: <strong id="headerTaskProgress" class="text-amber-400">62%</strong></span>
-          <span class="text-slate-600">|</span>
-          <span id="autoBackupBadge" class="text-emerald-400 font-semibold">💾 Đã sao lưu</span>
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <span id="liveKymiClock" class="hidden md:inline-block font-mono text-base font-extrabold text-[#dc2626] px-2">13:26:10</span>
+        <div class="hidden lg:flex items-center gap-2 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-xs">
+          <span class="text-slate-600">Công suất: <strong id="headerOccupancyRate" class="text-emerald-700">45%</strong></span>
+          <span class="text-slate-300">|</span>
+          <span class="text-slate-600">Việc: <strong id="headerTaskProgress" class="text-amber-700">62%</strong></span>
+          <span class="text-slate-300">|</span>
+          <span id="autoBackupBadge" class="text-emerald-700 font-semibold">💾 Đã lưu</span>
         </div>
 
-        <button id="btnToggleViewMode" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#1d232e] border border-[#334155] hover:border-amber-400 text-xs font-bold text-amber-300 transition flex items-center gap-1.5">
+        <button id="btnNavMessages" type="button" class="relative px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-sky-500 text-xs font-bold text-sky-700 transition flex items-center gap-1">
+          <span>💬</span>
+          <span class="hidden sm:inline">Thông báo</span>
+          <span id="unreadMsgBadge" class="px-1.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">2</span>
+        </button>
+        <button id="btnNavDocs" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-emerald-500 text-xs font-bold text-emerald-700 transition flex items-center gap-1">
+          <span>📚</span>
+          <span class="hidden sm:inline">Tài liệu</span>
+        </button>
+        <button id="btnToggleViewMode" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 hover:bg-amber-200 text-xs font-bold text-amber-900 transition flex items-center gap-1">
           <span id="viewModeIcon">📱</span>
           <span id="viewModeLabel" class="hidden sm:inline">Bản Mobile</span>
         </button>
-        <button id="btnOpenLoginSwitch" type="button" class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#1d232e] border border-[#2f384a] hover:border-amber-400/60 transition">
-          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
-          <span id="currentUserBadgeName" class="text-xs sm:text-sm font-semibold text-white">Hoàng Yến</span>
-          <span id="currentUserBadgeRole" class="text-[11px] text-amber-400 hidden sm:inline">(Quản lý KS)</span>
+        <button id="btnOpenLoginSwitch" type="button" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-red-600 transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="currentUserBadgeName" class="text-xs font-bold text-slate-900">Chủ KS</span>
+          <span id="currentUserBadgeRole" class="text-[11px] text-amber-700 hidden sm:inline">(Chủ khách sạn)</span>
         </button>
-        <button id="btnHeaderLogout" type="button" class="px-3 py-1.5 rounded-full bg-[#261e14] border border-amber-500/40 hover:bg-amber-500 hover:text-slate-950 text-xs font-bold text-amber-300 transition">
-          Đăng xuất
+        <button id="btnHeaderLogout" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#b91c1c] hover:bg-red-800 text-white text-xs font-bold transition">
+          Logout
         </button>
+      </div>
+    </div>
+
+    <!-- Thanh Menu Tab Ngang kiểu KYMI VILLA (Hiển thị trên Desktop) -->
+    <div id="desktopKymiTopNav" class="hidden sm:block bg-[#f8fafc] border-t border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 flex items-center gap-1 overflow-x-auto no-scrollbar py-1.5 text-xs">
+        <button type="button" data-tab="congviec" class="top-nav-btn px-3.5 py-1.5 rounded font-bold bg-[#b91c1c] text-white">Công việc &amp; Bảo trì</button>
+        <button type="button" data-tab="lichca" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-slate-700 hover:bg-slate-200">Lịch ca &amp; Công Lương</button>
+        <button type="button" data-tab="sodophong" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-slate-700 hover:bg-slate-200">Quản lý phòng (40)</button>
+        <button type="button" data-tab="kho" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-slate-700 hover:bg-slate-200">Kho tổng &amp; AI OCR</button>
+        <button type="button" data-tab="taikhoan" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-slate-700 hover:bg-slate-200">Nhân viên &amp; QTHT</button>
+        <button type="button" data-tab="thongbao" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-blue-800 hover:bg-blue-50">Giao ca &amp; Thông báo</button>
+        <button type="button" data-tab="tailieu" class="top-nav-btn px-3.5 py-1.5 rounded font-semibold text-blue-800 hover:bg-blue-50">Tài liệu &amp; Quy trình</button>
       </div>
     </div>
   </header>
@@ -364,6 +462,17 @@
     <!-- PHÂN HỆ 1: CÔNG VIỆC (Checklist, Báo cáo Ảnh, AI Đánh giá chất lượng)    -->
     <!-- ======================================================================= -->
     <section id="sec-congviec" class="space-y-5">
+      <!-- Sub-tabs: Công việc & AI | Chuyên Bảo trì & Sửa chữa -->
+      <div class="kymi-card p-2 flex flex-wrap items-center gap-2">
+        <button type="button" data-task-subview="tasks" class="task-subview-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950">
+          📋 Công việc &amp; AI Đánh giá
+        </button>
+        <button type="button" data-task-subview="maintenance" class="task-subview-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1f2530] text-slate-300 hover:text-white">
+          🛠️ Chuyên Bảo trì &amp; Thống kê Sửa chữa
+        </button>
+      </div>
+
+      <div id="tasksStandardContainer" class="space-y-5">
       <!-- KPI Row -->
       <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
         <div class="kymi-card p-4">
@@ -436,9 +545,14 @@
           <div class="kymi-card p-5 space-y-4 sticky top-20 border-violet-500/40">
             <div class="flex items-center justify-between border-b border-[#283140] pb-3">
               <div>
-                <div class="flex items-center gap-2">
-                  <span class="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-500/40 text-[11px] font-bold">KYMI AI INSPECTOR</span>
-                  <h3 class="text-base font-bold text-white">Báo cáo Ảnh & AI Đánh giá</h3>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-md bg-violet-500/20 text-violet-300 border border-violet-500/40 text-[11px] font-bold">KYMI AI INSPECTOR</span>
+                    <h3 class="text-base font-bold text-white">Báo cáo Ảnh &amp; AI Đánh giá</h3>
+                  </div>
+                  <button type="button" data-open-ai-config="1" class="px-2.5 py-1 rounded-lg bg-violet-500/20 hover:bg-violet-500/40 border border-violet-400/50 text-[11px] font-bold text-violet-200 transition">
+                    ⚙️ Kết nối AI <span class="ai-status-dot-text">(Chưa gắn Key)</span>
+                  </button>
                 </div>
                 <p id="aiPanelSelectedTaskLabel" class="text-xs text-slate-400 mt-1">Đang chọn: Dọn phòng Checkout Love 101</p>
               </div>
@@ -494,6 +608,62 @@
 
             <!-- Kết quả phân tích chi tiết của AI -->
             <div id="aiEvaluationResultBox" class="p-4 rounded-xl bg-[#11151b] border border-[#2a3241] space-y-3"></div>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- KHUNG CHUYÊN BẢO TRÌ & SỬA CHỮA -->
+      <div id="tasksMaintenanceContainer" class="space-y-5 hidden">
+        <!-- Giao việc bảo trì mới có độ ưu tiên -->
+        <div class="kymi-card p-4 sm:p-5 space-y-3 border-amber-500/40">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] font-bold">GIAO VIỆC BẢO TRÌ</span>
+              <h3 class="text-base font-bold text-white mt-1">Tạo &amp; Sắp xếp Thứ tự Việc Bảo trì / Sửa chữa</h3>
+            </div>
+          </div>
+          <form id="formAddMaintenance" class="grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs">
+            <input id="maintTargetInput" type="text" placeholder="Phòng / Khu vực (VD: HL202)" class="kymi-input px-3 py-2" required />
+            <input id="maintContentInput" type="text" placeholder="Nội dung bảo trì / sửa chữa..." class="kymi-input sm:col-span-2 px-3 py-2" required />
+            <select id="maintAssigneeSelect" class="kymi-input px-3 py-2"></select>
+            <select id="maintPrioritySelect" class="kymi-input px-3 py-2 font-bold">
+              <option value="1">🔴 Ưu tiên 1 (Khẩn cấp)</option>
+              <option value="2">🟠 Ưu tiên 2 (Cao)</option>
+              <option value="3">🟡 Ưu tiên 3 (Bình thường)</option>
+              <option value="4">🟢 Ưu tiên 4 (Định kỳ)</option>
+            </select>
+            <button type="submit" class="py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold">
+              + Giao việc bảo trì
+            </button>
+            <input id="maintNoteInput" type="text" placeholder="Ghi chú hướng dẫn cho thợ bảo trì (VD: Mang thang, thay van khóa...)" class="kymi-input sm:col-span-6 px-3 py-2" />
+          </form>
+        </div>
+
+        <!-- Bảng Thống kê toàn bộ các công việc bảo trì đã & đang thực hiện -->
+        <div class="kymi-card overflow-hidden">
+          <div class="p-4 border-b border-[#262d3b] flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-white">Thống kê Toàn bộ Lịch sử Bảo trì &amp; Sửa chữa</h3>
+              <p class="text-xs text-slate-400">Sắp xếp theo thứ tự ưu tiên để nhân viên bảo trì biết việc nào làm trước, kèm ô ghi chú trực tiếp</p>
+            </div>
+            <span id="maintTotalBadge" class="px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 text-xs font-bold">0 lượt bảo trì</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs min-w-[820px]">
+              <thead>
+                <tr class="bg-[#12161c] text-slate-400 border-b border-[#262d3b]">
+                  <th class="p-3">Thứ tự / Ưu tiên</th>
+                  <th class="p-3">Ngày bảo trì</th>
+                  <th class="p-3">Phòng / Vị trí</th>
+                  <th class="p-3">Nội dung sửa chữa / bảo trì</th>
+                  <th class="p-3">Nhân viên thực hiện</th>
+                  <th class="p-3">Ghi chú (Sửa trực tiếp)</th>
+                  <th class="p-3 text-center">Trạng thái</th>
+                </tr>
+              </thead>
+              <tbody id="maintenanceTableBody" class="divide-y divide-[#232a36]"></tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -813,7 +983,11 @@
     <!-- ======================================================================= -->
     <!-- PHÂN HỆ 3: SƠ ĐỒ 40 PHÒNG KHÁCH SẠN KYMI (Đặt phòng & Bán phòng)        -->
     <!-- ======================================================================= -->
-    <section id="sec-sodophong" class="space-y-5 hidden">
+    <section id="sec-sodophong" class="space-y-4 hidden">
+      <div class="kymi-red-banner flex flex-wrap items-center justify-between gap-2">
+        <span>Danh sách phòng KYMI VILLA (Love · Hill · Honey · Team · Happy)</span>
+        <span class="text-xs font-normal opacity-90">Bấm trực tiếp vào từng thẻ phòng để Đặt phòng / Bán phòng / Checkout</span>
+      </div>
       <!-- Thống kê nhanh 40 phòng -->
       <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
         <div class="kymi-card p-3.5">
@@ -881,6 +1055,9 @@
               <option value="cleaning">Chờ dọn</option>
             </select>
             <input id="roomSearchInput" type="text" placeholder="Tìm số phòng / tên khách..." class="kymi-input text-xs px-3 py-2 w-44" />
+            <button id="btnOwnerAddRoom" type="button" class="hidden px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
+              + Thêm phòng
+            </button>
           </div>
         </div>
       </div>
@@ -919,9 +1096,12 @@
           <div class="kymi-card p-5 space-y-4 border-sky-500/40">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <div class="flex items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[11px] font-bold">AI INVOICE OCR v2</span>
                   <span id="ocrStatusPill" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-semibold">Sẵn sàng nhận ảnh</span>
+                  <button type="button" data-open-ai-config="1" class="px-2 py-0.5 rounded-lg bg-violet-500/20 hover:bg-violet-500/40 border border-violet-400/50 text-[10px] font-bold text-violet-200 transition">
+                    ⚙️ Kết nối AI <span class="ai-status-dot-text">(Chưa gắn Key)</span>
+                  </button>
                 </div>
                 <h3 class="text-base font-bold text-white mt-1">Tự động đọc & nhập hoá đơn bằng hình ảnh</h3>
               </div>
@@ -1099,6 +1279,9 @@
             <span id="ownerBackupTimeText" class="text-amber-300 font-semibold ml-1"></span>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-open-ai-config="1" class="px-3 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-500 text-white font-bold transition">
+              🤖 Cấu hình Kết nối AI
+            </button>
             <button id="btnDownloadBackupJson" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
               ⬇️ Tải bản sao lưu (.json)
             </button>
@@ -1161,6 +1344,166 @@
       </div>
 
       <div id="accountsGridContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+
+    <!-- ======================================================================= -->
+    <!-- PHÂN HỆ 6: TIN NHẮN & THÔNG BÁO NỘI BỘ (CẤU HÌNH QUYỀN NHẮN, ĐỌC, PHẢN HỒI) -->
+    <!-- ======================================================================= -->
+    <section id="sec-thongbao" class="space-y-5 hidden">
+      <!-- Bảng Cấu hình Quyền Nhắn tin (Chỉ Chủ KS nhìn thấy) -->
+      <div id="ownerMsgPermBox" class="kymi-card p-4 space-y-3 border-amber-500/40 hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-amber-500 text-slate-950 text-[11px] font-extrabold">👑 CHỦ KS CẤU HÌNH QUYỀN NHẮN TIN</span>
+            <h3 class="text-sm sm:text-base font-bold text-white mt-1">Quy định Ai được nhắn tin / gửi thông báo cho Ai</h3>
+          </div>
+        </div>
+        <div id="msgPermMatrixList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Gửi Thông báo / Tin nhắn mới -->
+        <div class="lg:col-span-5 kymi-card p-5 space-y-3 border-sky-500/40">
+          <h3 class="text-base font-bold text-white">💬 Gửi Thông báo / Nhắn tin nội bộ</h3>
+          <div id="msgPermissionBlockedNotice" class="hidden p-3 rounded-xl bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200">
+            Tài khoản của bạn hiện chưa được Chủ khách sạn cấp quyền gửi tin nhắn/thông báo.
+          </div>
+          <form id="formSendInternalMsg" class="space-y-3 text-xs">
+            <div>
+              <label class="block text-slate-400 mb-1">Phạm vi người nhận</label>
+              <select id="msgTargetScope" class="kymi-input w-full px-3 py-2 font-semibold">
+                <option value="all">📢 Tất cả nhân viên khách sạn</option>
+                <option value="dept">👥 Theo nhóm / bộ phận</option>
+                <option value="person">👤 Cá nhân cụ thể</option>
+              </select>
+            </div>
+            <div id="msgTargetDeptWrap" class="hidden">
+              <label class="block text-slate-400 mb-1">Chọn bộ phận nhận</label>
+              <select id="msgTargetDept" class="kymi-input w-full px-3 py-2">
+                <option value="Buồng phòng">Buồng phòng</option>
+                <option value="Lễ tân">Lễ tân</option>
+                <option value="Kỹ thuật & Bảo trì">Kỹ thuật &amp; Bảo trì</option>
+                <option value="Quản lý & Kho">Quản lý &amp; Kho</option>
+              </select>
+            </div>
+            <div id="msgTargetPersonWrap" class="hidden">
+              <label class="block text-slate-400 mb-1">Chọn nhân viên nhận</label>
+              <select id="msgTargetPerson" class="kymi-input w-full px-3 py-2"></select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Loại nội dung</label>
+              <select id="msgTypeSelect" class="kymi-input w-full px-3 py-2">
+                <option value="rule">📜 Thông báo Quy định / Nội quy mới</option>
+                <option value="notice">🔔 Thông báo vận hành</option>
+                <option value="chat">💬 Tin nhắn trao đổi</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Tiêu đề</label>
+              <input id="msgTitleInput" type="text" placeholder="VD: Quy định mới về giờ Check-in & Đồng phục" class="kymi-input w-full px-3 py-2" required />
+            </div>
+            <div>
+              <label class="block text-slate-400 mb-1">Nội dung chi tiết</label>
+              <textarea id="msgBodyInput" rows="3" placeholder="Nhập nội dung thông báo hoặc tin nhắn..." class="kymi-input w-full px-3 py-2" required></textarea>
+            </div>
+            <button id="btnSubmitInternalMsg" type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm">
+              📤 Gửi Thông báo / Tin nhắn
+            </button>
+          </form>
+        </div>
+
+        <!-- Danh sách Thông báo & Tin nhắn đã nhận (Có Lọc & Thống kê Đã đọc / Chưa đọc từng tài khoản) -->
+        <div class="lg:col-span-7 kymi-card p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262d3b] pb-2">
+            <div>
+              <h3 class="text-base font-bold text-white">Hộp thư Thông báo &amp; Thống kê Đã đọc / Chưa đọc</h3>
+              <div id="msgSummaryStatsBar" class="text-[11px] text-slate-400 mt-0.5">Tổng hợp trạng thái đọc của bạn và từng thành viên nhận tin</div>
+            </div>
+            <span id="msgTotalCountLabel" class="text-xs text-sky-300 font-semibold">0 tin</span>
+          </div>
+
+          <!-- Bộ lọc tin nhắn: Tất cả | Chưa đánh dấu đã đọc | Đã đánh dấu đã đọc -->
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" data-msg-filter="all" class="msg-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#b91c1c] text-white">
+              Tất cả
+            </button>
+            <button type="button" data-msg-filter="unread" class="msg-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700">
+              ⏳ Chưa đọc / Chưa đánh dấu
+            </button>
+            <button type="button" data-msg-filter="read" class="msg-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700">
+              ✓ Đã đọc / Đã đánh dấu
+            </button>
+          </div>
+
+          <div id="internalMessagesList" class="space-y-3 max-h-[580px] overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================= -->
+    <!-- PHÂN HỆ 7: TÀI LIỆU & QUY TRÌNH LÀM VIỆC (CẤU HÌNH ĐỐI TƯỢNG XEM)      -->
+    <!-- ======================================================================= -->
+    <section id="sec-tailieu" class="space-y-5 hidden">
+      <div id="docEditorCard" class="kymi-card p-5 space-y-3 border-emerald-500/40 hidden">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">QUẢN LÝ TÀI LIỆU &amp; QUY TRÌNH</span>
+            <h3 class="text-base font-bold text-white mt-1">Đăng / Phân quyền Tài liệu Hướng dẫn</h3>
+          </div>
+        </div>
+        <form id="formCreateDocument" class="space-y-3 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            <input id="docTitleInput" type="text" placeholder="Tên quy trình / tài liệu..." class="kymi-input sm:col-span-2 px-3 py-2" required />
+            <select id="docCategorySelect" class="kymi-input px-3 py-2">
+              <option value="Quy trình Buồng phòng">Quy trình Buồng phòng</option>
+              <option value="Quy trình Lễ tân">Quy trình Lễ tân</option>
+              <option value="Nội quy &amp; An toàn">Nội quy &amp; An toàn</option>
+              <option value="Hướng dẫn Kỹ thuật">Hướng dẫn Kỹ thuật</option>
+            </select>
+          </div>
+          <textarea id="docContentInput" rows="3" placeholder="Nội dung hướng dẫn chi tiết từng bước để nhân viên nắm..." class="kymi-input w-full px-3 py-2" required></textarea>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 items-start">
+            <div>
+              <label class="block text-slate-400 mb-1">Cấu hình ai được xem tài liệu này</label>
+              <select id="docVisibilityScope" class="kymi-input w-full px-3 py-2 font-semibold">
+                <option value="all">🌐 Tất cả nhân viên</option>
+                <option value="dept">👥 Theo nhóm / bộ phận</option>
+                <option value="specific">👤 Chỉ định từng nhân viên</option>
+              </select>
+            </div>
+            <div id="docTargetDeptWrap" class="hidden">
+              <label class="block text-slate-400 mb-1">Chọn bộ phận được xem</label>
+              <select id="docTargetDept" class="kymi-input w-full px-3 py-2">
+                <option value="Buồng phòng">Buồng phòng</option>
+                <option value="Lễ tân">Lễ tân</option>
+                <option value="Kỹ thuật & Bảo trì">Kỹ thuật &amp; Bảo trì</option>
+                <option value="Quản lý & Kho">Quản lý &amp; Kho</option>
+              </select>
+            </div>
+            <div id="docTargetStaffWrap" class="hidden sm:col-span-2">
+              <label class="block text-slate-400 mb-1">Tích chọn từng nhân viên được xem</label>
+              <div id="docTargetStaffCheckboxes" class="grid grid-cols-2 sm:grid-cols-4 gap-2 p-2.5 rounded-xl bg-[#11151b] border border-[#2a3241]"></div>
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">
+              📚 Đăng tài liệu
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="kymi-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#262d3b] pb-2">
+          <div>
+            <h3 class="text-base font-bold text-white">Thư viện Tài liệu &amp; Quy trình làm việc KYMI</h3>
+            <p class="text-xs text-slate-400">Hiển thị các quy trình, nội quy và hướng dẫn mà bạn được cấp quyền xem</p>
+          </div>
+          <span id="docVisibleCountBadge" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">0 tài liệu</span>
+        </div>
+        <div id="documentsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
     </section>
 
   </main>
@@ -1229,6 +1572,36 @@
           <span id="modalCalculatedTotal" class="text-lg font-extrabold text-amber-400">650.000đ</span>
         </div>
 
+        <!-- Khu vực Chủ Khách sạn chỉnh sửa Mã/Tên phòng, Hạng phòng & Xóa phòng -->
+        <div id="ownerRoomEditBox" class="hidden p-3 rounded-xl bg-[#1b1914] border border-amber-500/40 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-amber-400">👑 CHỦ KS: CHỈNH TÊN / MÃ PHÒNG &amp; XÓA PHÒNG</span>
+            <button id="btnOwnerDeleteRoom" type="button" class="px-2.5 py-1 rounded bg-rose-700 hover:bg-rose-600 text-white text-[11px] font-bold">
+              🗑️ Xóa phòng này
+            </button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Mã / Tên phòng</label>
+              <input id="ownerEditRoomCode" type="text" class="kymi-input w-full px-2.5 py-1.5 text-xs font-bold" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Hạng phòng</label>
+              <select id="ownerEditRoomCat" class="kymi-input w-full px-2 py-1.5 text-xs">
+                <option value="Love">Love</option>
+                <option value="Hill">Hill</option>
+                <option value="Honey">Honey</option>
+                <option value="Team">Team</option>
+                <option value="Happy">Happy</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-0.5">Mô tả phòng</label>
+              <input id="ownerEditRoomDesc" type="text" class="kymi-input w-full px-2.5 py-1.5 text-xs" />
+            </div>
+          </div>
+        </div>
+
         <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#283140]">
           <button id="btnQuickCheckoutRoom" type="button" class="px-3.5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs">
             💳 Trả phòng (Checkout & Thu tiền)
@@ -1249,6 +1622,56 @@
   <!-- ========================================================================= -->
   <!-- MODAL 2: GIAO CÔNG VIỆC MỚI                                               -->
   <!-- ========================================================================= -->
+
+  <!-- ==================== MODAL CHỦ KS THÊM PHÒNG MỚI ==================== -->
+  <div id="modalAddNewRoom" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="w-full max-w-md kymi-card p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-[#283140] pb-3">
+        <h3 class="text-base font-bold text-white">👑 Thêm phòng mới vào Sơ đồ</h3>
+        <button id="btnCloseAddRoomModal" type="button" class="w-8 h-8 rounded-lg bg-[#1f2530] text-slate-400 hover:text-white">✕</button>
+      </div>
+      <form id="formAddNewRoom" class="space-y-3 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-slate-400 mb-1">Mã / Tên phòng</label>
+            <input id="newRoomCodeInput" type="text" placeholder="VD: L109 hoặc VIP-01" class="kymi-input w-full px-3 py-2 font-bold" required />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Hạng phòng</label>
+            <select id="newRoomCatSelect" class="kymi-input w-full px-3 py-2">
+              <option value="Love">Love</option>
+              <option value="Hill">Hill</option>
+              <option value="Honey">Honey</option>
+              <option value="Team">Team</option>
+              <option value="Happy">Happy</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-slate-400 mb-1">Giá giờ (2h)</label>
+            <input id="newRoomHourlyInput" type="number" value="250000" step="10000" class="kymi-input w-full px-2.5 py-2" required />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Qua đêm</label>
+            <input id="newRoomOvernightInput" type="number" value="650000" step="10000" class="kymi-input w-full px-2.5 py-2" required />
+          </div>
+          <div>
+            <label class="block text-slate-400 mb-1">Theo ngày</label>
+            <input id="newRoomDailyInput" type="number" value="850000" step="10000" class="kymi-input w-full px-2.5 py-2" required />
+          </div>
+        </div>
+        <div>
+          <label class="block text-slate-400 mb-1">Mô tả tiện nghi phòng</label>
+          <input id="newRoomDescInput" type="text" placeholder="VD: View đồi thông, bồn tắm đôi" class="kymi-input w-full px-3 py-2" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold">+ Thêm vào sơ đồ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modalCreateTask" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="w-full max-w-md kymi-card p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[#283140] pb-3">
@@ -1273,6 +1696,15 @@
             <label class="block text-xs text-slate-400 mb-1">Nhân sự phụ trách</label>
             <select id="newTaskAssignee" class="kymi-input w-full px-3 py-2"></select>
           </div>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Chu kỳ lặp lại công việc</label>
+          <select id="newTaskRecurrence" class="kymi-input w-full px-3 py-2 font-semibold text-amber-300">
+            <option value="none">Không lặp lại (Giao 1 lần)</option>
+            <option value="daily">🔁 Lặp lại Hàng ngày</option>
+            <option value="weekly">🔁 Lặp lại Hàng tuần</option>
+            <option value="monthly">🔁 Lặp lại Hàng tháng</option>
+          </select>
         </div>
         <div>
           <label class="block text-xs text-slate-400 mb-1">Các mục Checklist (mỗi mục cách nhau dấu phẩy)</label>
@@ -1492,8 +1924,73 @@
       roomStateFilter: 'all',
       editingRoomId: null,
 
-      loggedInUserId: 's1',
+      loggedInUserId: 's0',
+      editingAccountId: null,
+      taskSubView: 'tasks',
+      msgReadFilter: 'all', // 'all' | 'unread' | 'read'
       pendingCheckinUserId: null,
+      maintenanceJobs: [
+        { id: 'mt1', priority: 1, date: '08/12/2026 09:15', target: 'HP503 (Happy)', content: 'Sửa van nước nóng vòi sen bị rỉ nước', staff: 'Đinh Trọng Nghĩa', note: 'Đã thay gioăng cao su mới, theo dõi thêm 24h', status: 'done' },
+        { id: 'mt2', priority: 2, date: '08/12/2026 11:00', target: 'HL202 (Hill)', content: 'Kiểm tra điều hòa kêu to khi chạy chế độ sưởi', staff: 'Trương Quốc Bảo', note: 'Cần vệ sinh lưới lọc và kiểm tra quạt dàn lạnh', status: 'in_progress' },
+        { id: 'mt3', priority: 3, date: '08/12/2026 13:30', target: 'Sảnh Lễ tân', content: 'Thay bóng đèn LED hắt trần quầy thu ngân', staff: 'Đinh Trọng Nghĩa', note: 'Dùng bóng ánh sáng vàng ấm 3000K', status: 'pending' }
+      ],
+      internalMessages: [
+        {
+          id: 'msg1',
+          senderId: 's0',
+          senderName: 'Chủ Khách Sạn KYMI',
+          senderRole: 'Chủ khách sạn',
+          scope: 'all',
+          targetLabel: 'Tất cả nhân viên',
+          type: 'rule',
+          title: 'Quy định đồng phục & Chấm công đầu ca mới',
+          body: 'Từ tuần này tất cả nhân viên khi đăng nhập hệ thống phải chấm công và chụp ảnh đồng phục để AI kiểm tra trước khi vào ca.',
+          time: '08:00 08/12',
+          readBy: ['s0', 's1'],
+          replies: [
+            { senderName: 'Hoàng Yến', text: 'Dạ em đã phổ biến cho toàn bộ các tổ Buồng phòng và Lễ tân nắm rõ ạ.', time: '08:15 08/12' }
+          ]
+        },
+        {
+          id: 'msg2',
+          senderId: 's1',
+          senderName: 'Hoàng Yến',
+          senderRole: 'Quản lý KS',
+          scope: 'dept',
+          targetDept: 'Buồng phòng',
+          targetLabel: 'Nhóm: Buồng phòng',
+          type: 'notice',
+          title: 'Lưu ý setup hoa và nến cho hạng phòng Love cuối tuần',
+          body: 'Cuối tuần 8 phòng hạng Love đã kín lịch, các bạn nhớ kiểm tra kỹ bồn tắm sục và tinh dầu trước 13:30.',
+          time: '10:30 08/12',
+          readBy: ['s1'],
+          replies: []
+        }
+      ],
+      hotelDocuments: [
+        {
+          id: 'doc1',
+          title: 'Quy trình Dọn phòng Checkout chuẩn 5★ KYMI (40 Phòng)',
+          category: 'Quy trình Buồng phòng',
+          content: '1. Mở cửa thông gió 5 phút. 2. Thu gom đồ vải bẩn và kiểm tra Minibar báo Lễ tân. 3. Thay ga gối phẳng, khử trùng bồn tắm. 4. Xông tinh dầu thông đỏ, chụp ảnh gửi AI Inspector chấm >= 90 điểm.',
+          scope: 'dept',
+          targetDept: 'Buồng phòng',
+          targetStaffIds: [],
+          author: 'Hoàng Yến',
+          updatedAt: '08/12/2026'
+        },
+        {
+          id: 'doc2',
+          title: 'Nội quy Chung & Quy trình Chấm công - Xin nghỉ phép',
+          category: 'Nội quy & An toàn',
+          content: 'Nhân viên đi làm đúng giờ ca (Sáng 06:00, Chiều 14:00, Đêm 22:00). Đăng nhập phần mềm chấm công và gửi ảnh đồng phục. Nếu xin nghỉ phép phải gửi đơn kèm ảnh bàn giao trên app trước 24h.',
+          scope: 'all',
+          targetDept: '',
+          targetStaffIds: [],
+          author: 'Chủ Khách Sạn KYMI',
+          updatedAt: '01/12/2026'
+        }
+      ],
       checkinClockedDone: false,
       checkinUniformPhotoUrl: null,
       editingPermStaffId: null,
@@ -1779,7 +2276,7 @@
         }
       }
       appState.activeTab = tabKey;
-      const allTabs = ['congviec', 'lichca', 'sodophong', 'kho', 'taikhoan'];
+      const allTabs = ['congviec', 'lichca', 'sodophong', 'kho', 'taikhoan', 'thongbao', 'tailieu'];
       const headerInfo = {
         congviec: {
           title: 'Công việc & AI Đánh giá',
@@ -1800,6 +2297,14 @@
         taikhoan: {
           title: 'Quản lý Tài khoản Nhân sự',
           sub: 'Danh sách toàn bộ tài khoản nhân viên khách sạn, phân quyền, mã PIN & liên kết Zalo OA'
+        },
+        thongbao: {
+          title: 'Tin nhắn & Thông báo Nội bộ',
+          sub: 'Gửi quy định, thông báo theo nhóm/cá nhân, đánh dấu đã đọc, phản hồi & phân quyền nhắn tin'
+        },
+        tailieu: {
+          title: 'Tài liệu & Quy trình Làm việc',
+          sub: 'Hướng dẫn nghiệp vụ, nội quy khách sạn và cấu hình phạm vi nhân sự được phép xem'
         }
       };
 
@@ -1813,8 +2318,16 @@
 
       document.querySelectorAll('.bottom-nav-btn').forEach(btn => {
         const active = btn.getAttribute('data-tab') === tabKey;
-        btn.classList.toggle('text-amber-400', active);
+        btn.classList.toggle('text-[#b91c1c]', active);
+        btn.classList.toggle('text-amber-400', false);
         btn.classList.toggle('text-slate-400', !active);
+      });
+      document.querySelectorAll('.top-nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-tab') === tabKey;
+        btn.classList.toggle('bg-[#b91c1c]', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('font-bold', active);
+        btn.classList.toggle('text-slate-700', !active);
       });
 
       renderAll();
@@ -1883,6 +2396,7 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <span class="px-2 py-0.5 rounded text-[11px] font-bold bg-[#252d3a] text-amber-400">${task.dept}</span>
                   <span class="text-xs text-slate-400">📍 ${task.roomCode} · Hạn ${task.deadline}</span>
+                  ${task.recurrence && task.recurrence !== 'none' ? `<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 text-[10px] font-bold">🔁 ${task.recurrence === 'daily' ? 'Hàng ngày' : task.recurrence === 'weekly' ? 'Hàng tuần' : 'Hàng tháng'}</span>` : ''}
                 </div>
                 <h4 class="text-sm sm:text-base font-bold text-white mt-1">${task.title}</h4>
                 <div class="text-xs text-slate-400 mt-0.5">Nhân viên: <strong class="text-slate-200">${task.assignee}</strong></div>
@@ -2340,7 +2854,12 @@
       const occ = appState.rooms.filter(r => r.status === 'occupied').length;
       const resv = appState.rooms.filter(r => r.status === 'reserved').length;
       const clean = appState.rooms.filter(r => r.status === 'cleaning').length;
-      const occRate = Math.round(((occ + resv) / 40) * 100);
+      const totalRoomsCnt = Math.max(1, appState.rooms.length);
+      const occRate = Math.round(((occ + resv) / totalRoomsCnt) * 100);
+      const curAccForRoom = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isOwnerRoom = curAccForRoom && curAccForRoom.role === 'Chủ khách sạn';
+      const addRoomBtn = document.getElementById('btnOwnerAddRoom');
+      if (addRoomBtn) addRoomBtn.classList.toggle('hidden', !isOwnerRoom);
 
       document.getElementById('roomStatAvailable').textContent = avail;
       document.getElementById('roomStatOccupied').textContent = occ;
@@ -2362,67 +2881,56 @@
         return true;
       });
 
-      const statusStyles = {
-        available: {
-          card: 'bg-[#14261f] border-emerald-500/40 hover:border-emerald-400',
-          badge: 'bg-emerald-500/20 text-emerald-300',
-          label: 'Trống sạch'
-        },
-        occupied: {
-          card: 'bg-[#2b161b] border-rose-500/50 hover:border-rose-400',
-          badge: 'bg-rose-500/20 text-rose-300',
-          label: 'Đang có khách'
-        },
-        reserved: {
-          card: 'bg-[#142233] border-sky-500/50 hover:border-sky-400',
-          badge: 'bg-sky-500/20 text-sky-300',
-          label: 'Đã đặt trước'
-        },
-        cleaning: {
-          card: 'bg-[#2b2212] border-amber-500/50 hover:border-amber-400',
-          badge: 'bg-amber-500/20 text-amber-300',
-          label: 'Chờ dọn'
-        }
-      };
-
-      const catTagColors = {
-        Love: 'text-pink-300',
-        Hill: 'text-emerald-300',
-        Honey: 'text-amber-300',
-        Team: 'text-sky-300',
-        Happy: 'text-violet-300'
-      };
-
       const gridEl = document.getElementById('hotelRoomsGrid');
       syncStateToDatabase();
       gridEl.innerHTML = filteredRooms.map(room => {
-        const st = statusStyles[room.status] || statusStyles.available;
+        const isHourly = room.status === 'occupied' && room.guest && room.guest.stayType.includes('giờ');
+        let cardCls = 'bg-white border-slate-300 text-slate-900 hover:border-red-600';
+        let leftStrip = '';
+        let badgeHtml = '<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[10px] font-bold">Trống</span>';
+
+        if (isHourly) {
+          cardCls = 'room-card-hourly bg-[#ec4899] border-[#be185d] text-white';
+          leftStrip = '<span class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#b91c1c] rounded-l"></span>';
+          badgeHtml = '<span class="px-1.5 py-0.5 rounded bg-black/20 text-white text-[10px] font-bold">Ở giờ</span>';
+        } else if (room.status === 'occupied') {
+          cardCls = 'room-card-occupied bg-[#b8732a] border-[#92400e] text-white';
+          leftStrip = '<span class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#b91c1c] rounded-l"></span>';
+          badgeHtml = '<span class="px-1.5 py-0.5 rounded bg-black/20 text-white text-[10px] font-bold">🔑 Đang ở</span>';
+        } else if (room.status === 'reserved') {
+          cardCls = 'bg-[#60a5fa] border-[#2563eb] text-slate-950';
+          leftStrip = '<span class="absolute left-0 top-0 bottom-0 w-1.5 bg-[#1d4ed8] rounded-l"></span>';
+          badgeHtml = '<span class="px-1.5 py-0.5 rounded bg-white/60 text-slate-900 text-[10px] font-bold">Đã đặt</span>';
+        } else if (room.status === 'cleaning') {
+          cardCls = 'bg-[#fef08a] border-[#eab308] text-amber-950';
+          badgeHtml = '<span class="px-1.5 py-0.5 rounded bg-amber-400/50 text-amber-950 text-[10px] font-bold">🧹 Chờ dọn</span>';
+        }
+
         const guestLine = room.guest
-          ? `<div class="text-[11px] font-semibold text-white truncate mt-1.5">👤 ${room.guest.name}</div>
-             <div class="text-[10px] text-slate-300">${room.guest.stayType} (${room.guest.units})</div>`
-          : `<div class="text-[11px] text-slate-400 mt-1.5">${formatVND(room.overnightPrice)} / đêm</div>
-             <div class="text-[10px] text-slate-500">${formatVND(room.hourlyPrice)} / 2h</div>`;
+          ? `<div class="text-[11px] font-bold truncate mt-1">👤 ${room.guest.name}</div>
+             <div class="text-[10px] opacity-90">${room.guest.stayType} (${room.guest.units})</div>`
+          : `<div class="text-[11px] font-semibold opacity-80 mt-1">${formatVND(room.overnightPrice)}/đêm</div>
+             <div class="text-[10px] opacity-70">${formatVND(room.hourlyPrice)}/2h</div>`;
 
         return `
           <button
             type="button"
             data-room-id="${room.id}"
-            class="p-3 rounded-2xl border text-left transition flex flex-col justify-between min-h-[118px] shadow-sm ${st.card}"
+            class="relative pl-3 pr-2.5 py-2.5 rounded-lg border text-left transition flex flex-col justify-between min-h-[108px] shadow-sm ${cardCls}"
           >
+            ${leftStrip}
             <div class="w-full flex items-center justify-between gap-1">
-              <span class="text-sm font-extrabold text-white">${room.code}</span>
-              <span class="text-[10px] font-bold ${catTagColors[room.category]}">${room.category}</span>
+              <span class="text-sm font-extrabold">${room.code}</span>
+              <span class="text-[10px] font-bold opacity-85">${room.category}</span>
             </div>
 
             <div class="my-1">
-              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-bold ${st.badge}">
-                ${st.label}
-              </span>
+              ${badgeHtml}
               ${guestLine}
             </div>
 
-            <div class="text-[10px] text-amber-400/90 font-semibold pt-1 border-t border-white/10 w-full flex justify-between">
-              <span>${room.status === 'available' ? 'Bán / Đặt phòng' : 'Chi tiết / Trả'}</span>
+            <div class="text-[10px] font-bold pt-1 border-t border-black/10 w-full flex justify-between opacity-90">
+              <span>${room.status === 'available' ? 'Đặt / Bán' : 'Chi tiết'}</span>
               <span>→</span>
             </div>
           </button>
@@ -2829,11 +3337,16 @@
           </div>
 
           <div class="flex flex-wrap items-center justify-between gap-1.5 pt-1 border-t border-[#242c3a]">
-            <button type="button" data-config-perm="${acc.id}" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold text-xs transition">
-              🛡️ Quyền thao tác
-            </button>
-            <div class="flex items-center gap-1.5">
-              <button type="button" data-switch-user="${acc.id}" class="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-semibold text-xs transition">
+            <div class="flex items-center gap-1">
+              <button type="button" data-config-perm="${acc.id}" class="px-2 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500 text-sky-300 hover:text-slate-950 font-bold text-xs transition">
+                🛡️ Quyền
+              </button>
+              <button type="button" data-edit-account="${acc.id}" class="px-2 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500 text-emerald-300 hover:text-slate-950 font-bold text-xs transition">
+                ✏️ Sửa TT
+              </button>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-switch-user="${acc.id}" class="px-2 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-slate-950 font-semibold text-xs transition">
                 Đổi phiên
               </button>
               <button type="button" data-reset-pin="${acc.id}" class="px-2 py-1.5 rounded-lg bg-[#1f2530] hover:bg-[#2a3241] text-xs text-slate-300">
@@ -2870,6 +3383,9 @@
         inventoryLogs: appState.inventoryLogs,
         uniformLogs: appState.uniformLogs,
         managerJournalReports: appState.managerJournalReports,
+        maintenanceJobs: appState.maintenanceJobs,
+        internalMessages: appState.internalMessages,
+        hotelDocuments: appState.hotelDocuments,
         totalRevenue: appState.totalRevenue,
         ocrInvoiceCounter: appState.ocrInvoiceCounter,
         loggedInUserId: appState.loggedInUserId
@@ -2967,12 +3483,425 @@
       } catch (err) {}
     }
 
+
+    // =========================================================================
+    // KẾT NỐI AI VISION & OCR THỰC TẾ (GEMINI / OPENAI / VERCEL /api/ai)
+    // =========================================================================
+    const KYMI_AI_CFG_KEY = 'kymi_hotel_ai_config_v1';
+    const aiConfig = {
+      provider: 'gemini-3.8-flash',
+      apiKey: ''
+    };
+
+    function loadAiConfig() {
+      try {
+        const raw = localStorage.getItem(KYMI_AI_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.provider) aiConfig.provider = parsed.provider === 'gemini' ? 'gemini-3.8-flash' : parsed.provider;
+          if (parsed.apiKey) aiConfig.apiKey = parsed.apiKey;
+        }
+      } catch (e) {}
+      updateAiStatusIndicators();
+    }
+
+    function saveAiConfig() {
+      try {
+        localStorage.setItem(KYMI_AI_CFG_KEY, JSON.stringify(aiConfig));
+      } catch (e) {}
+      updateAiStatusIndicators();
+    }
+
+    function isRealAiReady() {
+      return aiConfig.provider === 'server_proxy' || Boolean(aiConfig.apiKey && aiConfig.apiKey.trim().length > 8);
+    }
+
+    function updateAiStatusIndicators() {
+      const ready = isRealAiReady();
+      const label = ready
+        ? (aiConfig.provider === 'openai' ? '(OpenAI Thật)' : aiConfig.provider === 'server_proxy' ? '(Vercel Gemini 3.8)' : `(${aiConfig.provider})`)
+        : '(Chưa gắn Key)';
+      document.querySelectorAll('.ai-status-dot-text').forEach(el => {
+        el.textContent = label;
+      });
+      const modalBadge = document.getElementById('aiModalConnBadge');
+      if (modalBadge) {
+        modalBadge.textContent = ready ? `🟢 Đã kết nối ${label}` : '🟡 Chế độ mô phỏng';
+        modalBadge.className = ready
+          ? 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold'
+          : 'px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold';
+      }
+    }
+
+    // Chuyển bất kỳ DataURL (kể cả SVG) hoặc DOM element sang PNG Base64 để gửi cho AI Vision
+    async function ensurePngBase64(dataUrl) {
+      if (dataUrl && dataUrl.startsWith('data:image/png;base64,')) {
+        return { mime: 'image/png', base64: dataUrl.split(',')[1], dataUrl };
+      }
+      if (dataUrl && (dataUrl.startsWith('data:image/jpeg;base64,') || dataUrl.startsWith('data:image/webp;base64,'))) {
+        const mime = dataUrl.substring(5, dataUrl.indexOf(';'));
+        return { mime, base64: dataUrl.split(',')[1], dataUrl };
+      }
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          canvas.width = img.width || 640;
+          canvas.height = img.height || 360;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const pngUrl = canvas.toDataURL('image/png');
+          resolve({ mime: 'image/png', base64: pngUrl.split(',')[1], dataUrl: pngUrl });
+        };
+        img.onerror = reject;
+        img.src = dataUrl;
+      });
+    }
+
+    function svgElementToDataUrl(svgEl) {
+      if (!svgEl) return null;
+      const xml = new XMLSerializer().serializeToString(svgEl);
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(xml);
+    }
+
+    async function callRealAiVision(promptText, imageDataUrl) {
+      const imgObj = await ensurePngBase64(imageDataUrl);
+
+      if (aiConfig.provider === 'server_proxy') {
+        const res = await fetch('/api/ai', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: promptText, mimeType: imgObj.mime, imageBase64: imgObj.base64 })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || 'Lỗi Server Proxy /api/ai');
+        return data.result;
+      }
+
+      if (aiConfig.provider.startsWith('gemini-')) {
+        const modelId = aiConfig.provider;
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${encodeURIComponent(aiConfig.apiKey.trim())}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{
+              parts: [
+                { text: promptText },
+                { inline_data: { mime_type: imgObj.mime, data: imgObj.base64 } }
+              ]
+            }],
+            generationConfig: { responseMimeType: 'application/json' }
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error?.message || 'Lỗi gọi Gemini API');
+        const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '{}';
+        return JSON.parse(rawText);
+      }
+
+      if (aiConfig.provider === 'openai') {
+        const res = await fetch('https://api.openai.com/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${aiConfig.apiKey.trim()}`
+          },
+          body: JSON.stringify({
+            model: 'gpt-4o-mini',
+            response_format: { type: 'json_object' },
+            messages: [{
+              role: 'user',
+              content: [
+                { type: 'text', text: promptText },
+                { type: 'image_url', image_url: { url: imgObj.dataUrl } }
+              ]
+            }]
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error?.message || 'Lỗi gọi OpenAI API');
+        const rawText = data.choices?.[0]?.message?.content || '{}';
+        return JSON.parse(rawText);
+      }
+
+      throw new Error('Nhà cung cấp AI không hợp lệ');
+    }
+
+
+    // =========================================================================
+    // RENDER CHUYÊN BẢO TRÌ, TIN NHẮN NỘI BỘ & TÀI LIỆU QUY TRÌNH
+    // =========================================================================
+    function getMsgPermission(acc) {
+      if (!acc) return { canAll: false, canDept: false, canPerson: false };
+      if (acc.msgPermissions) return acc.msgPermissions;
+      if (acc.role === 'Chủ khách sạn' || acc.role === 'Quản lý KS') {
+        acc.msgPermissions = { canAll: true, canDept: true, canPerson: true };
+      } else {
+        acc.msgPermissions = { canAll: false, canDept: true, canPerson: true };
+      }
+      return acc.msgPermissions;
+    }
+
+    function renderMaintenanceModule() {
+      const sel = document.getElementById('maintAssigneeSelect');
+      if (sel && sel.options.length !== appState.staffAccounts.length) {
+        sel.innerHTML = appState.staffAccounts.map(a => `<option value="${a.name}">${a.name} (${a.dept})</option>`).join('');
+      }
+      const tbody = document.getElementById('maintenanceTableBody');
+      const badge = document.getElementById('maintTotalBadge');
+      if (!tbody) return;
+      const sorted = [...appState.maintenanceJobs].sort((a, b) => (a.priority || 3) - (b.priority || 3));
+      if (badge) badge.textContent = `${sorted.length} lượt bảo trì`;
+
+      const prioMap = {
+        1: '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold">🔴 1. Khẩn cấp</span>',
+        2: '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-bold">🟠 2. Cao</span>',
+        3: '<span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 font-bold">🟡 3. Bình thường</span>',
+        4: '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">🟢 4. Định kỳ</span>'
+      };
+
+      tbody.innerHTML = sorted.map(job => `
+        <tr class="hover:bg-[#1b212b]">
+          <td class="p-3">${prioMap[job.priority] || prioMap[3]}</td>
+          <td class="p-3 text-slate-300">${job.date}</td>
+          <td class="p-3 font-bold text-white">${job.target}</td>
+          <td class="p-3 text-slate-200">${job.content}</td>
+          <td class="p-3 font-semibold text-amber-300">${job.staff}</td>
+          <td class="p-3">
+            <input type="text" data-maint-note="${job.id}" value="${job.note || ''}" placeholder="Nhập ghi chú..." class="kymi-input w-48 px-2 py-1 text-xs" />
+          </td>
+          <td class="p-3 text-center">
+            <button type="button" data-maint-toggle="${job.id}" class="px-2.5 py-1 rounded-lg font-bold text-[11px] ${
+              job.status === 'done' ? 'bg-emerald-950 text-emerald-300 border border-emerald-700/50' :
+              job.status === 'in_progress' ? 'bg-amber-950 text-amber-300 border border-amber-700/50' :
+              'bg-slate-800 text-slate-300'
+            }">
+              ${job.status === 'done' ? '✓ Hoàn thành' : job.status === 'in_progress' ? '🔧 Đang sửa' : '⏳ Chờ làm'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMessagesModule() {
+      const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId) || appState.staffAccounts[0];
+      const isOwner = curAcc && curAcc.role === 'Chủ khách sạn';
+
+      // Cập nhật badge tin chưa đọc
+      const visibleMsgs = appState.internalMessages.filter(m => {
+        if (isOwner || curAcc.role === 'Quản lý KS' || m.senderId === curAcc.id) return true;
+        if (m.scope === 'all') return true;
+        if (m.scope === 'dept' && m.targetDept === curAcc.dept) return true;
+        if (m.scope === 'person' && m.targetStaffId === curAcc.id) return true;
+        return false;
+      });
+      const unreadCount = visibleMsgs.filter(m => !(m.readBy || []).includes(curAcc.id)).length;
+      const unreadBadge = document.getElementById('unreadMsgBadge');
+      if (unreadBadge) {
+        unreadBadge.textContent = unreadCount;
+        unreadBadge.classList.toggle('hidden', unreadCount === 0);
+      }
+
+      // Quyền nhắn tin cho Chủ KS cấu hình
+      const ownerPermBox = document.getElementById('ownerMsgPermBox');
+      if (ownerPermBox) ownerPermBox.classList.toggle('hidden', !isOwner);
+      const permMatrix = document.getElementById('msgPermMatrixList');
+      if (permMatrix && isOwner) {
+        permMatrix.innerHTML = appState.staffAccounts.map(acc => {
+          const mp = getMsgPermission(acc);
+          return `
+            <div class="p-3 rounded-xl bg-[#11151b] border border-[#2a3241] space-y-2">
+              <div class="font-bold text-white">${acc.name} <span class="text-[10px] text-amber-400">(${acc.dept})</span></div>
+              <div class="flex flex-wrap gap-2">
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" data-msgperm="${acc.id}|canAll" ${mp.canAll ? 'checked' : ''} class="accent-amber-500" />
+                  <span>Toàn KS</span>
+                </label>
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" data-msgperm="${acc.id}|canDept" ${mp.canDept ? 'checked' : ''} class="accent-amber-500" />
+                  <span>Theo nhóm</span>
+                </label>
+                <label class="inline-flex items-center gap-1 cursor-pointer">
+                  <input type="checkbox" data-msgperm="${acc.id}|canPerson" ${mp.canPerson ? 'checked' : ''} class="accent-amber-500" />
+                  <span>Cá nhân</span>
+                </label>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Kiểm tra quyền gửi của user hiện tại
+      const myMp = getMsgPermission(curAcc);
+      const canSendAny = myMp.canAll || myMp.canDept || myMp.canPerson;
+      const blockedNotice = document.getElementById('msgPermissionBlockedNotice');
+      const formSend = document.getElementById('formSendInternalMsg');
+      if (blockedNotice) blockedNotice.classList.toggle('hidden', canSendAny);
+      if (formSend) formSend.classList.toggle('hidden', !canSendAny);
+
+      const personSel = document.getElementById('msgTargetPerson');
+      if (personSel && personSel.options.length !== appState.staffAccounts.length) {
+        personSel.innerHTML = appState.staffAccounts.map(a => `<option value="${a.id}">${a.name} (${a.dept})</option>`).join('');
+      }
+
+      const myReadCount = visibleMsgs.filter(m => (m.readBy || []).includes(curAcc.id)).length;
+      const myUnreadCount = visibleMsgs.length - myReadCount;
+
+      const summaryBar = document.getElementById('msgSummaryStatsBar');
+      if (summaryBar) {
+        summaryBar.innerHTML = `Của bạn: <strong class="text-emerald-700">${myReadCount} đã đánh dấu đã đọc</strong> · <strong class="text-rose-700">${myUnreadCount} chưa đọc</strong>`;
+      }
+
+      const filteredMsgs = visibleMsgs.filter(m => {
+        const isRead = (m.readBy || []).includes(curAcc.id);
+        if (appState.msgReadFilter === 'read') return isRead;
+        if (appState.msgReadFilter === 'unread') return !isRead;
+        return true;
+      });
+
+      const totalLabel = document.getElementById('msgTotalCountLabel');
+      if (totalLabel) totalLabel.textContent = `${filteredMsgs.length}/${visibleMsgs.length} tin`;
+
+      const listEl = document.getElementById('internalMessagesList');
+      if (!listEl) return;
+
+      if (filteredMsgs.length === 0) {
+        listEl.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">Không có tin nhắn nào khớp với bộ lọc hiện tại.</div>';
+        return;
+      }
+
+      listEl.innerHTML = filteredMsgs.map(m => {
+        const readIds = m.readBy || [];
+        const isRead = readIds.includes(curAcc.id);
+
+        // Xác định danh sách tài khoản nhận của tin nhắn này để thống kê Đã đọc vs Chưa đọc
+        const targetAccounts = appState.staffAccounts.filter(acc => {
+          if (m.scope === 'all') return true;
+          if (m.scope === 'dept') return acc.dept === m.targetDept;
+          if (m.scope === 'person') return acc.id === m.targetStaffId;
+          return false;
+        });
+
+        const readAccounts = targetAccounts.filter(acc => readIds.includes(acc.id));
+        const unreadAccounts = targetAccounts.filter(acc => !readIds.includes(acc.id));
+
+        const typeTag = m.type === 'rule'
+          ? '<span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 border border-rose-300 text-[10px] font-bold">📜 Quy định / Nội quy</span>'
+          : m.type === 'notice'
+          ? '<span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold">🔔 Thông báo</span>'
+          : '<span class="px-2 py-0.5 rounded bg-sky-100 text-sky-900 border border-sky-300 text-[10px] font-bold">💬 Tin nhắn</span>';
+
+        return `
+          <div class="p-3.5 rounded-xl bg-white border ${isRead ? 'border-slate-300' : 'border-sky-500 ring-1 ring-sky-200'} space-y-2.5 shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${typeTag}
+                <span class="font-bold text-slate-900 text-xs">${m.senderName}</span>
+                <span class="text-[11px] text-slate-500">→ ${m.targetLabel} · ${m.time}</span>
+              </div>
+              <button type="button" data-mark-msg-read="${m.id}" class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${isRead ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' : 'bg-sky-600 text-white hover:bg-sky-700'}">
+                ${isRead ? '✓ Đã đánh dấu đã đọc' : '✓ Đánh dấu đã đọc'}
+              </button>
+            </div>
+            <div class="font-bold text-sm text-slate-900">${m.title}</div>
+            <p class="text-xs text-slate-700 leading-relaxed">${m.body}</p>
+
+            <!-- Thống kê chi tiết tài khoản Đã đọc / Chưa đọc -->
+            <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200 space-y-1.5 text-[11px]">
+              <div class="flex flex-wrap items-center justify-between gap-1 font-bold">
+                <span class="text-emerald-700">✓ Đã đọc / Đã đánh dấu: ${readAccounts.length}/${targetAccounts.length}</span>
+                <span class="text-rose-700">⏳ Chưa đọc / Chưa đánh dấu: ${unreadAccounts.length}/${targetAccounts.length}</span>
+              </div>
+              <div class="flex flex-wrap gap-1">
+                ${readAccounts.map(a => `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200">✓ ${a.name}</span>`).join('')}
+                ${unreadAccounts.map(a => `<span class="px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 border border-rose-200">⏳ ${a.name}</span>`).join('')}
+              </div>
+            </div>
+
+            ${(m.replies && m.replies.length > 0) ? `
+              <div class="pl-3 border-l-2 border-slate-300 space-y-1 pt-1">
+                ${m.replies.map(rp => `
+                  <div class="text-[11px] text-slate-700">
+                    <strong class="text-amber-800">${rp.senderName}:</strong> ${rp.text} <span class="text-slate-400">(${rp.time})</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="flex gap-1.5 pt-1">
+              <input type="text" data-reply-input="${m.id}" placeholder="Viết phản hồi lại ${m.senderName}..." class="kymi-input flex-1 px-2.5 py-1.5 text-xs" />
+              <button type="button" data-send-reply="${m.id}" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-xs font-bold text-slate-950 transition">
+                Phản hồi
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderDocumentsModule() {
+      const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId) || appState.staffAccounts[0];
+      const canManageDocs = curAcc && (curAcc.role === 'Chủ khách sạn' || curAcc.role === 'Quản lý KS');
+
+      const editorCard = document.getElementById('docEditorCard');
+      if (editorCard) editorCard.classList.toggle('hidden', !canManageDocs);
+
+      const staffChkBox = document.getElementById('docTargetStaffCheckboxes');
+      if (staffChkBox && staffChkBox.children.length !== appState.staffAccounts.length) {
+        staffChkBox.innerHTML = appState.staffAccounts.map(a => `
+          <label class="inline-flex items-center gap-1.5 text-[11px] text-slate-200 cursor-pointer">
+            <input type="checkbox" class="doc-staff-chk accent-emerald-500" value="${a.id}" />
+            <span class="truncate">${a.name}</span>
+          </label>
+        `).join('');
+      }
+
+      const visibleDocs = appState.hotelDocuments.filter(d => {
+        if (canManageDocs) return true;
+        if (d.scope === 'all') return true;
+        if (d.scope === 'dept' && d.targetDept === curAcc.dept) return true;
+        if (d.scope === 'specific' && Array.isArray(d.targetStaffIds) && d.targetStaffIds.includes(curAcc.id)) return true;
+        return false;
+      });
+
+      const badge = document.getElementById('docVisibleCountBadge');
+      if (badge) badge.textContent = `${visibleDocs.length} tài liệu`;
+
+      const listEl = document.getElementById('documentsListContainer');
+      if (!listEl) return;
+      listEl.innerHTML = visibleDocs.map(d => {
+        const scopeText = d.scope === 'all' ? '🌐 Tất cả nhân viên' : d.scope === 'dept' ? `👥 Bộ phận: ${d.targetDept}` : `👤 Chỉ định ${d.targetStaffIds?.length || 0} người`;
+        return `
+          <div class="p-4 rounded-xl bg-[#11151b] border border-[#2a3241] flex flex-col justify-between gap-2.5">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">${d.category}</span>
+                <span class="text-[10px] text-amber-300 font-semibold">${scopeText}</span>
+              </div>
+              <h4 class="font-bold text-sm text-white">${d.title}</h4>
+              <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">${d.content}</p>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-[#242c3a] text-[11px] text-slate-400">
+              <span>Đăng bởi: <strong class="text-slate-200">${d.author}</strong> (${d.updatedAt})</span>
+              ${canManageDocs ? `<button type="button" data-delete-doc="${d.id}" class="text-rose-400 hover:underline font-semibold">Xóa</button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     function renderAll() {
       renderTaskModule();
+      renderMaintenanceModule();
       renderScheduleModule();
       renderRoomsModule();
       renderInventoryModule();
       renderAccountsModule();
+      renderMessagesModule();
+      renderDocumentsModule();
       syncStateToDatabase();
     }
 
@@ -2980,23 +3909,12 @@
     // KẾT NỐI TOÀN BỘ SỰ KIỆN TƯƠNG TÁC (EVENT LISTENERS)
     // =========================================================================
     function populateLoginGateSelect() {
-      const sel = document.getElementById('loginGateAccountSelect');
-      const userInp = document.getElementById('loginGateUsernameInput');
-      const hintEl = document.getElementById('loginGatePinHint');
-      if (!sel) return;
-      sel.innerHTML = appState.staffAccounts.map(acc =>
-        `<option value="${acc.id}">${acc.name} — ${acc.dept} (${acc.role})</option>`
-      ).join('');
-      const firstAcc = appState.staffAccounts[0];
-      if (firstAcc && userInp) {
-        userInp.value = firstAcc.username;
-        if (hintEl) hintEl.innerHTML = `Gợi ý PIN của ${firstAcc.name}: <strong class="text-white">${firstAcc.pin}</strong>`;
-      }
+      // Bảo mật: không hiển thị sẵn danh sách tài khoản trên màn hình đăng nhập
     }
 
     function openLoginGate() {
-      populateLoginGateSelect();
       document.getElementById('loginGateErrorBox').classList.add('hidden');
+      document.getElementById('loginGateUsernameInput').value = '';
       document.getElementById('loginGatePinInput').value = '';
       document.getElementById('loginGateOverlay').classList.remove('hidden');
     }
@@ -3031,6 +3949,7 @@
         if (saved === 'mobile' || saved === 'desktop') initialMode = saved;
       } catch (e) {}
       applyViewMode(initialMode);
+      loadAiConfig();
       restoreFromLocalBackup();
       renderAll();
       applyUserPermissionsToNav();
@@ -3054,16 +3973,7 @@
       document.getElementById('btnLoginToggleViewMode').addEventListener('click', handleToggleViewMode);
       populateLoginGateSelect();
 
-      // Sự kiện chọn nhân sự trên màn hình đăng nhập
-      document.getElementById('loginGateAccountSelect').addEventListener('change', (e) => {
-        const acc = appState.staffAccounts.find(a => a.id === e.target.value);
-        if (acc) {
-          document.getElementById('loginGateUsernameInput').value = acc.username;
-          document.getElementById('loginGatePinHint').innerHTML =
-            `Gợi ý PIN của ${acc.name}: <strong class="text-white">${acc.pin}</strong>`;
-          document.getElementById('loginGateErrorBox').classList.add('hidden');
-        }
-      });
+
 
       // Xử lý đăng nhập bắt buộc khi vào web
       document.getElementById('formKymiLoginGate').addEventListener('submit', (e) => {
@@ -3084,7 +3994,7 @@
           return;
         }
         if (acc.pin !== pinVal) {
-          errBox.textContent = `Mã PIN không chính xác! (PIN của ${acc.name} là ${acc.pin})`;
+          errBox.textContent = 'Tên đăng nhập hoặc mật khẩu/mã PIN không chính xác!';
           errBox.classList.remove('hidden');
           return;
         }
@@ -3130,6 +4040,359 @@
         btn.addEventListener('click', () => {
           switchMainTab(btn.getAttribute('data-tab'));
         });
+      });
+      document.querySelectorAll('.top-nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          switchMainTab(btn.getAttribute('data-tab'));
+        });
+      });
+
+      function updateLiveClock() {
+        const el = document.getElementById('liveKymiClock');
+        if (!el) return;
+        const d = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        el.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      }
+      updateLiveClock();
+      setInterval(updateLiveClock, 1000);
+
+
+      // ---- SỰ KIỆN MODAL CẤU HÌNH KẾT NỐI AI THỰC TẾ ----
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('[data-open-ai-config]')) {
+          document.getElementById('aiProviderSelect').value = aiConfig.provider;
+          document.getElementById('aiApiKeyInput').value = aiConfig.apiKey || '';
+          document.getElementById('aiApiKeyWrapper').classList.toggle('hidden', aiConfig.provider === 'server_proxy');
+          document.getElementById('aiTestResultBox').classList.add('hidden');
+          updateAiStatusIndicators();
+          document.getElementById('modalAiConfig').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnCloseAiConfigModal').addEventListener('click', () => {
+        document.getElementById('modalAiConfig').classList.add('hidden');
+      });
+
+      document.getElementById('aiProviderSelect').addEventListener('change', (e) => {
+        document.getElementById('aiApiKeyWrapper').classList.toggle('hidden', e.target.value === 'server_proxy');
+      });
+
+      document.getElementById('btnToggleAiKeyVis').addEventListener('click', () => {
+        const inp = document.getElementById('aiApiKeyInput');
+        inp.type = inp.type === 'password' ? 'text' : 'password';
+      });
+
+      document.getElementById('btnTestAiConnection').addEventListener('click', async () => {
+        const provider = document.getElementById('aiProviderSelect').value;
+        const key = document.getElementById('aiApiKeyInput').value.trim();
+        const box = document.getElementById('aiTestResultBox');
+        box.className = 'p-3 rounded-xl text-xs bg-[#11151b] border border-violet-500/40 text-violet-200';
+        box.textContent = '⏳ Đang kiểm tra kết nối tới máy chủ AI...';
+        box.classList.remove('hidden');
+
+        try {
+          if (provider === 'server_proxy') {
+            const r = await fetch('/api/ai', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ping: true }) });
+            const d = await r.json();
+            if (!r.ok || !d.ok) throw new Error(d.error || 'Chưa cấu hình GEMINI_API_KEY trên Vercel');
+            box.className = 'p-3 rounded-xl text-xs bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-semibold';
+            box.textContent = '✓ Kết nối thành công tới Vercel AI Proxy (/api/ai)!';
+          } else if (provider.startsWith('gemini-')) {
+            if (!key) throw new Error('Vui lòng nhập Gemini API Key');
+            const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${provider}:generateContent?key=${encodeURIComponent(key)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
+            });
+            const d = await r.json();
+            if (!r.ok || d.error) throw new Error(d.error?.message || 'API Key không hợp lệ');
+            box.className = 'p-3 rounded-xl text-xs bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-semibold';
+            box.textContent = `✓ Kết nối Google Gemini (${provider}) thành công! Sẵn sàng chấm điểm & đọc hoá đơn.`;
+          } else {
+            if (!key) throw new Error('Vui lòng nhập OpenAI API Key');
+            const r = await fetch('https://api.openai.com/v1/models', { headers: { 'Authorization': `Bearer ${key}` } });
+            if (!r.ok) throw new Error('OpenAI API Key không hợp lệ');
+            box.className = 'p-3 rounded-xl text-xs bg-emerald-950/60 border border-emerald-500/50 text-emerald-300 font-semibold';
+            box.textContent = '✓ Kết nối OpenAI Vision thành công!';
+          }
+        } catch (err) {
+          box.className = 'p-3 rounded-xl text-xs bg-rose-950/60 border border-rose-500/50 text-rose-300';
+          box.textContent = '✕ Kết nối thất bại: ' + err.message;
+        }
+      });
+
+      document.getElementById('btnDisconnectAi').addEventListener('click', () => {
+        aiConfig.apiKey = '';
+        aiConfig.provider = 'gemini-3.8-flash';
+        document.getElementById('aiApiKeyInput').value = '';
+        saveAiConfig();
+        document.getElementById('modalAiConfig').classList.add('hidden');
+        showToast('Đã ngắt kết nối AI Key (chuyển về chế độ mô phỏng).');
+      });
+
+      document.getElementById('formAiConfig').addEventListener('submit', (e) => {
+        e.preventDefault();
+        aiConfig.provider = document.getElementById('aiProviderSelect').value;
+        aiConfig.apiKey = document.getElementById('aiApiKeyInput').value.trim();
+        saveAiConfig();
+        document.getElementById('modalAiConfig').classList.add('hidden');
+        showToast(
+          isRealAiReady() ? 'Đã lưu cấu hình & kích hoạt AI Vision thực tế!' : 'Đã lưu (chưa nhập API Key).',
+          'success'
+        );
+      });
+
+
+      // ---- CHUYỂN TAB THÔNG BÁO & TÀI LIỆU TỪ HEADER ----
+      document.getElementById('btnNavMessages').addEventListener('click', () => switchMainTab('thongbao'));
+      document.getElementById('btnNavDocs').addEventListener('click', () => switchMainTab('tailieu'));
+
+      // ---- SUB-TABS CÔNG VIỆC & CHUYÊN BẢO TRÌ ----
+      document.querySelectorAll('.task-subview-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const view = btn.getAttribute('data-task-subview');
+          appState.taskSubView = view;
+          document.querySelectorAll('.task-subview-btn').forEach(b => {
+            const active = b.getAttribute('data-task-subview') === view;
+            b.className = active
+              ? 'task-subview-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-slate-950'
+              : 'task-subview-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#1f2530] text-slate-300 hover:text-white';
+          });
+          document.getElementById('tasksStandardContainer').classList.toggle('hidden', view !== 'tasks');
+          document.getElementById('tasksMaintenanceContainer').classList.toggle('hidden', view !== 'maintenance');
+        });
+      });
+
+      document.getElementById('formAddMaintenance').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const dateStr = `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        appState.maintenanceJobs.unshift({
+          id: 'mt_' + Date.now(),
+          priority: parseInt(document.getElementById('maintPrioritySelect').value, 10) || 2,
+          date: dateStr,
+          target: document.getElementById('maintTargetInput').value.trim(),
+          content: document.getElementById('maintContentInput').value.trim(),
+          staff: document.getElementById('maintAssigneeSelect').value,
+          note: document.getElementById('maintNoteInput').value.trim(),
+          status: 'pending'
+        });
+        document.getElementById('formAddMaintenance').reset();
+        renderMaintenanceModule();
+        syncStateToDatabase();
+        showToast('Đã giao việc bảo trì theo thứ tự ưu tiên!', 'success');
+      });
+
+      document.getElementById('maintenanceTableBody').addEventListener('change', (e) => {
+        const noteId = e.target.getAttribute('data-maint-note');
+        if (!noteId) return;
+        const job = appState.maintenanceJobs.find(j => j.id === noteId);
+        if (job) {
+          job.note = e.target.value;
+          syncStateToDatabase();
+          showToast('Đã lưu ghi chú bảo trì!', 'success');
+        }
+      });
+
+      document.getElementById('maintenanceTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-maint-toggle]');
+        if (!btn) return;
+        const job = appState.maintenanceJobs.find(j => j.id === btn.getAttribute('data-maint-toggle'));
+        if (job) {
+          job.status = job.status === 'pending' ? 'in_progress' : job.status === 'in_progress' ? 'done' : 'pending';
+          renderMaintenanceModule();
+          syncStateToDatabase();
+        }
+      });
+
+      // ---- CHỦ KS THÊM / XÓA PHÒNG ----
+      document.getElementById('btnOwnerAddRoom').addEventListener('click', () => {
+        document.getElementById('modalAddNewRoom').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseAddRoomModal').addEventListener('click', () => {
+        document.getElementById('modalAddNewRoom').classList.add('hidden');
+      });
+      document.getElementById('formAddNewRoom').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('newRoomCodeInput').value.trim();
+        const category = document.getElementById('newRoomCatSelect').value;
+        const hourlyPrice = parseInt(document.getElementById('newRoomHourlyInput').value, 10) || 250000;
+        const overnightPrice = parseInt(document.getElementById('newRoomOvernightInput').value, 10) || 650000;
+        const dailyPrice = parseInt(document.getElementById('newRoomDailyInput').value, 10) || 850000;
+        const desc = document.getElementById('newRoomDescInput').value.trim() || `Phòng hạng ${category}`;
+        appState.rooms.push({
+          id: 'room_' + Date.now(),
+          code,
+          category,
+          hourlyPrice,
+          overnightPrice,
+          dailyPrice,
+          desc,
+          status: 'available',
+          guest: null
+        });
+        document.getElementById('modalAddNewRoom').classList.add('hidden');
+        document.getElementById('formAddNewRoom').reset();
+        renderRoomsModule();
+        showToast(`Đã thêm phòng ${code} (${category}) vào sơ đồ!`, 'success');
+      });
+
+      document.getElementById('btnOwnerDeleteRoom').addEventListener('click', () => {
+        const idx = appState.rooms.findIndex(r => r.id === appState.editingRoomId);
+        if (idx >= 0) {
+          const removed = appState.rooms.splice(idx, 1)[0];
+          document.getElementById('modalRoomOperation').classList.add('hidden');
+          renderRoomsModule();
+          showToast(`Đã xóa phòng ${removed.code} khỏi sơ đồ khách sạn.`, 'warning');
+        }
+      });
+
+      // ---- TIN NHẮN & THÔNG BÁO NỘI BỘ ----
+      document.querySelectorAll('.msg-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          appState.msgReadFilter = btn.getAttribute('data-msg-filter');
+          document.querySelectorAll('.msg-filter-btn').forEach(b => {
+            const active = b.getAttribute('data-msg-filter') === appState.msgReadFilter;
+            b.className = active
+              ? 'msg-filter-btn px-3 py-1 rounded-lg text-xs font-bold bg-[#b91c1c] text-white'
+              : 'msg-filter-btn px-3 py-1 rounded-lg text-xs font-semibold bg-slate-100 border border-slate-300 text-slate-700';
+          });
+          renderMessagesModule();
+        });
+      });
+
+      document.getElementById('msgTargetScope').addEventListener('change', (e) => {
+        document.getElementById('msgTargetDeptWrap').classList.toggle('hidden', e.target.value !== 'dept');
+        document.getElementById('msgTargetPersonWrap').classList.toggle('hidden', e.target.value !== 'person');
+      });
+
+      document.getElementById('ownerMsgPermBox').addEventListener('change', (e) => {
+        const attr = e.target.getAttribute('data-msgperm');
+        if (!attr) return;
+        const [accId, field] = attr.split('|');
+        const acc = appState.staffAccounts.find(a => a.id === accId);
+        if (acc) {
+          const mp = getMsgPermission(acc);
+          mp[field] = e.target.checked;
+          renderMessagesModule();
+          syncStateToDatabase();
+          showToast(`Đã cập nhật quyền nhắn tin của ${acc.name}!`, 'success');
+        }
+      });
+
+      document.getElementById('formSendInternalMsg').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId) || appState.staffAccounts[0];
+        const mp = getMsgPermission(curAcc);
+        const scope = document.getElementById('msgTargetScope').value;
+
+        if ((scope === 'all' && !mp.canAll) || (scope === 'dept' && !mp.canDept) || (scope === 'person' && !mp.canPerson)) {
+          showToast('Bạn không có quyền gửi tin nhắn ở phạm vi này theo cấu hình của Chủ khách sạn!', 'warning');
+          return;
+        }
+
+        const dept = document.getElementById('msgTargetDept').value;
+        const personId = document.getElementById('msgTargetPerson').value;
+        const personObj = appState.staffAccounts.find(a => a.id === personId);
+        const targetLabel = scope === 'all' ? 'Tất cả nhân viên' : scope === 'dept' ? `Nhóm: ${dept}` : (personObj ? personObj.name : 'Cá nhân');
+
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        appState.internalMessages.unshift({
+          id: 'msg_' + Date.now(),
+          senderId: curAcc.id,
+          senderName: curAcc.name,
+          senderRole: curAcc.role,
+          scope,
+          targetDept: scope === 'dept' ? dept : '',
+          targetStaffId: scope === 'person' ? personId : '',
+          targetLabel,
+          type: document.getElementById('msgTypeSelect').value,
+          title: document.getElementById('msgTitleInput').value.trim(),
+          body: document.getElementById('msgBodyInput').value.trim(),
+          time: `${pad(now.getHours())}:${pad(now.getMinutes())} ${pad(now.getDate())}/${pad(now.getMonth() + 1)}`,
+          readBy: [curAcc.id],
+          replies: []
+        });
+        document.getElementById('msgTitleInput').value = '';
+        document.getElementById('msgBodyInput').value = '';
+        renderMessagesModule();
+        syncStateToDatabase();
+        showToast('Đã gửi thông báo / tin nhắn thành công!', 'success');
+      });
+
+      document.getElementById('internalMessagesList').addEventListener('click', (e) => {
+        const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId) || appState.staffAccounts[0];
+        const readBtn = e.target.closest('[data-mark-msg-read]');
+        if (readBtn) {
+          const m = appState.internalMessages.find(x => x.id === readBtn.getAttribute('data-mark-msg-read'));
+          if (m) {
+            if (!m.readBy) m.readBy = [];
+            if (!m.readBy.includes(curAcc.id)) m.readBy.push(curAcc.id);
+            renderMessagesModule();
+            syncStateToDatabase();
+            showToast('Đã đánh dấu đã đọc!', 'success');
+          }
+          return;
+        }
+        const replyBtn = e.target.closest('[data-send-reply]');
+        if (replyBtn) {
+          const msgId = replyBtn.getAttribute('data-send-reply');
+          const m = appState.internalMessages.find(x => x.id === msgId);
+          const inp = document.querySelector(`[data-reply-input="${msgId}"]`);
+          const txt = inp ? inp.value.trim() : '';
+          if (m && txt) {
+            if (!m.replies) m.replies = [];
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            m.replies.push({ senderName: curAcc.name, text: txt, time: `${pad(now.getHours())}:${pad(now.getMinutes())}` });
+            renderMessagesModule();
+            syncStateToDatabase();
+            showToast('Đã gửi phản hồi!', 'success');
+          }
+        }
+      });
+
+      // ---- TÀI LIỆU & QUY TRÌNH LÀM VIỆC ----
+      document.getElementById('docVisibilityScope').addEventListener('change', (e) => {
+        document.getElementById('docTargetDeptWrap').classList.toggle('hidden', e.target.value !== 'dept');
+        document.getElementById('docTargetStaffWrap').classList.toggle('hidden', e.target.value !== 'specific');
+      });
+
+      document.getElementById('formCreateDocument').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId) || appState.staffAccounts[0];
+        const scope = document.getElementById('docVisibilityScope').value;
+        const targetStaffIds = Array.from(document.querySelectorAll('.doc-staff-chk:checked')).map(c => c.value);
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        appState.hotelDocuments.unshift({
+          id: 'doc_' + Date.now(),
+          title: document.getElementById('docTitleInput').value.trim(),
+          category: document.getElementById('docCategorySelect').value,
+          content: document.getElementById('docContentInput').value.trim(),
+          scope,
+          targetDept: scope === 'dept' ? document.getElementById('docTargetDept').value : '',
+          targetStaffIds: scope === 'specific' ? targetStaffIds : [],
+          author: curAcc.name,
+          updatedAt: `${pad(now.getDate())}/${pad(now.getMonth() + 1)}/${now.getFullYear()}`
+        });
+        document.getElementById('formCreateDocument').reset();
+        renderDocumentsModule();
+        syncStateToDatabase();
+        showToast('Đã đăng tài liệu quy trình mới!', 'success');
+      });
+
+      document.getElementById('documentsListContainer').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-doc]');
+        if (!delBtn) return;
+        const id = delBtn.getAttribute('data-delete-doc');
+        appState.hotelDocuments = appState.hotelDocuments.filter(d => d.id !== id);
+        renderDocumentsModule();
+        syncStateToDatabase();
+        showToast('Đã xóa tài liệu.');
       });
 
       document.getElementById('btnBrandHome').addEventListener('click', () => switchMainTab('congviec'));
@@ -3200,14 +4463,35 @@
         reader.readAsDataURL(file);
       });
 
-      document.getElementById('btnRunAiEvaluation').addEventListener('click', () => {
+      document.getElementById('btnRunAiEvaluation').addEventListener('click', async () => {
         const overlay = document.getElementById('aiScanOverlay');
+        const task = appState.tasks.find(t => t.id === appState.selectedTaskId);
+        if (!task) return;
+
         overlay.classList.remove('hidden');
+
+        if (isRealAiReady()) {
+          try {
+            const imgSrc = appState.customUploadedPhotoDataUrl ||
+              svgElementToDataUrl(document.querySelector('#aiPhotoPreviewCanvas svg'));
+            const prompt = `Bạn là thanh tra chất lượng khách sạn KYMI Hotel. Hãy phân tích ảnh báo cáo công việc "${task.title}" (${task.dept}) và trả về JSON thuần đúng cấu trúc:
+{"score": số nguyên 0-100, "badge": "nhãn ngắn ví dụ Xuất sắc (95/100)", "comment": "nhận xét chi tiết bằng tiếng Việt về điểm đạt và lỗi cần sửa"}`;
+            const aiRes = await callRealAiVision(prompt, imgSrc);
+            overlay.classList.add('hidden');
+            task.aiScore = Math.max(0, Math.min(100, parseInt(aiRes.score, 10) || 88));
+            task.aiBadge = aiRes.badge || `AI Chấm (${task.aiScore}/100)`;
+            task.aiComment = aiRes.comment || 'Đã hoàn tất phân tích hình ảnh bằng AI thực tế.';
+            renderTaskModule();
+            showToast(`AI thật đã chấm điểm: ${task.aiScore}/100 điểm!`, 'ai');
+            return;
+          } catch (err) {
+            overlay.classList.add('hidden');
+            showToast(`Lỗi gọi AI thật (${err.message}). Đang dùng chế độ dự phòng!`, 'warning');
+          }
+        }
+
         setTimeout(() => {
           overlay.classList.add('hidden');
-          const task = appState.tasks.find(t => t.id === appState.selectedTaskId);
-          if (!task) return;
-
           if (appState.selectedPhotoPreset === 'standard_98') {
             task.aiScore = 98;
             task.aiBadge = 'Xuất sắc (98/100)';
@@ -3223,8 +4507,8 @@
           }
           task.photoPreset = appState.selectedPhotoPreset;
           renderTaskModule();
-          showToast(`AI đã chấm điểm hoàn tất: ${task.aiScore}/100 điểm!`, 'ai');
-        }, 900);
+          showToast(`Chế độ mô phỏng chấm: ${task.aiScore}/100 điểm (Gắn API Key để dùng AI thật).`, 'ai');
+        }, 700);
       });
 
       document.getElementById('btnSubmitTaskReport').addEventListener('click', () => {
@@ -3273,6 +4557,7 @@
           aiScore: null,
           aiBadge: 'Chờ báo cáo ảnh',
           aiComment: 'Chưa có ảnh báo cáo nghiệm thu.',
+          recurrence: document.getElementById('newTaskRecurrence').value,
           photoPreset: 'standard_98',
           checklist: checklist.length ? checklist : [{ id: 'ck_def', text: 'Thực hiện & chụp ảnh nghiệm thu', done: false }]
         });
@@ -3673,6 +4958,17 @@
         document.getElementById('modalStayUnits').value = room.guest?.units || 1;
         document.getElementById('modalMinibarFee').value = room.guest?.minibar || 0;
 
+        const curAccModal = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+        const isOwnerModal = curAccModal && curAccModal.role === 'Chủ khách sạn';
+        const ownerBox = document.getElementById('ownerRoomEditBox');
+        if (ownerBox) {
+          ownerBox.classList.toggle('hidden', !isOwnerModal);
+          if (isOwnerModal) {
+            document.getElementById('ownerEditRoomCode').value = room.code;
+            document.getElementById('ownerEditRoomCat').value = room.category;
+            document.getElementById('ownerEditRoomDesc').value = room.desc || '';
+          }
+        }
         updateModalRoomTotalPreview();
         document.getElementById('modalRoomOperation').classList.remove('hidden');
       });
@@ -3697,6 +4993,15 @@
         const units = Math.max(1, parseInt(document.getElementById('modalStayUnits').value, 10) || 1);
         const minibar = Math.max(0, parseInt(document.getElementById('modalMinibarFee').value, 10) || 0);
 
+        const ownerBoxVis = !document.getElementById('ownerRoomEditBox').classList.contains('hidden');
+        if (ownerBoxVis) {
+          const newCode = document.getElementById('ownerEditRoomCode').value.trim();
+          const newCat = document.getElementById('ownerEditRoomCat').value;
+          const newDesc = document.getElementById('ownerEditRoomDesc').value.trim();
+          if (newCode) room.code = newCode;
+          room.category = newCat;
+          room.desc = newDesc;
+        }
         room.status = newStatus;
         if (newStatus === 'occupied' || newStatus === 'reserved') {
           room.guest = { name: guestName, phone: guestPhone, stayType, units, minibar };
@@ -3851,16 +5156,34 @@
           laser.classList.remove('hidden');
           if (prog) prog.textContent = '🔍 AI OCR đang đọc ảnh "' + appState.uploadedOcrFileName + '"...';
 
-          setTimeout(() => {
-            laser.classList.add('hidden');
-            renderOcrInvoicePreview();
-            const autoImport = document.getElementById('chkAutoImportAfterScan')?.checked;
-            if (autoImport) {
-              executeOcrImportToStock('Tự động nhập kho ngay khi tải ảnh');
-            } else {
-              showToast('AI đã bóc tách xong dữ liệu từ ảnh! Kiểm tra bảng dưới rồi bấm "Xác nhận Nhập Kho".', 'ai');
+          (async () => {
+            if (isRealAiReady()) {
+              try {
+                await runRealOcrOnCurrentImage();
+                laser.classList.add('hidden');
+                renderOcrInvoicePreview();
+                const autoImport = document.getElementById('chkAutoImportAfterScan')?.checked;
+                if (autoImport) {
+                  executeOcrImportToStock('AI thật đọc ảnh & tự động nhập kho');
+                } else {
+                  showToast('AI thật đã đọc xong hoá đơn! Bấm "+ Nhập vào kho" để lưu tồn.', 'ai');
+                }
+                return;
+              } catch (err) {
+                showToast(`Lỗi AI OCR (${err.message}), chuyển sang bảng chỉnh tay.`, 'warning');
+              }
             }
-          }, 950);
+            setTimeout(() => {
+              laser.classList.add('hidden');
+              renderOcrInvoicePreview();
+              const autoImport = document.getElementById('chkAutoImportAfterScan')?.checked;
+              if (autoImport) {
+                executeOcrImportToStock('Tự động nhập kho ngay khi tải ảnh');
+              } else {
+                showToast('Đã nạp ảnh hoá đơn! Kiểm tra bảng dưới rồi bấm "+ Nhập vào kho".', 'ai');
+              }
+            }, 650);
+          })();
         };
         reader.readAsDataURL(file);
       }
@@ -3976,11 +5299,59 @@
         renderOcrInvoicePreview();
       });
 
-      document.getElementById('btnRunOcrScan').addEventListener('click', () => {
+      async function runRealOcrOnCurrentImage() {
+        if (!isRealAiReady() || !appState.uploadedOcrImageDataUrl) return false;
+        const catalogHint = appState.inventory.map(i => `${i.id}:${i.name} (${i.unit})`).join('; ');
+        const prompt = `Bạn là hệ thống OCR kế toán kho khách sạn KYMI. Hãy đọc ảnh hoá đơn này và trả về JSON thuần đúng cấu trúc:
+{"code":"số hoá đơn","supplier":"tên nhà cung cấp","date":"ngày","items":[{"stockId":"id khớp trong danh mục nếu có hoặc rỗng","name":"tên mặt hàng","unit":"đơn vị","category":"nhóm","qty":số lượng nguyên,"price":đơn giá VND nguyên}]}
+Danh mục kho hiện có: ${catalogHint}`;
+        const aiRes = await callRealAiVision(prompt, appState.uploadedOcrImageDataUrl);
+        if (aiRes && Array.isArray(aiRes.items) && aiRes.items.length > 0) {
+          appState.ocrWorkingInvoice = {
+            code: aiRes.code || ('HĐ-AI-' + Math.floor(100 + Math.random() * 900)),
+            supplier: aiRes.supplier || 'Nhà cung cấp trên hoá đơn',
+            date: aiRes.date || '08/12/2026',
+            items: aiRes.items.map(it => ({
+              stockId: it.stockId || '',
+              name: it.name || 'Vật tư nhập kho',
+              unit: it.unit || 'Cái',
+              category: it.category || 'Hàng hoá HĐ ảnh',
+              qty: Math.max(1, parseInt(it.qty, 10) || 1),
+              price: Math.max(0, parseInt(it.price, 10) || 0)
+            }))
+          };
+          return true;
+        }
+        return false;
+      }
+
+      document.getElementById('btnRunOcrScan').addEventListener('click', async () => {
         const laser = document.getElementById('ocrScanningLaser');
         const prog = document.getElementById('ocrProgressText');
         laser.classList.remove('hidden');
-        if (prog) prog.textContent = '🔍 AI OCR đang quét hình ảnh & đối chiếu danh mục tồn kho...';
+        if (prog) prog.textContent = isRealAiReady()
+          ? '🤖 AI Vision thật đang đọc từng dòng hoá đơn...'
+          : '🔍 Đang quét mẫu hoá đơn (Gắn API Key để đọc ảnh thật)...';
+
+        if (isRealAiReady() && appState.uploadedOcrImageDataUrl) {
+          try {
+            await runRealOcrOnCurrentImage();
+            laser.classList.add('hidden');
+            renderOcrInvoicePreview();
+            const autoImport = document.getElementById('chkAutoImportAfterScan')?.checked;
+            if (autoImport) {
+              executeOcrImportToStock('AI thật đọc hoá đơn & tự động nhập kho');
+            } else {
+              showToast('AI thật đã bóc tách xong hoá đơn! Kiểm tra bảng rồi bấm "+ Nhập vào kho".', 'ai');
+            }
+            return;
+          } catch (err) {
+            laser.classList.add('hidden');
+            showToast(`Lỗi đọc ảnh AI (${err.message}).`, 'warning');
+            return;
+          }
+        }
+
         setTimeout(() => {
           laser.classList.add('hidden');
           renderOcrInvoicePreview();
@@ -3988,9 +5359,9 @@
           if (autoImport) {
             executeOcrImportToStock('Tự động nhập kho sau khi quét AI OCR');
           } else {
-            showToast('AI OCR đã bóc tách dữ liệu hoá đơn! Bấm "Xác nhận Nhập Kho" để cộng tồn.', 'ai');
+            showToast('Đã bóc tách dữ liệu hoá đơn! Bấm "+ Nhập vào kho" để cộng tồn.', 'ai');
           }
-        }, 800);
+        }, 750);
       });
 
       document.getElementById('btnConfirmOcrImport').addEventListener('click', () => {
@@ -4203,6 +5574,22 @@
       });
 
       document.getElementById('accountsGridContainer').addEventListener('click', (e) => {
+        const editAccBtn = e.target.closest('[data-edit-account]');
+        if (editAccBtn) {
+          const acc = appState.staffAccounts.find(s => s.id === editAccBtn.getAttribute('data-edit-account'));
+          if (acc) {
+            appState.editingAccountId = acc.id;
+            document.getElementById('accountModalHeader').textContent = `Chỉnh sửa tài khoản: ${acc.name}`;
+            document.getElementById('accInputName').value = acc.name;
+            document.getElementById('accInputUsername').value = acc.username;
+            document.getElementById('accInputDept').value = acc.dept;
+            document.getElementById('accInputRole').value = acc.role;
+            document.getElementById('accInputPhone').value = acc.phone;
+            document.getElementById('accInputPin').value = acc.pin;
+            document.getElementById('modalStaffAccount').classList.remove('hidden');
+          }
+          return;
+        }
         const permBtn = e.target.closest('[data-config-perm]');
         if (permBtn) {
           const acc = appState.staffAccounts.find(s => s.id === permBtn.getAttribute('data-config-perm'));
@@ -4256,6 +5643,10 @@
       });
 
       document.getElementById('btnOpenAddAccountModal').addEventListener('click', () => {
+        appState.editingAccountId = null;
+        document.getElementById('accountModalHeader').textContent = 'Thêm tài khoản nhân sự mới';
+        document.getElementById('formStaffAccount').reset();
+        document.getElementById('accInputPin').value = '1234';
         document.getElementById('modalStaffAccount').classList.remove('hidden');
       });
       document.getElementById('btnCloseAccountModal').addEventListener('click', () => {
@@ -4270,23 +5661,37 @@
         const phone = document.getElementById('accInputPhone').value.trim();
         const pin = document.getElementById('accInputPin').value.trim() || '1234';
 
-        appState.staffAccounts.unshift({
-          id: 's_' + Date.now(),
-          name,
-          username,
-          dept,
-          role,
-          phone,
-          pin,
-          active: true,
-          zaloLinked: true,
-          weekShifts: ['S', 'S', 'C', 'C', 'S', 'OFF', 'S']
-        });
+        if (appState.editingAccountId) {
+          const existing = appState.staffAccounts.find(a => a.id === appState.editingAccountId);
+          if (existing) {
+            existing.name = name;
+            existing.username = username;
+            existing.dept = dept;
+            existing.role = role;
+            existing.phone = phone;
+            existing.pin = pin;
+            showToast(`Đã cập nhật thông tin tài khoản ${name}!`, 'success');
+          }
+        } else {
+          appState.staffAccounts.unshift({
+            id: 's_' + Date.now(),
+            name,
+            username,
+            dept,
+            role,
+            phone,
+            pin,
+            active: true,
+            zaloLinked: true,
+            weekShifts: ['S', 'S', 'C', 'C', 'S', 'OFF', 'S']
+          });
+          showToast(`Đã tạo tài khoản nhân sự mới cho ${name}!`, 'success');
+        }
 
+        appState.editingAccountId = null;
         document.getElementById('modalStaffAccount').classList.add('hidden');
         document.getElementById('formStaffAccount').reset();
         renderAll();
-        showToast(`Đã tạo tài khoản nhân sự mới cho ${name}!`, 'success');
       });
     });
   </script>
