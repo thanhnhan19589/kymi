@@ -120,48 +120,119 @@
     }
     .scan-laser { animation: pulseScan 2s infinite ease-in-out; }
 
-    /* Chế độ Mobile & Desktop */
-    body.mobile-view { background-color: #e2e8f0; }
+    /* Chế độ Mobile (430px) & Desktop (Màn hình rộng) */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    .overflow-x-auto {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+
+    /* Desktop: Ẩn thanh bottom nav vì đã có thanh menu ngang trên cùng */
+    body.desktop-view nav.fixed {
+      display: none !important;
+    }
+    body.desktop-view {
+      padding-bottom: 32px !important;
+    }
+    body.desktop-view main,
+    body.desktop-view header > div {
+      max-width: 1320px !important;
+    }
+    body.desktop-view #desktopKymiTopNav {
+      display: block !important;
+    }
+
+    /* Mobile View Mode: Tối ưu hoàn hảo cho khung điện thoại 430px */
+    body.mobile-view {
+      background-color: #cbd5e1;
+      padding-bottom: 76px !important;
+    }
     body.mobile-view header,
     body.mobile-view main,
     body.mobile-view nav.fixed {
       max-width: 430px !important;
+      width: 100% !important;
       margin-left: auto !important;
       margin-right: auto !important;
     }
+    body.mobile-view header {
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    body.mobile-view header > div {
+      padding: 8px 10px !important;
+      gap: 6px !important;
+    }
     body.mobile-view main {
-      padding-left: 12px !important;
-      padding-right: 12px !important;
+      padding: 12px 10px 20px !important;
       min-height: calc(100vh - 64px);
       background-color: var(--bg-base);
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    body.mobile-view nav.fixed {
+      display: block !important;
+      border-left: 1px solid #cbd5e1;
+      border-right: 1px solid #cbd5e1;
+    }
+    body.mobile-view #topModuleTitle,
+    body.mobile-view #topModuleSubtitle,
+    body.mobile-view #currentUserBadgeRole,
+    body.mobile-view #liveKymiClock,
+    body.mobile-view #desktopKymiTopNav,
+    body.mobile-view #viewModeLabel {
+      display: none !important;
+    }
+    body.mobile-view .kymi-card {
+      padding: 12px !important;
+    }
+    body.mobile-view .kymi-red-banner {
+      padding: 8px 10px !important;
+      font-size: 13px !important;
     }
     body.mobile-view .lg\:grid-cols-12,
     body.mobile-view .md\:grid-cols-4,
     body.mobile-view .lg\:grid-cols-3,
     body.mobile-view .md\:grid-cols-2,
-    body.mobile-view .sm\:grid-cols-5 {
+    body.mobile-view .sm\:grid-cols-6,
+    body.mobile-view .sm\:grid-cols-5,
+    body.mobile-view .sm\:grid-cols-3,
+    body.mobile-view .sm\:grid-cols-2 {
       grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
     }
     body.mobile-view .lg\:col-span-7,
-    body.mobile-view .lg\:col-span-5 {
+    body.mobile-view .lg\:col-span-5,
+    body.mobile-view .sm\:col-span-6,
+    body.mobile-view .sm\:col-span-2 {
       grid-column: span 1 / span 1 !important;
     }
     body.mobile-view #hotelRoomsGrid {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-      gap: 10px !important;
+      gap: 8px !important;
     }
     body.mobile-view .lg\:grid-cols-6 {
       grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
-    body.mobile-view #topModuleSubtitle,
-    body.mobile-view #currentUserBadgeRole,
-    body.mobile-view #desktopKymiTopNav {
-      display: none !important;
+    body.mobile-view .sticky.top-20 {
+      position: static !important;
     }
-    body.mobile-view .sticky.top-20 { position: static !important; }
-    body.desktop-view main,
-    body.desktop-view header > div {
-      max-width: 1320px !important;
+    body.mobile-view #roomSearchInput,
+    body.mobile-view #accountSearchInput {
+      width: 100% !important;
+    }
+    body.mobile-view [id^="modal"] > div {
+      max-width: 406px !important;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    body.mobile-view #btnBrandHome .text-lg {
+      font-size: 15px !important;
+    }
+    body.mobile-view #btnBrandHome .text-\[9px\] {
+      font-size: 7.5px !important;
     }
   </style>
 </head>
@@ -269,7 +340,7 @@
   </div>
 
   <!-- ==================== MODAL CẤU HÌNH QUYỀN HẠN THAO TÁC NHÂN VIÊN ==================== -->
-  <div id="modalStaffPermissions" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="modalStaffPermissions" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 overflow-y-auto">
     <div class="w-full max-w-md kymi-card p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[#283140] pb-3">
         <div>
@@ -417,14 +488,14 @@
           <span id="autoBackupBadge" class="text-emerald-700 font-semibold">💾 Đã lưu</span>
         </div>
 
-        <button id="btnNavMessages" type="button" class="relative px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-sky-500 text-xs font-bold text-sky-700 transition flex items-center gap-1">
+        <button id="btnNavMessages" type="button" title="Tin nhắn &amp; Thông báo" class="relative px-2 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-sky-500 text-xs font-bold text-sky-700 transition flex items-center gap-1">
           <span>💬</span>
-          <span class="hidden sm:inline">Thông báo</span>
+          <span class="hidden md:inline">Thông báo</span>
           <span id="unreadMsgBadge" class="px-1.5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold">2</span>
         </button>
-        <button id="btnNavDocs" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-emerald-500 text-xs font-bold text-emerald-700 transition flex items-center gap-1">
+        <button id="btnNavDocs" type="button" title="Tài liệu &amp; Quy trình" class="px-2 py-1.5 rounded-lg bg-slate-100 border border-slate-300 hover:border-emerald-500 text-xs font-bold text-emerald-700 transition flex items-center gap-1">
           <span>📚</span>
-          <span class="hidden sm:inline">Tài liệu</span>
+          <span class="hidden md:inline">Tài liệu</span>
         </button>
         <button id="btnToggleViewMode" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-100 border border-amber-300 hover:bg-amber-200 text-xs font-bold text-amber-900 transition flex items-center gap-1">
           <span id="viewModeIcon">📱</span>
@@ -1624,7 +1695,7 @@
   <!-- ========================================================================= -->
 
   <!-- ==================== MODAL CHỦ KS THÊM PHÒNG MỚI ==================== -->
-  <div id="modalAddNewRoom" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
+  <div id="modalAddNewRoom" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 overflow-y-auto">
     <div class="w-full max-w-md kymi-card p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[#283140] pb-3">
         <h3 class="text-base font-bold text-white">👑 Thêm phòng mới vào Sơ đồ</h3>
