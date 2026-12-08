@@ -337,6 +337,8 @@
           <span class="text-slate-400">Công suất phòng: <strong id="headerOccupancyRate" class="text-emerald-400">45%</strong></span>
           <span class="text-slate-600">|</span>
           <span class="text-slate-400">Tiến độ việc: <strong id="headerTaskProgress" class="text-amber-400">62%</strong></span>
+          <span class="text-slate-600">|</span>
+          <span id="autoBackupBadge" class="text-emerald-400 font-semibold">💾 Đã sao lưu</span>
         </div>
 
         <button id="btnToggleViewMode" type="button" class="px-2.5 py-1.5 rounded-xl bg-[#1d232e] border border-[#334155] hover:border-amber-400 text-xs font-bold text-amber-300 transition flex items-center gap-1.5">
@@ -1089,6 +1091,23 @@
             <input id="sysToggleLeave" type="checkbox" checked class="w-4 h-4 accent-amber-500" />
           </label>
         </div>
+
+        <!-- Sao lưu & Khôi phục dữ liệu hệ thống -->
+        <div class="pt-3 border-t border-[#2e323d] flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="text-slate-300">
+            💾 <strong class="text-emerald-400">Tự động sao lưu:</strong> Mọi thao tác đều được lưu ngay lập tức, không mất dữ liệu khi đăng xuất hoặc tải lại trang.
+            <span id="ownerBackupTimeText" class="text-amber-300 font-semibold ml-1"></span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btnDownloadBackupJson" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">
+              ⬇️ Tải bản sao lưu (.json)
+            </button>
+            <label for="inputRestoreBackupJson" class="px-3 py-1.5 rounded-lg bg-[#1f2530] hover:bg-[#2a3342] border border-sky-500/40 text-sky-300 font-bold cursor-pointer transition">
+              ⬆️ Khôi phục từ file
+            </label>
+            <input id="inputRestoreBackupJson" type="file" accept=".json,application/json" class="hidden" />
+          </div>
+        </div>
       </div>
 
       <!-- Nhật ký Tổng hợp Báo cáo từ Nhân viên (Dành cho Tài khoản Quản lý) -->
@@ -1799,7 +1818,6 @@
       });
 
       renderAll();
-      hydrateStateFromDatabase();
     }
 
     // =========================================================================
@@ -1911,6 +1929,7 @@
       }).join('');
 
       renderAiInspectorPanel();
+      syncStateToDatabase();
     }
 
     function renderAiInspectorPanel() {
@@ -2189,6 +2208,7 @@
       document.getElementById('payrollKpiTotalBonus').textContent = formatVND(sumBonus);
       document.getElementById('payrollKpiTotalPenalty').textContent = formatVND(sumPenalty);
       document.getElementById('payrollKpiLeaveDays').textContent = `${sumLeaveDays} ngày`;
+      syncStateToDatabase();
     }
 
     function renderScheduleModule() {
@@ -2309,6 +2329,7 @@
           </td>
         </tr>
       `).join('');
+      syncStateToDatabase();
     }
 
     // =========================================================================
@@ -2373,6 +2394,7 @@
       };
 
       const gridEl = document.getElementById('hotelRoomsGrid');
+      syncStateToDatabase();
       gridEl.innerHTML = filteredRooms.map(room => {
         const st = statusStyles[room.status] || statusStyles.available;
         const guestLine = room.guest
@@ -2470,6 +2492,7 @@
       `).join('');
 
       renderOcrInvoicePreview();
+      syncStateToDatabase();
     }
 
     function loadPresetIntoWorkingInvoice(presetKey) {
@@ -2759,6 +2782,7 @@
         );
       });
 
+      syncStateToDatabase();
       const grid = document.getElementById('accountsGridContainer');
       grid.innerHTML = filtered.map(acc => `
         <div class="kymi-card p-4 flex flex-col justify-between gap-3">
@@ -2826,25 +2850,89 @@
 
 
     // =========================================================================
-    // ĐỒNG BỘ DATABASE TỰ ĐỘNG VỚI SERVER (/api/state)
+    // HỆ THỐNG SAO LƯU TỨC THỜI (LOCALSTORAGE + DATABASE SERVER /api/state)
     // =========================================================================
+    const KYMI_BACKUP_STORAGE_KEY = 'kymi_hotel_backup_v2';
     let dbSyncTimer = null;
     let isHydratingFromDb = false;
 
-    function syncStateToDatabase() {
+    function buildPersistableSnapshot() {
+      return {
+        savedAt: Date.now(),
+        systemConfig: appState.systemConfig,
+        staffAccounts: appState.staffAccounts,
+        tasks: appState.tasks,
+        attendanceRecords: appState.attendanceRecords,
+        leaveRequests: appState.leaveRequests,
+        bonusPenaltyLogs: appState.bonusPenaltyLogs,
+        rooms: appState.rooms,
+        inventory: appState.inventory,
+        inventoryLogs: appState.inventoryLogs,
+        uniformLogs: appState.uniformLogs,
+        managerJournalReports: appState.managerJournalReports,
+        totalRevenue: appState.totalRevenue,
+        ocrInvoiceCounter: appState.ocrInvoiceCounter,
+        loggedInUserId: appState.loggedInUserId
+      };
+    }
+
+    function updateBackupTimeIndicator(ts) {
+      const d = new Date(ts || Date.now());
+      const pad = n => String(n).padStart(2, '0');
+      const timeStr = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+      const badge = document.getElementById('autoBackupBadge');
+      if (badge) badge.textContent = `💾 Đã lưu ${timeStr}`;
+      const ownerTime = document.getElementById('ownerBackupTimeText');
+      if (ownerTime) ownerTime.textContent = `(Cập nhật lúc ${timeStr})`;
+    }
+
+    function persistSystemState(immediate = false) {
       if (isHydratingFromDb) return;
-      clearTimeout(dbSyncTimer);
-      dbSyncTimer = setTimeout(async () => {
+      const snapshot = buildPersistableSnapshot();
+
+      try {
+        localStorage.setItem(KYMI_BACKUP_STORAGE_KEY, JSON.stringify(snapshot));
+        updateBackupTimeIndicator(snapshot.savedAt);
+      } catch (e) {}
+
+      const sendToServer = async () => {
         try {
           await fetch('/api/state', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(appState)
+            body: JSON.stringify(snapshot),
+            keepalive: true
           });
-        } catch (err) {
-          // Bỏ qua khi chạy ở chế độ file tĩnh offline / Canvas preview
+        } catch (err) {}
+      };
+
+      if (immediate) {
+        clearTimeout(dbSyncTimer);
+        sendToServer();
+      } else {
+        clearTimeout(dbSyncTimer);
+        dbSyncTimer = setTimeout(sendToServer, 200);
+      }
+    }
+
+    function syncStateToDatabase() {
+      persistSystemState(false);
+    }
+
+    function restoreFromLocalBackup() {
+      try {
+        const raw = localStorage.getItem(KYMI_BACKUP_STORAGE_KEY);
+        if (!raw) return false;
+        const saved = JSON.parse(raw);
+        if (saved && typeof saved === 'object') {
+          isHydratingFromDb = true;
+          Object.assign(appState, saved);
+          updateBackupTimeIndicator(saved.savedAt);
+          isHydratingFromDb = false;
+          return true;
         }
-      }, 300);
+      } catch (e) {}
+      return false;
     }
 
     async function hydrateStateFromDatabase() {
@@ -2853,19 +2941,30 @@
         if (!res.ok) return;
         const payload = await res.json();
         if (payload && payload.ok && payload.state) {
-          isHydratingFromDb = true;
-          Object.assign(appState, payload.state);
-          renderAll();
-          applyUserPermissionsToNav();
-          populateLoginGateSelect();
-          isHydratingFromDb = false;
+          let localSavedAt = 0;
+          try {
+            const localRaw = localStorage.getItem(KYMI_BACKUP_STORAGE_KEY);
+            if (localRaw) localSavedAt = JSON.parse(localRaw).savedAt || 0;
+          } catch (e) {}
+
+          if ((payload.state.savedAt || 0) >= localSavedAt) {
+            isHydratingFromDb = true;
+            Object.assign(appState, payload.state);
+            try {
+              localStorage.setItem(KYMI_BACKUP_STORAGE_KEY, JSON.stringify(payload.state));
+            } catch (e) {}
+            renderAll();
+            applyUserPermissionsToNav();
+            populateLoginGateSelect();
+            updateBackupTimeIndicator(payload.state.savedAt);
+            isHydratingFromDb = false;
+          } else {
+            persistSystemState(true);
+          }
         } else if (payload && payload.ok && payload.state === null) {
-          // Seed dữ liệu ban đầu lên database nếu DB đang trống
-          syncStateToDatabase();
+          persistSystemState(true);
         }
-      } catch (err) {
-        // Bỏ qua khi chạy offline không có server
-      }
+      } catch (err) {}
     }
 
     function renderAll() {
@@ -2932,7 +3031,14 @@
         if (saved === 'mobile' || saved === 'desktop') initialMode = saved;
       } catch (e) {}
       applyViewMode(initialMode);
+      restoreFromLocalBackup();
       renderAll();
+      applyUserPermissionsToNav();
+      hydrateStateFromDatabase();
+
+      window.addEventListener('beforeunload', () => {
+        persistSystemState(true);
+      });
 
       function handleToggleViewMode() {
         const nextMode = appState.viewMode === 'desktop' ? 'mobile' : 'desktop';
@@ -3014,8 +3120,9 @@
       });
 
       document.getElementById('btnHeaderLogout').addEventListener('click', () => {
+        persistSystemState(true);
         openLoginGate();
-        showToast('Bạn đã đăng xuất. Vui lòng đăng nhập lại để tiếp tục thao tác.');
+        showToast('Đã sao lưu toàn bộ dữ liệu trước khi đăng xuất!');
       });
 
       // Chuyển 5 tab chính
@@ -3402,21 +3509,66 @@
 
       document.getElementById('sysToggleUniform').addEventListener('change', (e) => {
         appState.systemConfig.requireUniformPhoto = e.target.checked;
+        persistSystemState(true);
         showToast(e.target.checked ? 'Đã BẬT bắt buộc chụp ảnh đồng phục khi đăng nhập.' : 'Đã TẮT bắt buộc chụp ảnh đồng phục.', 'info');
       });
       document.getElementById('sysToggleAiEval').addEventListener('change', (e) => {
         appState.systemConfig.enableAiEvaluation = e.target.checked;
+        persistSystemState(true);
         showToast(e.target.checked ? 'Đã BẬT công cụ AI đánh giá báo cáo.' : 'Đã TẮT công cụ AI đánh giá báo cáo.', 'info');
       });
       document.getElementById('sysToggleOcr').addEventListener('change', (e) => {
         appState.systemConfig.enableAutoOcr = e.target.checked;
+        persistSystemState(true);
         const chk = document.getElementById('chkAutoImportAfterScan');
         if (chk) chk.checked = e.target.checked;
         showToast(e.target.checked ? 'Đã BẬT tự động nhập kho AI OCR.' : 'Đã TẮT tự động nhập kho AI OCR.', 'info');
       });
       document.getElementById('sysToggleLeave').addEventListener('change', (e) => {
         appState.systemConfig.allowAppLeaveRequest = e.target.checked;
+        persistSystemState(true);
         showToast(e.target.checked ? 'Đã BẬT cho phép nhân viên xin nghỉ trên app.' : 'Đã TẮT tính năng xin nghỉ trên app.', 'info');
+      });
+
+      document.getElementById('btnDownloadBackupJson').addEventListener('click', () => {
+        const snapshot = buildPersistableSnapshot();
+        const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kymi-hotel-backup.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Đã tải xuống file sao lưu toàn bộ dữ liệu hệ thống (.json)!', 'success');
+      });
+
+      document.getElementById('inputRestoreBackupJson').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (!parsed || !parsed.staffAccounts || !parsed.rooms) {
+              showToast('File sao lưu không hợp lệ!', 'warning');
+              return;
+            }
+            isHydratingFromDb = true;
+            Object.assign(appState, parsed);
+            isHydratingFromDb = false;
+            persistSystemState(true);
+            renderAll();
+            applyUserPermissionsToNav();
+            populateLoginGateSelect();
+            showToast('Đã khôi phục toàn bộ dữ liệu từ file sao lưu thành công!', 'success');
+          } catch (err) {
+            showToast('Lỗi đọc file sao lưu JSON.', 'warning');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
       });
 
       document.getElementById('btnExportPayrollCsv').addEventListener('click', () => {
