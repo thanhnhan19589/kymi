@@ -357,49 +357,72 @@
         <button id="btnClosePermModal" type="button" class="w-8 h-8 rounded-lg bg-[#1f2530] text-slate-400 hover:text-white">✕</button>
       </div>
 
-      <form id="formStaffPermissions" class="space-y-2.5 text-xs sm:text-sm">
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#11151b] border border-[#2a3241] cursor-pointer">
-          <div>
-            <div class="font-bold text-white">📋 Phân hệ Công việc & AI</div>
-            <div class="text-[11px] text-slate-400">Xem checklist, gửi báo cáo ảnh, chấm AI</div>
+      <form id="formStaffPermissions" class="space-y-2.5 text-xs max-h-[65vh] overflow-y-auto pr-1">
+        <!-- 1. Công việc -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center justify-between cursor-pointer font-bold text-slate-900">
+            <span>📋 1. Phân hệ Công việc &amp; Bảo trì</span>
+            <input id="permChkTasks" type="checkbox" class="w-4 h-4 accent-[#b91c1c]" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-3 border-l-2 border-slate-300 text-[11px] text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_tasks_create" type="checkbox" class="accent-amber-600" /><span>Giao công việc mới</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_tasks_ai" type="checkbox" class="accent-amber-600" /><span>Dùng AI Inspector</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_tasks_maint" type="checkbox" class="accent-amber-600" /><span>Giao việc Chuyên Bảo trì</span></label>
           </div>
-          <input id="permChkTasks" type="checkbox" class="w-4 h-4 accent-amber-500" />
-        </label>
+        </div>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#11151b] border border-[#2a3241] cursor-pointer">
-          <div>
-            <div class="font-bold text-white">📅 Phân hệ Lịch ca & Chấm công</div>
-            <div class="text-[11px] text-slate-400">Xem và điều chỉnh lịch ca tuần/tháng</div>
+        <!-- 2. Lịch ca & Lương -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center justify-between cursor-pointer font-bold text-slate-900">
+            <span>📅 2. Phân hệ Lịch ca, Nghỉ phép &amp; Lương</span>
+            <input id="permChkSchedule" type="checkbox" class="w-4 h-4 accent-[#b91c1c]" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-3 border-l-2 border-slate-300 text-[11px] text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_sched_edit" type="checkbox" class="accent-amber-600" /><span>Xếp ca &amp; sửa giờ ca làm</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_sched_leave" type="checkbox" class="accent-amber-600" /><span>Duyệt đơn xin nghỉ</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_sched_payroll" type="checkbox" class="accent-amber-600" /><span>Xem &amp; chỉnh lương/thưởng</span></label>
           </div>
-          <input id="permChkSchedule" type="checkbox" class="w-4 h-4 accent-amber-500" />
-        </label>
+        </div>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#11151b] border border-[#2a3241] cursor-pointer">
-          <div>
-            <div class="font-bold text-white">🏨 Sơ đồ 40 Phòng & Bán phòng</div>
-            <div class="text-[11px] text-slate-400">Đặt phòng, nhận/trả phòng, thu tiền</div>
+        <!-- 3. Sơ đồ 40 Phòng -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center justify-between cursor-pointer font-bold text-slate-900">
+            <span>🏨 3. Phân hệ Quản lý 40 Phòng</span>
+            <input id="permChkRooms" type="checkbox" class="w-4 h-4 accent-[#b91c1c]" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-3 border-l-2 border-slate-300 text-[11px] text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_rooms_view" type="checkbox" class="accent-amber-600" /><span>Xem thông tin phòng</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_rooms_sell" type="checkbox" class="accent-amber-600" /><span>Đặt phòng / Bán / Checkout</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_rooms_manage" type="checkbox" class="accent-amber-600" /><span>Đổi giá / Thêm / Xóa phòng</span></label>
           </div>
-          <input id="permChkRooms" type="checkbox" class="w-4 h-4 accent-amber-500" />
-        </label>
+        </div>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#11151b] border border-[#2a3241] cursor-pointer">
-          <div>
-            <div class="font-bold text-white">📦 Quản lý Kho & AI OCR</div>
-            <div class="text-[11px] text-slate-400">Quét hoá đơn, xuất nhập tồn kho</div>
+        <!-- 4. Kho tổng -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center justify-between cursor-pointer font-bold text-slate-900">
+            <span>📦 4. Phân hệ Kho tổng &amp; AI OCR</span>
+            <input id="permChkInventory" type="checkbox" class="w-4 h-4 accent-[#b91c1c]" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-3 border-l-2 border-slate-300 text-[11px] text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_inv_inout" type="checkbox" class="accent-amber-600" /><span>Xuất / Nhập kho thủ công</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_inv_ocr" type="checkbox" class="accent-amber-600" /><span>Quét AI OCR hoá đơn</span></label>
           </div>
-          <input id="permChkInventory" type="checkbox" class="w-4 h-4 accent-amber-500" />
-        </label>
+        </div>
 
-        <label class="flex items-center justify-between p-3 rounded-xl bg-[#11151b] border border-[#2a3241] cursor-pointer">
-          <div>
-            <div class="font-bold text-white">👥 Quản lý Tài khoản & Phân quyền</div>
-            <div class="text-[11px] text-slate-400">Thêm nhân sự, đổi PIN, cấp quyền thao tác</div>
+        <!-- 5. Tài khoản & Nhật ký -->
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <label class="flex items-center justify-between cursor-pointer font-bold text-slate-900">
+            <span>👥 5. Phân hệ Tài khoản &amp; Nhật ký</span>
+            <input id="permChkAccounts" type="checkbox" class="w-4 h-4 accent-[#b91c1c]" />
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 pl-3 border-l-2 border-slate-300 text-[11px] text-slate-700">
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_acc_manage" type="checkbox" class="accent-amber-600" /><span>Sửa TT &amp; phân quyền NV</span></label>
+            <label class="flex items-center gap-1.5 cursor-pointer"><input id="subPerm_acc_journal" type="checkbox" class="accent-amber-600" /><span>Xem &amp; duyệt Nhật ký</span></label>
           </div>
-          <input id="permChkAccounts" type="checkbox" class="w-4 h-4 accent-amber-500" />
-        </label>
+        </div>
 
-        <div class="flex justify-end gap-2 pt-2 border-t border-[#283140]">
-          <button id="btnCancelPermModal" type="button" class="px-3.5 py-2 rounded-xl bg-[#1f2530] text-slate-300 text-xs font-semibold">Hủy</button>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200">
+          <button id="btnCancelPermModal" type="button" class="px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Hủy</button>
           <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">
             Lưu quyền hạn
           </button>
@@ -808,16 +831,15 @@
         </div>
       </div>
 
-      <!-- Chú thích các ca chuẩn của Khách sạn KYMI -->
-      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-400">
-        <div class="flex flex-wrap items-center gap-3">
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-sky-500/30 border border-sky-400"></span> <strong>Ca Sáng (S):</strong> 06:00 – 14:00</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-500/30 border border-amber-400"></span> <strong>Ca Chiều (C):</strong> 14:00 – 22:00</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-violet-500/30 border border-violet-400"></span> <strong>Ca Đêm (Đ):</strong> 22:00 – 06:00</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500/30 border border-emerald-400"></span> <strong>Hành chính (HC):</strong> 08:00 – 17:30</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-800 border border-slate-700"></span> <strong>OFF:</strong> Nghỉ phép/Tuần</span>
+      <!-- Chú thích các ca làm (Động) + Nút Quản lý/Chỉnh sửa thời gian/Thêm/Xóa ca -->
+      <div class="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-500">
+        <div id="dynamicShiftLegendBar" class="flex flex-wrap items-center gap-3"></div>
+        <div class="flex items-center gap-2">
+          <button id="btnOpenShiftDefsModal" type="button" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-xs transition">
+            ⚙️ Chỉnh giờ / Thêm / Xóa ca làm
+          </button>
+          <span class="hidden sm:inline">💡 Bấm vào ô để đổi ca</span>
         </div>
-        <span>💡 Bấm trực tiếp vào từng ô để đổi ca cho nhân viên</span>
       </div>
 
       <!-- Khung 1: Bảng Lịch Tuần -->
@@ -1322,6 +1344,38 @@
     <!-- PHÂN HỆ 5: TÀI KHOẢN (Quản lý tất cả tài khoản nhân viên khách sạn)     -->
     <!-- ======================================================================= -->
     <section id="sec-taikhoan" class="space-y-5 hidden">
+      <!-- Thẻ Hồ sơ Cá nhân, Chấm công ra ca & Tự đổi Tên / Mật khẩu (Dành cho mọi nhân viên) -->
+      <div id="personalAccountCard" class="kymi-card p-4 sm:p-5 space-y-4 border-sky-500/40">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+          <div>
+            <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">TÀI KHOẢN CÁ NHÂN</span>
+            <h3 class="text-base font-bold text-slate-900 mt-1">Chấm công ra ca &amp; Cập nhật thông tin cá nhân</h3>
+            <p id="personalCheckinSummary" class="text-xs text-slate-500 mt-0.5">Trạng thái hôm nay: Chưa chấm công</p>
+          </div>
+          <button id="btnPersonalClockOut" type="button" class="px-4 py-2.5 rounded-xl bg-[#b91c1c] hover:bg-red-800 text-white font-extrabold text-xs sm:text-sm shadow transition">
+            🚪 Bấm Chấm công ra ca
+          </button>
+        </div>
+
+        <form id="formPersonalProfileUpdate" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 text-xs items-end">
+          <div>
+            <label for="personalEditName" class="block text-slate-500 font-semibold mb-1">Tên hiển thị của bạn</label>
+            <input id="personalEditName" type="text" class="kymi-input w-full px-3 py-2 font-bold" required />
+          </div>
+          <div>
+            <label for="personalCurrentPin" class="block text-slate-500 font-semibold mb-1">Mật khẩu / PIN hiện tại</label>
+            <input id="personalCurrentPin" type="password" placeholder="Nhập PIN cũ (để trống nếu giữ nguyên)" class="kymi-input w-full px-3 py-2" />
+          </div>
+          <div>
+            <label for="personalNewPin" class="block text-slate-500 font-semibold mb-1">Mật khẩu / PIN mới</label>
+            <input id="personalNewPin" type="password" placeholder="Nhập PIN mới..." class="kymi-input w-full px-3 py-2" />
+          </div>
+          <button type="submit" class="py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm transition">
+            💾 Lưu tên &amp; mật khẩu
+          </button>
+        </form>
+      </div>
+
       <!-- Bảng Điều Khiển Toàn Quyền Chủ Khách Sạn (Chỉ hiển thị khi đăng nhập tài khoản Chủ khách sạn) -->
       <div id="ownerSystemControlPanel" class="kymi-card p-4 sm:p-5 space-y-4 border-amber-400/60 bg-gradient-to-br from-[#1b1914] to-[#171b22] hidden">
         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#2e323d] pb-3">
@@ -1780,6 +1834,34 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL QUẢN LÝ, CHỈNH GIỜ, THÊM & XÓA CA LÀM ==================== -->
+  <div id="modalShiftDefinitions" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-lg kymi-card p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-3">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">⚙️ Chỉnh sửa Thời gian, Thêm &amp; Xóa Ca làm</h3>
+          <p class="text-xs text-slate-500">Áp dụng trực tiếp lên Lịch Tuần và Sơ đồ Tháng</p>
+        </div>
+        <button id="btnCloseShiftDefsModal" type="button" class="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+
+      <div id="shiftDefsEditorList" class="space-y-2 max-h-60 overflow-y-auto pr-1 text-xs"></div>
+
+      <form id="formAddNewShiftDef" class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2 text-xs">
+        <div class="font-bold text-slate-800">+ Thêm ca làm mới</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          <input id="newShiftCodeInput" type="text" maxlength="5" placeholder="Mã ca (VD: CG)" class="kymi-input px-2.5 py-1.5 font-bold uppercase" required />
+          <input id="newShiftNameInput" type="text" placeholder="Tên ca (VD: Ca Gãy)" class="kymi-input px-2.5 py-1.5" required />
+          <input id="newShiftTimeInput" type="text" placeholder="Giờ (VD: 09:00 – 13:00)" class="kymi-input px-2.5 py-1.5" required />
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" class="px-3.5 py-1.5 rounded-lg bg-[#b91c1c] text-white font-bold">+ Thêm ca vào lịch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modalCreateTask" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="w-full max-w-md kymi-card p-5 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-[#283140] pb-3">
@@ -2014,7 +2096,13 @@
       return rooms;
     }
 
-    const SHIFT_CYCLE = ['S', 'C', 'Đ', 'HC', 'OFF'];
+    const DEFAULT_SHIFT_DEFINITIONS = [
+      { code: 'S', name: 'Ca Sáng', time: '06:00 – 14:00', color: 'sky' },
+      { code: 'C', name: 'Ca Chiều', time: '14:00 – 22:00', color: 'amber' },
+      { code: 'Đ', name: 'Ca Đêm', time: '22:00 – 06:00', color: 'violet' },
+      { code: 'HC', name: 'Hành chính', time: '08:00 – 17:30', color: 'emerald' },
+      { code: 'OFF', name: 'Nghỉ phép/Tuần', time: 'Nghỉ cả ngày', color: 'slate' }
+    ];
 
     const appState = {
       viewMode: 'desktop', // 'desktop' | 'mobile'
@@ -2035,6 +2123,7 @@
       loggedInUserId: 's0',
       editingAccountId: null,
       taskSubView: 'tasks',
+      shiftDefinitions: JSON.parse(JSON.stringify(DEFAULT_SHIFT_DEFINITIONS)),
       msgReadFilter: 'all', // 'all' | 'unread' | 'read'
       pendingCheckinUserId: null,
       maintenanceJobs: [
@@ -2480,13 +2569,14 @@
       const curUserTask = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
       const isBossOrManager = !curUserTask || curUserTask.role === 'Chủ khách sạn' || curUserTask.role === 'Quản lý KS';
       const newTaskBtn = document.getElementById('btnOpenNewTaskModal');
-      if (newTaskBtn) newTaskBtn.classList.toggle('hidden', !isBossOrManager);
+      if (newTaskBtn) newTaskBtn.classList.toggle('hidden', !(isBossOrManager || hasSubPerm(curUserTask, 'tasks_create')));
       const aiColEl = document.getElementById('aiInspectorColumn');
       const taskListColEl = document.getElementById('taskListContainer');
-      if (aiColEl) aiColEl.classList.toggle('hidden', !isBossOrManager);
+      const canUseAiPanel = isBossOrManager || hasSubPerm(curUserTask, 'tasks_ai');
+      if (aiColEl) aiColEl.classList.toggle('hidden', !canUseAiPanel);
       if (taskListColEl) {
-        taskListColEl.classList.toggle('lg:col-span-7', isBossOrManager);
-        taskListColEl.classList.toggle('lg:col-span-12', !isBossOrManager);
+        taskListColEl.classList.toggle('lg:col-span-7', canUseAiPanel);
+        taskListColEl.classList.toggle('lg:col-span-12', !canUseAiPanel);
       }
 
       // Phân quyền xem: Nhân viên chỉ thấy việc được giao cho mình; Chủ KS & Quản lý thấy tất cả
@@ -2766,7 +2856,8 @@
       if (pendBadge) pendBadge.textContent = `${pendingCount} chờ duyệt`;
 
       const curAccLP = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
-      const isBossLP = !curAccLP || curAccLP.role === 'Chủ khách sạn' || curAccLP.role === 'Quản lý KS';
+      const isBossLP = !curAccLP || curAccLP.role === 'Chủ khách sạn' || curAccLP.role === 'Quản lý KS' || hasSubPerm(curAccLP, 'sched_payroll');
+      const canApproveLeave = !curAccLP || curAccLP.role === 'Chủ khách sạn' || curAccLP.role === 'Quản lý KS' || hasSubPerm(curAccLP, 'sched_leave');
 
       // Nếu là nhân viên thường: khóa chọn nhân viên xin nghỉ về chính mình, ẩn form Thưởng/Phạt & Xuất lương tổng
       if (leaveSel && !isBossLP) {
@@ -2805,7 +2896,7 @@
                 ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-400 font-bold">✓ Đã duyệt & Lưu</span>'
                 : lv.status === 'rejected'
                 ? '<span class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-400 font-bold">✕ Từ chối</span>'
-                : isBossLP
+                : canApproveLeave
                 ? `<button type="button" data-lv-approve="${lv.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Duyệt</button>
                    <button type="button" data-lv-reject="${lv.id}" class="px-2.5 py-1 rounded-lg bg-[#1f2530] text-rose-300 font-semibold">Từ chối</button>`
                 : '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold">⏳ Chờ Quản lý duyệt</span>'
@@ -2903,7 +2994,45 @@
       syncStateToDatabase();
     }
 
+    function renderDynamicShiftLegend() {
+      const bar = document.getElementById('dynamicShiftLegendBar');
+      if (!bar) return;
+      const colorMap = {
+        sky: 'bg-sky-500/30 border-sky-400',
+        amber: 'bg-amber-500/30 border-amber-400',
+        violet: 'bg-violet-500/30 border-violet-400',
+        emerald: 'bg-emerald-500/30 border-emerald-400',
+        slate: 'bg-slate-300 border-slate-400'
+      };
+      bar.innerHTML = appState.shiftDefinitions.map(d => `
+        <span class="inline-flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded border ${colorMap[d.color] || colorMap.sky}"></span>
+          <strong>${d.name} (${d.code}):</strong> ${d.time}
+        </span>
+      `).join('');
+    }
+
+    function renderShiftDefsModalList() {
+      const listEl = document.getElementById('shiftDefsEditorList');
+      if (!listEl) return;
+      listEl.innerHTML = appState.shiftDefinitions.map((d, idx) => `
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 grid grid-cols-12 gap-2 items-center">
+          <div class="col-span-2 font-extrabold text-center py-1 rounded bg-white border border-slate-300 text-slate-900">${d.code}</div>
+          <div class="col-span-4">
+            <input type="text" data-shift-name="${idx}" value="${d.name}" class="kymi-input w-full px-2 py-1 text-xs font-semibold" />
+          </div>
+          <div class="col-span-5">
+            <input type="text" data-shift-time="${idx}" value="${d.time}" class="kymi-input w-full px-2 py-1 text-xs" />
+          </div>
+          <div class="col-span-1 text-right">
+            ${d.code !== 'OFF' ? `<button type="button" data-delete-shift="${idx}" class="text-rose-600 font-bold hover:underline">✕</button>` : ''}
+          </div>
+        </div>
+      `).join('');
+    }
+
     function renderScheduleModule() {
+      renderDynamicShiftLegend();
       const isWeek = appState.schedMode === 'week';
       const isMonth = appState.schedMode === 'month';
       const isAtt = appState.schedMode === 'attendance';
@@ -2926,8 +3055,11 @@
       const pubSchedBtn = document.getElementById('btnPublishSchedule');
       const addAttBtn = document.getElementById('btnAddAttendanceRecord');
       if (schedDeptSel) schedDeptSel.classList.toggle('hidden', !isBossSched);
-      if (autoArrBtn) autoArrBtn.classList.toggle('hidden', !isBossSched);
-      if (pubSchedBtn) pubSchedBtn.classList.toggle('hidden', !isBossSched);
+      const canEditSched = isBossSched || hasSubPerm(curAccSched, 'sched_edit');
+      const shiftDefsBtn = document.getElementById('btnOpenShiftDefsModal');
+      if (shiftDefsBtn) shiftDefsBtn.classList.toggle('hidden', !canEditSched);
+      if (autoArrBtn) autoArrBtn.classList.toggle('hidden', !canEditSched);
+      if (pubSchedBtn) pubSchedBtn.classList.toggle('hidden', !canEditSched);
       if (addAttBtn) addAttBtn.classList.toggle('hidden', !isBossSched);
 
       // Nhân viên thường CHỈ xem được lịch ca của chính mình
@@ -3053,7 +3185,7 @@
       const totalRoomsCnt = Math.max(1, appState.rooms.length);
       const occRate = Math.round(((occ + resv) / totalRoomsCnt) * 100);
       const curAccForRoom = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
-      const isOwnerRoom = curAccForRoom && curAccForRoom.role === 'Chủ khách sạn';
+      const isOwnerRoom = curAccForRoom && (curAccForRoom.role === 'Chủ khách sạn' || hasSubPerm(curAccForRoom, 'rooms_manage'));
       const addRoomBtn = document.getElementById('btnOwnerAddRoom');
       if (addRoomBtn) addRoomBtn.classList.toggle('hidden', !isOwnerRoom);
 
@@ -3138,6 +3270,18 @@
     // RENDER PHÂN HỆ 4: KHO KHÁCH SẠN & AI ĐỌC HOÁ ĐƠN (OCR)
     // =========================================================================
     function renderInventoryModule() {
+      const curAccInv = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const canManualInv = !curAccInv || curAccInv.role === 'Chủ khách sạn' || curAccInv.role === 'Quản lý KS' || hasSubPerm(curAccInv, 'inv_inout');
+      const canOcrInv = !curAccInv || curAccInv.role === 'Chủ khách sạn' || curAccInv.role === 'Quản lý KS' || hasSubPerm(curAccInv, 'inv_ocr');
+      const manualBtn = document.getElementById('btnOpenManualStockModal');
+      if (manualBtn) manualBtn.classList.toggle('hidden', !canManualInv);
+      const ocrCol = document.querySelector('#sec-kho .lg\\:col-span-5');
+      const stockCol = document.querySelector('#sec-kho .lg\\:col-span-7');
+      if (ocrCol) ocrCol.classList.toggle('hidden', !canOcrInv);
+      if (stockCol) {
+        stockCol.classList.toggle('lg:col-span-7', canOcrInv);
+        stockCol.classList.toggle('lg:col-span-12', !canOcrInv);
+      }
       let totalVal = 0;
       let lowStockCnt = 0;
 
@@ -3315,17 +3459,43 @@
     // RENDER PHÂN HỆ 5: TÀI KHOẢN NHÂN VIÊN KHÁCH SẠN
     // =========================================================================
     function ensureAccountPermissions(acc) {
-      if (acc.permissions) return acc.permissions;
-      if (acc.role === 'Chủ khách sạn' || acc.role === 'Quản lý KS') {
-        acc.permissions = { tasks: true, schedule: true, rooms: true, inventory: true, accounts: true };
-      } else if (acc.dept === 'Lễ tân') {
-        acc.permissions = { tasks: true, schedule: true, rooms: true, inventory: false, accounts: false };
-      } else if (acc.dept === 'Quản lý & Kho') {
-        acc.permissions = { tasks: true, schedule: true, rooms: false, inventory: true, accounts: false };
-      } else {
-        acc.permissions = { tasks: true, schedule: true, rooms: false, inventory: false, accounts: false };
+      const isBoss = acc.role === 'Chủ khách sạn' || acc.role === 'Quản lý KS';
+      if (!acc.permissions) {
+        if (isBoss) {
+          acc.permissions = { tasks: true, schedule: true, rooms: true, inventory: true, accounts: true };
+        } else if (acc.dept === 'Lễ tân') {
+          acc.permissions = { tasks: true, schedule: true, rooms: true, inventory: false, accounts: true };
+        } else if (acc.dept === 'Quản lý & Kho') {
+          acc.permissions = { tasks: true, schedule: true, rooms: false, inventory: true, accounts: true };
+        } else {
+          acc.permissions = { tasks: true, schedule: true, rooms: false, inventory: false, accounts: true };
+        }
+      }
+      if (!acc.subPermissions) {
+        acc.subPermissions = {
+          tasks_create: isBoss,
+          tasks_ai: isBoss,
+          tasks_maint: isBoss,
+          sched_edit: isBoss,
+          sched_leave: isBoss,
+          sched_payroll: isBoss,
+          rooms_view: isBoss || acc.dept === 'Lễ tân',
+          rooms_sell: isBoss || acc.dept === 'Lễ tân',
+          rooms_manage: acc.role === 'Chủ khách sạn',
+          inv_inout: isBoss || acc.dept === 'Quản lý & Kho',
+          inv_ocr: isBoss || acc.dept === 'Quản lý & Kho',
+          acc_manage: isBoss,
+          acc_journal: isBoss
+        };
       }
       return acc.permissions;
+    }
+
+    function hasSubPerm(acc, key) {
+      if (!acc) return false;
+      ensureAccountPermissions(acc);
+      if (acc.role === 'Chủ khách sạn') return true;
+      return Boolean(acc.subPermissions && acc.subPermissions[key]);
     }
 
     function getPermBadgesHtml(acc) {
@@ -3386,7 +3556,7 @@
       const ownerPanel = document.getElementById('ownerSystemControlPanel');
       const currentAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
       const isOwner = currentAcc && currentAcc.role === 'Chủ khách sạn';
-      const isManager = !currentAcc || isOwner || currentAcc.role === 'Quản lý KS' || ensureAccountPermissions(currentAcc).accounts;
+      const isManager = !currentAcc || isOwner || currentAcc.role === 'Quản lý KS' || hasSubPerm(currentAcc, 'acc_journal');
       if (journalCard) {
         journalCard.classList.toggle('hidden', !isManager);
       }
@@ -3473,11 +3643,44 @@
       }).join('');
     }
 
+
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function renderPersonalAccountCard() {
+      const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      if (!curAcc) return;
+      const nameInp = document.getElementById('personalEditName');
+      if (nameInp && document.activeElement !== nameInp) nameInp.value = curAcc.name;
+
+      const summaryEl = document.getElementById('personalCheckinSummary');
+      const clockOutBtn = document.getElementById('btnPersonalClockOut');
+      const todayKey = getTodayDateKey();
+      const checkedInToday = curAcc.checkedInDate === todayKey;
+
+      if (summaryEl) {
+        if (curAcc.checkedOutDate === todayKey && curAcc.checkedOutTime) {
+          summaryEl.innerHTML = `Hôm nay: Đã chấm vào lúc <strong class="text-emerald-700">${curAcc.checkedInTime || '--:--'}</strong> · <strong class="text-rose-700">Đã chấm công ra lúc ${curAcc.checkedOutTime}</strong>`;
+        } else if (checkedInToday) {
+          summaryEl.innerHTML = `Hôm nay: <strong class="text-emerald-700">✓ Đã chấm công vào &amp; gửi ảnh lúc ${curAcc.checkedInTime || '--:--'}</strong> (Đang trong ca)`;
+        } else {
+          summaryEl.innerHTML = 'Hôm nay: <span class="text-amber-700 font-semibold">Chưa ghi nhận chấm công vào ca</span>';
+        }
+      }
+      if (clockOutBtn) {
+        const alreadyOut = curAcc.checkedOutDate === todayKey;
+        clockOutBtn.textContent = alreadyOut ? `✓ Đã chấm ra (${curAcc.checkedOutTime})` : '🚪 Bấm Chấm công ra ca';
+      }
+    }
+
     function renderAccountsModule() {
+      renderPersonalAccountCard();
       renderUniformLogs();
       const q = (document.getElementById('accountSearchInput')?.value || '').trim().toLowerCase();
       const curAccView = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
-      const isBossAcc = !curAccView || curAccView.role === 'Chủ khách sạn' || curAccView.role === 'Quản lý KS';
+      const isBossAcc = !curAccView || curAccView.role === 'Chủ khách sạn' || hasSubPerm(curAccView, 'acc_manage');
       const addAccBtn = document.getElementById('btnOpenAddAccountModal');
       if (addAccBtn) addAccBtn.classList.toggle('hidden', !isBossAcc);
       const baseAccountsList = isBossAcc ? appState.staffAccounts : appState.staffAccounts.filter(a => a.id === curAccView.id);
@@ -3574,6 +3777,7 @@
       return {
         savedAt: Date.now(),
         systemConfig: appState.systemConfig,
+        shiftDefinitions: appState.shiftDefinitions,
         staffAccounts: appState.staffAccounts,
         tasks: appState.tasks,
         attendanceRecords: appState.attendanceRecords,
@@ -3919,7 +4123,7 @@
       const curAccMaint = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
       const isBossMaint = !curAccMaint || curAccMaint.role === 'Chủ khách sạn' || curAccMaint.role === 'Quản lý KS';
       const maintForm = document.getElementById('formAddMaintenance');
-      if (maintForm && maintForm.parentElement) maintForm.parentElement.classList.toggle('hidden', !isBossMaint);
+      if (maintForm && maintForm.parentElement) maintForm.parentElement.classList.toggle('hidden', !(isBossMaint || hasSubPerm(curAccMaint, 'tasks_maint')));
       const baseMaintList = isBossMaint
         ? appState.maintenanceJobs
         : appState.maintenanceJobs.filter(j => j.staff.toLowerCase() === curAccMaint.name.toLowerCase());
@@ -4305,7 +4509,10 @@
         appState.checkinUniformPhotoUrl = null;
         document.getElementById('loginGateOverlay').classList.add('hidden');
 
-        if (!appState.systemConfig.requireUniformPhoto) {
+        const todayKey = getTodayDateKey();
+        const alreadyCheckedInToday = acc.checkedInDate === todayKey;
+
+        if (!appState.systemConfig.requireUniformPhoto || alreadyCheckedInToday) {
           appState.loggedInUserId = acc.id;
           saveAuthSession(acc.id);
           document.getElementById('currentUserBadgeName').textContent = acc.name;
@@ -4740,6 +4947,111 @@
         document.getElementById('modalImageLightbox').classList.add('hidden');
       });
 
+
+      // ---- CHẤM CÔNG RA CA & TỰ CẬP NHẬT TÊN / MẬT KHẨU TRONG TÀI KHOẢN CÁ NHÂN ----
+      document.getElementById('btnPersonalClockOut').addEventListener('click', () => {
+        const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+        if (!curAcc) return;
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const tStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        curAcc.checkedOutDate = getTodayDateKey();
+        curAcc.checkedOutTime = tStr;
+        pushManagerJournal('uniform', curAcc.name, curAcc.dept, `Chấm công ra ca lúc ${tStr}`, `Nhân sự ${curAcc.name} đã xác nhận kết thúc ca làm việc.`);
+        renderPersonalAccountCard();
+        renderUniformLogs();
+        persistSystemState(true);
+        showToast(`Đã ghi nhận Chấm công ra ca cho ${curAcc.name} lúc ${tStr}!`, 'success');
+      });
+
+      document.getElementById('formPersonalProfileUpdate').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+        if (!curAcc) return;
+        const newName = document.getElementById('personalEditName').value.trim();
+        const curPin = document.getElementById('personalCurrentPin').value.trim();
+        const newPin = document.getElementById('personalNewPin').value.trim();
+
+        if (!newName) return;
+        if (newPin) {
+          if (curPin !== curAcc.pin) {
+            showToast('Mật khẩu / PIN hiện tại không chính xác!', 'warning');
+            return;
+          }
+          if (newPin.length < 4) {
+            showToast('Mật khẩu / PIN mới phải có ít nhất 4 ký tự.', 'warning');
+            return;
+          }
+          curAcc.pin = newPin;
+        }
+        curAcc.name = newName;
+        document.getElementById('currentUserBadgeName').textContent = newName;
+        document.getElementById('personalCurrentPin').value = '';
+        document.getElementById('personalNewPin').value = '';
+        renderAll();
+        persistSystemState(true);
+        showToast('Đã cập nhật tên và mật khẩu cá nhân thành công!', 'success');
+      });
+
+      // ---- QUẢN LÝ, CHỈNH GIỜ, THÊM & XÓA CA LÀM ----
+      document.getElementById('btnOpenShiftDefsModal').addEventListener('click', () => {
+        renderShiftDefsModalList();
+        document.getElementById('modalShiftDefinitions').classList.remove('hidden');
+      });
+      document.getElementById('btnCloseShiftDefsModal').addEventListener('click', () => {
+        document.getElementById('modalShiftDefinitions').classList.add('hidden');
+        renderScheduleModule();
+      });
+      document.getElementById('shiftDefsEditorList').addEventListener('change', (e) => {
+        const nameIdx = e.target.getAttribute('data-shift-name');
+        const timeIdx = e.target.getAttribute('data-shift-time');
+        if (nameIdx !== null) {
+          appState.shiftDefinitions[parseInt(nameIdx, 10)].name = e.target.value.trim();
+          renderDynamicShiftLegend();
+          persistSystemState(true);
+          showToast('Đã cập nhật tên ca làm!', 'success');
+        } else if (timeIdx !== null) {
+          appState.shiftDefinitions[parseInt(timeIdx, 10)].time = e.target.value.trim();
+          renderDynamicShiftLegend();
+          persistSystemState(true);
+          showToast('Đã cập nhật thời gian ca làm!', 'success');
+        }
+      });
+      document.getElementById('shiftDefsEditorList').addEventListener('click', (e) => {
+        const delBtn = e.target.closest('[data-delete-shift]');
+        if (!delBtn) return;
+        const idx = parseInt(delBtn.getAttribute('data-delete-shift'), 10);
+        const removed = appState.shiftDefinitions.splice(idx, 1)[0];
+        if (removed) {
+          appState.staffAccounts.forEach(a => {
+            a.weekShifts = a.weekShifts.map(c => c === removed.code ? 'OFF' : c);
+          });
+        }
+        renderShiftDefsModalList();
+        renderScheduleModule();
+        persistSystemState(true);
+        showToast(`Đã xóa ca ${removed.name} (${removed.code}).`, 'warning');
+      });
+      document.getElementById('formAddNewShiftDef').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const code = document.getElementById('newShiftCodeInput').value.trim().toUpperCase();
+        const name = document.getElementById('newShiftNameInput').value.trim();
+        const time = document.getElementById('newShiftTimeInput').value.trim();
+        if (!code || !name || !time) return;
+        if (appState.shiftDefinitions.some(d => d.code === code)) {
+          showToast(`Mã ca ${code} đã tồn tại!`, 'warning');
+          return;
+        }
+        appState.shiftDefinitions.splice(appState.shiftDefinitions.length - 1, 0, {
+          code, name, time, color: 'emerald'
+        });
+        document.getElementById('formAddNewShiftDef').reset();
+        renderShiftDefsModalList();
+        renderScheduleModule();
+        persistSystemState(true);
+        showToast(`Đã thêm ca làm mới ${name} (${code}: ${time})!`, 'success');
+      });
+
       document.getElementById('btnBrandHome').addEventListener('click', () => switchMainTab('congviec'));
       document.getElementById('btnOpenLoginSwitch').addEventListener('click', () => switchMainTab('taikhoan'));
 
@@ -4957,15 +5269,16 @@
 
       function cycleStaffShift(staffId, dayIdx) {
         const cur = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
-        if (cur && cur.role !== 'Chủ khách sạn' && cur.role !== 'Quản lý KS') {
+        if (cur && cur.role !== 'Chủ khách sạn' && cur.role !== 'Quản lý KS' && !hasSubPerm(cur, 'sched_edit')) {
           showToast('Chỉ Chủ khách sạn hoặc Quản lý mới có quyền điều chỉnh ca làm.', 'warning');
           return;
         }
         const staff = appState.staffAccounts.find(s => s.id === staffId);
         if (!staff) return;
+        const codes = appState.shiftDefinitions.map(d => d.code);
         const current = staff.weekShifts[dayIdx];
-        const nextIdx = (SHIFT_CYCLE.indexOf(current) + 1) % SHIFT_CYCLE.length;
-        staff.weekShifts[dayIdx] = SHIFT_CYCLE[nextIdx];
+        const nextIdx = (codes.indexOf(current) + 1) % codes.length;
+        staff.weekShifts[dayIdx] = codes[nextIdx];
         renderScheduleModule();
       }
 
@@ -5341,7 +5654,14 @@
         document.getElementById('modalMinibarFee').value = room.guest?.minibar || 0;
 
         const curAccModal = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
-        const isOwnerModal = curAccModal && curAccModal.role === 'Chủ khách sạn';
+        const isOwnerModal = curAccModal && (curAccModal.role === 'Chủ khách sạn' || hasSubPerm(curAccModal, 'rooms_manage'));
+        const canSellRoom = !curAccModal || curAccModal.role === 'Chủ khách sạn' || curAccModal.role === 'Quản lý KS' || hasSubPerm(curAccModal, 'rooms_sell');
+        const roomSaveSubmitBtn = document.querySelector('#formRoomBooking button[type="submit"]');
+        const roomCheckoutBtn = document.getElementById('btnQuickCheckoutRoom');
+        const roomCleanBtn = document.getElementById('btnQuickCleanDone');
+        if (roomSaveSubmitBtn) roomSaveSubmitBtn.classList.toggle('hidden', !canSellRoom);
+        if (roomCheckoutBtn) roomCheckoutBtn.classList.toggle('hidden', !canSellRoom);
+        if (roomCleanBtn) roomCleanBtn.classList.toggle('hidden', !canSellRoom);
         const ownerBox = document.getElementById('ownerRoomEditBox');
         if (ownerBox) {
           ownerBox.classList.toggle('hidden', !isOwnerModal);
@@ -5925,6 +6245,8 @@ Danh mục kho hiện có: ${catalogHint}`;
           saveAuthSession(acc.id);
           const now = new Date();
           const pad = n => String(n).padStart(2, '0');
+          acc.checkedInDate = getTodayDateKey();
+          acc.checkedInTime = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
           appState.uniformLogs.unshift({
             name: acc.name,
             dept: acc.dept,
@@ -5963,6 +6285,22 @@ Danh mục kho hiện có: ${catalogHint}`;
           inventory: document.getElementById('permChkInventory').checked,
           accounts: document.getElementById('permChkAccounts').checked
         };
+        acc.subPermissions = {
+          tasks_create: document.getElementById('subPerm_tasks_create').checked,
+          tasks_ai: document.getElementById('subPerm_tasks_ai').checked,
+          tasks_maint: document.getElementById('subPerm_tasks_maint').checked,
+          sched_edit: document.getElementById('subPerm_sched_edit').checked,
+          sched_leave: document.getElementById('subPerm_sched_leave').checked,
+          sched_payroll: document.getElementById('subPerm_sched_payroll').checked,
+          rooms_view: document.getElementById('subPerm_rooms_view').checked,
+          rooms_sell: document.getElementById('subPerm_rooms_sell').checked,
+          rooms_manage: document.getElementById('subPerm_rooms_manage').checked,
+          inv_inout: document.getElementById('subPerm_inv_inout').checked,
+          inv_ocr: document.getElementById('subPerm_inv_ocr').checked,
+          acc_manage: document.getElementById('subPerm_acc_manage').checked,
+          acc_journal: document.getElementById('subPerm_acc_journal').checked
+        };
+        renderAll();
         document.getElementById('modalStaffPermissions').classList.add('hidden');
         applyUserPermissionsToNav();
         renderAccountsModule();
@@ -5999,6 +6337,20 @@ Danh mục kho hiện có: ${catalogHint}`;
             document.getElementById('permChkRooms').checked = p.rooms;
             document.getElementById('permChkInventory').checked = p.inventory;
             document.getElementById('permChkAccounts').checked = p.accounts;
+            const sp = acc.subPermissions || {};
+            document.getElementById('subPerm_tasks_create').checked = Boolean(sp.tasks_create);
+            document.getElementById('subPerm_tasks_ai').checked = Boolean(sp.tasks_ai);
+            document.getElementById('subPerm_tasks_maint').checked = Boolean(sp.tasks_maint);
+            document.getElementById('subPerm_sched_edit').checked = Boolean(sp.sched_edit);
+            document.getElementById('subPerm_sched_leave').checked = Boolean(sp.sched_leave);
+            document.getElementById('subPerm_sched_payroll').checked = Boolean(sp.sched_payroll);
+            document.getElementById('subPerm_rooms_view').checked = Boolean(sp.rooms_view);
+            document.getElementById('subPerm_rooms_sell').checked = Boolean(sp.rooms_sell);
+            document.getElementById('subPerm_rooms_manage').checked = Boolean(sp.rooms_manage);
+            document.getElementById('subPerm_inv_inout').checked = Boolean(sp.inv_inout);
+            document.getElementById('subPerm_inv_ocr').checked = Boolean(sp.inv_ocr);
+            document.getElementById('subPerm_acc_manage').checked = Boolean(sp.acc_manage);
+            document.getElementById('subPerm_acc_journal').checked = Boolean(sp.acc_journal);
             document.getElementById('modalStaffPermissions').classList.remove('hidden');
           }
           return;
