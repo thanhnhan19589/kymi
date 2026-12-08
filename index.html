@@ -119,6 +119,7 @@
       50% { transform: translateY(220px); opacity: 1; }
     }
     .scan-laser { animation: pulseScan 2s infinite ease-in-out; }
+    .cam-file-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
     /* Chế độ Mobile (430px) & Desktop (Màn hình rộng) */
     html, body {
@@ -301,10 +302,16 @@
       <div class="space-y-2">
         <div class="flex items-center justify-between">
           <label class="text-xs font-semibold text-slate-300">Ảnh đồng phục thực tế (Bắt buộc sau khi chấm công)</label>
-          <label for="inputUniformCheckinPhoto" class="text-xs font-bold text-amber-400 hover:underline cursor-pointer">
-            📷 Chụp / Chọn ảnh
-          </label>
-          <input id="inputUniformCheckinPhoto" type="file" accept="image/*" capture="user" class="hidden" />
+          <div class="flex items-center gap-1.5">
+            <label for="inputUniformCheckinPhoto" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-bold text-amber-700 cursor-pointer">
+              🖼️ Chọn ảnh
+            </label>
+            <label for="inputUniformCheckinCamera" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+              📷 Chụp ảnh
+            </label>
+          </div>
+          <input id="inputUniformCheckinPhoto" type="file" accept="image/*" class="cam-file-input" />
+          <input id="inputUniformCheckinCamera" type="file" accept="image/*" capture="user" class="cam-file-input" />
         </div>
 
         <div id="uniformPreviewBox" class="rounded-xl bg-[#11151b] border-2 border-dashed border-[#334155] h-48 flex flex-col items-center justify-center overflow-hidden p-3 text-center">
@@ -460,6 +467,20 @@
     </div>
   </div>
 
+
+  <!-- ==================== MODAL XEM PHÓNG TO ẢNH BÁO CÁO NHÂN VIÊN ==================== -->
+  <div id="modalImageLightbox" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="max-w-2xl w-full kymi-card p-3 space-y-2 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+        <span id="lightboxCaption" class="text-xs sm:text-sm font-bold text-slate-900">Ảnh báo cáo từ nhân viên</span>
+        <button id="btnCloseLightbox" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs">✕ Đóng</button>
+      </div>
+      <div class="bg-slate-900 rounded-lg overflow-hidden flex items-center justify-center max-h-[75vh]">
+        <img id="lightboxImgEl" src="" alt="Ảnh báo cáo" class="max-h-[75vh] w-auto object-contain" />
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Container -->
   <div id="toastBox" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
 
@@ -611,8 +632,8 @@
         <!-- Cột trái: Danh sách công việc & Checklist -->
         <div class="lg:col-span-7 space-y-3" id="taskListContainer"></div>
 
-        <!-- Cột phải: Khung Gửi Báo cáo Hình ảnh & AI Chấm điểm Tự động -->
-        <div class="lg:col-span-5 space-y-4">
+        <!-- Cột phải: Khung Gửi Báo cáo Hình ảnh & AI Chấm điểm Tự động (Chỉ Chủ KS & Quản lý) -->
+        <div id="aiInspectorColumn" class="lg:col-span-5 space-y-4">
           <div class="kymi-card p-5 space-y-4 sticky top-20 border-violet-500/40">
             <div class="flex items-center justify-between border-b border-[#283140] pb-3">
               <div>
@@ -633,10 +654,16 @@
             <div class="space-y-2">
               <div class="flex items-center justify-between">
                 <label class="text-xs font-semibold text-slate-300">1. Hình ảnh báo cáo thực tế tại phòng/khu vực</label>
-                <label for="inputTaskPhotoUpload" class="text-xs font-semibold text-amber-400 hover:underline cursor-pointer">
-                  + Tải ảnh từ thiết bị
-                </label>
-                <input id="inputTaskPhotoUpload" type="file" accept="image/*" class="hidden" />
+                <div class="flex items-center gap-2">
+                  <label for="inputTaskPhotoUpload" class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-300 text-xs font-semibold text-amber-700 hover:bg-amber-50 cursor-pointer">
+                    🖼️ Chọn ảnh
+                  </label>
+                  <label for="inputTaskPhotoCamera" class="px-2.5 py-1 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">
+                    📷 Chụp ảnh
+                  </label>
+                </div>
+                <input id="inputTaskPhotoUpload" type="file" accept="image/*" class="cam-file-input" />
+                <input id="inputTaskPhotoCamera" type="file" accept="image/*" capture="environment" class="cam-file-input" />
               </div>
 
               <!-- Các mẫu cảnh báo cáo nhanh để test AI -->
@@ -672,8 +699,8 @@
               <button id="btnRunAiEvaluation" type="button" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg transition flex items-center justify-center gap-2">
                 <span>✨ Chấm điểm & Đánh giá bằng AI</span>
               </button>
-              <button id="btnSubmitTaskReport" type="button" class="px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition">
-                Gửi báo cáo
+              <button id="btnSubmitTaskReport" type="button" class="px-4 py-3 rounded-xl bg-[#b91c1c] hover:bg-red-800 text-white font-extrabold text-xs sm:text-sm transition shadow">
+                📤 Báo Cáo
               </button>
             </div>
 
@@ -932,8 +959,12 @@
               <div class="p-3 rounded-xl bg-[#11151b] border border-[#2a3241] space-y-2">
                 <div class="flex items-center justify-between">
                   <span class="font-semibold text-slate-300">📷 Ảnh báo cáo / Minh chứng kèm theo</span>
-                  <label for="inputLeavePhotoFile" class="text-amber-400 font-bold hover:underline cursor-pointer">+ Tải ảnh lên</label>
-                  <input id="inputLeavePhotoFile" type="file" accept="image/*" class="hidden" />
+                  <div class="flex items-center gap-1.5">
+                    <label for="inputLeavePhotoFile" class="px-2 py-1 rounded bg-slate-100 border border-slate-300 text-amber-700 font-bold cursor-pointer">🖼️ Chọn ảnh</label>
+                    <label for="inputLeavePhotoCamera" class="px-2 py-1 rounded bg-sky-600 text-white font-bold cursor-pointer">📷 Chụp ảnh</label>
+                  </div>
+                  <input id="inputLeavePhotoFile" type="file" accept="image/*" class="cam-file-input" />
+                  <input id="inputLeavePhotoCamera" type="file" accept="image/*" capture="environment" class="cam-file-input" />
                 </div>
                 <div id="leavePhotoPreviewBox" class="h-24 rounded-lg bg-[#171b22] border border-dashed border-[#334155] flex items-center justify-center overflow-hidden text-slate-400">
                   <span>Chưa đính kèm ảnh (hoặc bấm nút Tạo ảnh mẫu bên dưới)</span>
@@ -1176,10 +1207,16 @@
                 </div>
                 <h3 class="text-base font-bold text-white mt-1">Tự động đọc & nhập hoá đơn bằng hình ảnh</h3>
               </div>
-              <label for="inputOcrInvoiceFile" class="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs font-extrabold cursor-pointer shadow transition flex items-center gap-1.5">
-                <span>📷 Tải / Chụp ảnh hoá đơn</span>
-              </label>
-              <input id="inputOcrInvoiceFile" type="file" accept="image/*" class="hidden" />
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label for="inputOcrInvoiceFile" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 border border-slate-300 text-slate-800 text-xs font-bold cursor-pointer transition">
+                  🖼️ Chọn ảnh
+                </label>
+                <label for="inputOcrInvoiceCamera" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold cursor-pointer shadow transition">
+                  📷 Chụp ảnh
+                </label>
+              </div>
+              <input id="inputOcrInvoiceFile" type="file" accept="image/*" class="cam-file-input" />
+              <input id="inputOcrInvoiceCamera" type="file" accept="image/*" capture="environment" class="cam-file-input" />
             </div>
 
             <!-- Vùng Kéo-Thả hoặc Chọn Ảnh từ máy / Dán ảnh Ctrl+V -->
@@ -2408,13 +2445,16 @@
     // RENDER PHÂN HỆ 1: CÔNG VIỆC & AI ĐÁNH GIÁ CHẤT LƯỢNG
     // =========================================================================
     function renderTaskModule() {
-      const totalTasks = appState.tasks.length;
+      const curAccKpi = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossKpi = !curAccKpi || curAccKpi.role === 'Chủ khách sạn' || curAccKpi.role === 'Quản lý KS';
+      const kpiTasks = isBossKpi ? appState.tasks : appState.tasks.filter(t => t.assignee.toLowerCase() === curAccKpi.name.toLowerCase());
+      const totalTasks = kpiTasks.length;
       let totalChecks = 0;
       let doneChecks = 0;
       let scoredCount = 0;
       let scoreSum = 0;
 
-      appState.tasks.forEach(t => {
+      kpiTasks.forEach(t => {
         t.checklist.forEach(c => {
           totalChecks++;
           if (c.done) doneChecks++;
@@ -2426,7 +2466,7 @@
       });
 
       const pct = totalChecks > 0 ? Math.round((doneChecks / totalChecks) * 100) : 0;
-      const completedTasks = appState.tasks.filter(t => t.checklist.every(c => c.done)).length;
+      const completedTasks = kpiTasks.filter(t => t.checklist.every(c => c.done)).length;
       const avgAi = scoredCount > 0 ? (scoreSum / scoredCount).toFixed(1) : '--';
 
       document.getElementById('taskKpiTotal').textContent = totalTasks;
@@ -2437,8 +2477,25 @@
       document.getElementById('taskKpiAiAvg').textContent = avgAi;
       document.getElementById('headerTaskProgress').textContent = `${pct}%`;
 
+      const curUserTask = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossOrManager = !curUserTask || curUserTask.role === 'Chủ khách sạn' || curUserTask.role === 'Quản lý KS';
+      const newTaskBtn = document.getElementById('btnOpenNewTaskModal');
+      if (newTaskBtn) newTaskBtn.classList.toggle('hidden', !isBossOrManager);
+      const aiColEl = document.getElementById('aiInspectorColumn');
+      const taskListColEl = document.getElementById('taskListContainer');
+      if (aiColEl) aiColEl.classList.toggle('hidden', !isBossOrManager);
+      if (taskListColEl) {
+        taskListColEl.classList.toggle('lg:col-span-7', isBossOrManager);
+        taskListColEl.classList.toggle('lg:col-span-12', !isBossOrManager);
+      }
+
+      // Phân quyền xem: Nhân viên chỉ thấy việc được giao cho mình; Chủ KS & Quản lý thấy tất cả
+      const visibleTasksForUser = isBossOrManager
+        ? appState.tasks
+        : appState.tasks.filter(t => t.assignee.toLowerCase() === curUserTask.name.toLowerCase());
+
       // Lọc danh sách công việc
-      const filtered = appState.tasks.filter(t => {
+      const filtered = visibleTasksForUser.filter(t => {
         if (appState.taskDeptFilter !== 'all' && t.dept !== appState.taskDeptFilter) return false;
         const isDone = t.checklist.every(c => c.done);
         if (appState.taskStatusFilter === 'completed' && !isDone) return false;
@@ -2448,6 +2505,11 @@
       });
 
       const listEl = document.getElementById('taskListContainer');
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="kymi-card p-6 text-center text-xs text-slate-500">Hiện chưa có công việc nào được giao cho tài khoản của bạn.</div>';
+        renderAiInspectorPanel();
+        return;
+      }
       listEl.innerHTML = filtered.map(task => {
         const doneCnt = task.checklist.filter(c => c.done).length;
         const totalCnt = task.checklist.length;
@@ -2509,6 +2571,24 @@
               <span class="font-bold">AI:</span>
               <span>${task.aiComment}</span>
             </div>
+
+            <!-- Thanh gửi ảnh từ thư viện / chụp camera & Nút chốt Báo Cáo gửi Quản lý / Chủ KS -->
+            <div class="pt-2 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <label class="px-2.5 py-1.5 rounded-lg bg-slate-100 border border-slate-300 text-[11px] font-bold text-amber-800 hover:bg-amber-50 cursor-pointer">
+                  🖼️ Gửi ảnh
+                  <input type="file" accept="image/*" data-card-photo="${task.id}" class="cam-file-input" />
+                </label>
+                <label class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-bold cursor-pointer">
+                  📷 Chụp ảnh
+                  <input type="file" accept="image/*" capture="environment" data-card-photo="${task.id}" class="cam-file-input" />
+                </label>
+                ${task.reportPhotoUrl ? `<button type="button" data-zoom-photo="${task.reportPhotoUrl}" data-zoom-title="Ảnh báo cáo: ${task.title}" class="px-2 py-1 rounded-lg bg-emerald-50 border border-emerald-300 text-[11px] font-bold text-emerald-700">🖼️ Xem ảnh đã gửi</button>` : ''}
+              </div>
+              <button type="button" data-finalize-task-report="${task.id}" class="px-3.5 py-1.5 rounded-lg font-extrabold text-xs transition ${task.reported ? 'bg-emerald-600 text-white' : 'bg-[#b91c1c] hover:bg-red-800 text-white shadow-sm'}">
+                ${task.reported ? '✓ Đã Báo Cáo (' + (task.reportedAt || 'Xong') + ')' : '📤 Báo Cáo'}
+              </button>
+            </div>
           </div>
         `;
       }).join('');
@@ -2527,7 +2607,10 @@
       const previewEl = document.getElementById('aiPhotoPreviewCanvas');
       const preset = appState.selectedPhotoPreset;
 
-      if (appState.customUploadedPhotoDataUrl) {
+      const activePhotoUrl = task.reportPhotoUrl || appState.customUploadedPhotoDataUrl;
+      if (activePhotoUrl) {
+        previewEl.innerHTML = `<img src="${activePhotoUrl}" alt="Ảnh báo cáo" class="w-full h-full object-cover" />`;
+      } else if (false) {
         previewEl.innerHTML = `<img src="${appState.customUploadedPhotoDataUrl}" alt="Ảnh báo cáo" class="w-full h-full object-cover" />`;
       } else {
         // Vẽ minh họa SVG trực quan của phòng khách sạn kèm các khung nhận diện AI Vision (Bounding boxes)
@@ -2682,9 +2765,30 @@
       const pendBadge = document.getElementById('leavePendingBadge');
       if (pendBadge) pendBadge.textContent = `${pendingCount} chờ duyệt`;
 
+      const curAccLP = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossLP = !curAccLP || curAccLP.role === 'Chủ khách sạn' || curAccLP.role === 'Quản lý KS';
+
+      // Nếu là nhân viên thường: khóa chọn nhân viên xin nghỉ về chính mình, ẩn form Thưởng/Phạt & Xuất lương tổng
+      if (leaveSel && !isBossLP) {
+        leaveSel.value = curAccLP.id;
+        leaveSel.disabled = true;
+      } else if (leaveSel) {
+        leaveSel.disabled = false;
+      }
+      const bpFormEl = document.getElementById('formAddBonusPenalty');
+      const expPayBtn = document.getElementById('btnExportPayrollCsv');
+      if (bpFormEl && bpFormEl.parentElement) bpFormEl.parentElement.classList.toggle('hidden', !isBossLP);
+      if (expPayBtn) expPayBtn.classList.toggle('hidden', !isBossLP);
+
+      const visibleLeaveReqs = isBossLP
+        ? appState.leaveRequests
+        : appState.leaveRequests.filter(l => l.staffId === curAccLP.id || l.staffName.toLowerCase() === curAccLP.name.toLowerCase());
+
+      if (pendBadge) pendBadge.textContent = `${visibleLeaveReqs.filter(l => l.status === 'pending').length} chờ duyệt`;
+
       const lvListEl = document.getElementById('leaveRequestsListEl');
       if (lvListEl) {
-        lvListEl.innerHTML = appState.leaveRequests.map(lv => `
+        lvListEl.innerHTML = visibleLeaveReqs.map(lv => `
           <div class="py-3 flex flex-wrap items-start justify-between gap-3">
             <div class="space-y-1 flex-1 min-w-[200px]">
               <div class="flex flex-wrap items-center gap-2">
@@ -2701,8 +2805,10 @@
                 ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-950 text-emerald-400 font-bold">✓ Đã duyệt & Lưu</span>'
                 : lv.status === 'rejected'
                 ? '<span class="px-2.5 py-1 rounded-lg bg-rose-950 text-rose-400 font-bold">✕ Từ chối</span>'
-                : `<button type="button" data-lv-approve="${lv.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Duyệt</button>
+                : isBossLP
+                ? `<button type="button" data-lv-approve="${lv.id}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold">Duyệt</button>
                    <button type="button" data-lv-reject="${lv.id}" class="px-2.5 py-1 rounded-lg bg-[#1f2530] text-rose-300 font-semibold">Từ chối</button>`
+                : '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 font-semibold">⏳ Chờ Quản lý duyệt</span>'
               }
             </div>
           </div>
@@ -2712,7 +2818,7 @@
       // Render Approved Leave Archive
       const archiveEl = document.getElementById('approvedLeavesArchiveEl');
       if (archiveEl) {
-        const approved = appState.leaveRequests.filter(l => l.status === 'approved');
+        const approved = visibleLeaveReqs.filter(l => l.status === 'approved');
         if (approved.length === 0) {
           archiveEl.innerHTML = '<div class="text-slate-400">Chưa có ngày nghỉ nào được duyệt.</div>';
         } else {
@@ -2733,7 +2839,8 @@
       const payrollBody = document.getElementById('payrollTableBody');
       if (!payrollBody) return;
 
-      payrollBody.innerHTML = appState.staffAccounts.map(acc => {
+      const payrollAccounts = isBossLP ? appState.staffAccounts : appState.staffAccounts.filter(a => a.id === curAccLP.id);
+      payrollBody.innerHTML = payrollAccounts.map(acc => {
         const stdDays = appState.systemConfig.standardWorkDays || 26;
         const curAcc = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
         const canEditSalary = !curAcc || curAcc.role === 'Chủ khách sạn' || curAcc.role === 'Quản lý KS';
@@ -2810,9 +2917,23 @@
       document.getElementById('schedPayrollContainer').classList.toggle('hidden', !isPayroll);
       renderLeaveAndPayrollModules();
 
-      const staffFiltered = appState.staffAccounts.filter(s =>
-        appState.schedDeptFilter === 'all' || s.dept === appState.schedDeptFilter
-      );
+      const curAccSched = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossSched = !curAccSched || curAccSched.role === 'Chủ khách sạn' || curAccSched.role === 'Quản lý KS';
+
+      // Ẩn các nút quản lý lịch ca đối với nhân viên thường
+      const schedDeptSel = document.getElementById('schedDeptFilter');
+      const autoArrBtn = document.getElementById('btnAutoArrangeShifts');
+      const pubSchedBtn = document.getElementById('btnPublishSchedule');
+      const addAttBtn = document.getElementById('btnAddAttendanceRecord');
+      if (schedDeptSel) schedDeptSel.classList.toggle('hidden', !isBossSched);
+      if (autoArrBtn) autoArrBtn.classList.toggle('hidden', !isBossSched);
+      if (pubSchedBtn) pubSchedBtn.classList.toggle('hidden', !isBossSched);
+      if (addAttBtn) addAttBtn.classList.toggle('hidden', !isBossSched);
+
+      // Nhân viên thường CHỈ xem được lịch ca của chính mình
+      const staffFiltered = isBossSched
+        ? appState.staffAccounts.filter(s => appState.schedDeptFilter === 'all' || s.dept === appState.schedDeptFilter)
+        : appState.staffAccounts.filter(s => s.id === curAccSched.id);
 
       // 1. Bảng Lịch Tuần
       const weekBody = document.getElementById('schedWeekTableBody');
@@ -2891,8 +3012,12 @@
       document.getElementById('attTotalLateCount').textContent = `${lateList.length} lượt (${lateMins} phút)`;
       document.getElementById('attTotalEarlyCount').textContent = `${earlyList.length} lượt (${earlyMins} phút)`;
 
+      const visibleAttRecords = isBossSched
+        ? appState.attendanceRecords
+        : appState.attendanceRecords.filter(r => r.staff.toLowerCase() === curAccSched.name.toLowerCase());
+
       const attBody = document.getElementById('attendanceReportTableBody');
-      attBody.innerHTML = appState.attendanceRecords.map(rec => `
+      attBody.innerHTML = visibleAttRecords.map(rec => `
         <tr class="hover:bg-[#1b212b]">
           <td class="p-3 font-medium text-white">${rec.date}</td>
           <td class="p-3 font-bold text-white">${rec.staff}</td>
@@ -3335,7 +3460,7 @@
                 ${r.aiScore ? `<span class="px-1.5 py-0.5 rounded bg-violet-500/20 text-violet-300 text-[10px] font-bold">🤖 AI: ${r.aiScore}/100</span>` : ''}
               </div>
               <div class="text-slate-400">${r.detail}</div>
-              ${r.photoUrl ? `<img src="${r.photoUrl}" alt="Ảnh báo cáo" class="mt-1.5 h-16 w-28 object-cover rounded-lg border border-[#2e3748]" />` : ''}
+              ${r.photoUrl ? `<button type="button" data-zoom-photo="${r.photoUrl}" data-zoom-title="${r.staff}: ${r.title}" class="mt-1.5 block text-left group"><img src="${r.photoUrl}" alt="Ảnh báo cáo" class="h-24 w-36 object-cover rounded-lg border border-slate-300 group-hover:border-red-600 transition shadow-sm" /><span class="text-[10px] text-sky-700 font-semibold group-hover:underline">🔍 Bấm để xem rõ ảnh báo cáo</span></button>` : ''}
             </div>
             <div class="shrink-0 pt-1">
               ${r.reviewed
@@ -3351,7 +3476,12 @@
     function renderAccountsModule() {
       renderUniformLogs();
       const q = (document.getElementById('accountSearchInput')?.value || '').trim().toLowerCase();
-      const filtered = appState.staffAccounts.filter(acc => {
+      const curAccView = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossAcc = !curAccView || curAccView.role === 'Chủ khách sạn' || curAccView.role === 'Quản lý KS';
+      const addAccBtn = document.getElementById('btnOpenAddAccountModal');
+      if (addAccBtn) addAccBtn.classList.toggle('hidden', !isBossAcc);
+      const baseAccountsList = isBossAcc ? appState.staffAccounts : appState.staffAccounts.filter(a => a.id === curAccView.id);
+      const filtered = baseAccountsList.filter(acc => {
         if (!q) return true;
         return (
           acc.name.toLowerCase().includes(q) ||
@@ -3504,6 +3634,68 @@
 
     function syncStateToDatabase() {
       persistSystemState(false);
+    }
+
+
+    // =========================================================================
+    // LƯU PHIÊN ĐĂNG NHẬP QUA F5 / THOÁT TRANG & TỰ ĐĂNG XUẤT SAU 3 PHÚT KHÔNG DÙNG
+    // =========================================================================
+    const KYMI_AUTH_SESSION_KEY = 'kymi_auth_session_v1';
+    const KYMI_IDLE_TIMEOUT_MS = 3 * 60 * 1000; // 3 phút
+    let lastActivityThrottleTs = 0;
+
+    function saveAuthSession(userId) {
+      try {
+        localStorage.setItem(KYMI_AUTH_SESSION_KEY, JSON.stringify({
+          userId,
+          lastActiveAt: Date.now()
+        }));
+      } catch (e) {}
+    }
+
+    function clearAuthSession() {
+      try {
+        localStorage.removeItem(KYMI_AUTH_SESSION_KEY);
+      } catch (e) {}
+    }
+
+    function touchAuthActivity() {
+      const now = Date.now();
+      if (now - lastActivityThrottleTs < 3000) return;
+      lastActivityThrottleTs = now;
+      const loginOpen = !document.getElementById('loginGateOverlay').classList.contains('hidden');
+      const uniformOpen = !document.getElementById('modalUniformCheckin').classList.contains('hidden');
+      if (loginOpen || uniformOpen) return;
+      if (appState.loggedInUserId) {
+        saveAuthSession(appState.loggedInUserId);
+      }
+    }
+
+    function restoreAuthSessionIfValid() {
+      try {
+        const raw = localStorage.getItem(KYMI_AUTH_SESSION_KEY);
+        if (!raw) return false;
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.userId || !sess.lastActiveAt) return false;
+        if (Date.now() - sess.lastActiveAt >= KYMI_IDLE_TIMEOUT_MS) {
+          clearAuthSession();
+          return false;
+        }
+        const acc = appState.staffAccounts.find(a => a.id === sess.userId && a.active);
+        if (!acc) {
+          clearAuthSession();
+          return false;
+        }
+        appState.loggedInUserId = acc.id;
+        document.getElementById('currentUserBadgeName').textContent = acc.name;
+        document.getElementById('currentUserBadgeRole').textContent = `(${acc.role})`;
+        document.getElementById('loginGateOverlay').classList.add('hidden');
+        document.getElementById('modalUniformCheckin').classList.add('hidden');
+        saveAuthSession(acc.id);
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function restoreFromLocalBackup() {
@@ -3724,7 +3916,14 @@
       const tbody = document.getElementById('maintenanceTableBody');
       const badge = document.getElementById('maintTotalBadge');
       if (!tbody) return;
-      const sorted = [...appState.maintenanceJobs].sort((a, b) => (a.priority || 3) - (b.priority || 3));
+      const curAccMaint = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+      const isBossMaint = !curAccMaint || curAccMaint.role === 'Chủ khách sạn' || curAccMaint.role === 'Quản lý KS';
+      const maintForm = document.getElementById('formAddMaintenance');
+      if (maintForm && maintForm.parentElement) maintForm.parentElement.classList.toggle('hidden', !isBossMaint);
+      const baseMaintList = isBossMaint
+        ? appState.maintenanceJobs
+        : appState.maintenanceJobs.filter(j => j.staff.toLowerCase() === curAccMaint.name.toLowerCase());
+      const sorted = [...baseMaintList].sort((a, b) => (a.priority || 3) - (b.priority || 3));
       if (badge) badge.textContent = `${sorted.length} lượt bảo trì`;
 
       const prioMap = {
@@ -4022,9 +4221,39 @@
       applyViewMode(initialMode);
       loadAiConfig();
       restoreFromLocalBackup();
+      const hasValidSession = restoreAuthSessionIfValid();
       renderAll();
       applyUserPermissionsToNav();
+      if (hasValidSession) {
+        const cur = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+        if (cur) {
+          const p = ensureAccountPermissions(cur);
+          const firstTab = p.tasks ? 'congviec' : p.schedule ? 'lichca' : p.rooms ? 'sodophong' : p.inventory ? 'kho' : 'taikhoan';
+          switchMainTab(firstTab);
+        }
+      }
       hydrateStateFromDatabase();
+
+      ['click', 'keydown', 'touchstart', 'input', 'scroll'].forEach(evt => {
+        window.addEventListener(evt, touchAuthActivity, { passive: true });
+      });
+
+      setInterval(() => {
+        const loginOpen = !document.getElementById('loginGateOverlay').classList.contains('hidden');
+        const uniformOpen = !document.getElementById('modalUniformCheckin').classList.contains('hidden');
+        if (loginOpen || uniformOpen) return;
+        try {
+          const raw = localStorage.getItem(KYMI_AUTH_SESSION_KEY);
+          if (!raw) return;
+          const sess = JSON.parse(raw);
+          if (sess && sess.lastActiveAt && (Date.now() - sess.lastActiveAt >= KYMI_IDLE_TIMEOUT_MS)) {
+            clearAuthSession();
+            persistSystemState(true);
+            openLoginGate();
+            showToast('Phiên đăng nhập đã tự thoát sau 3 phút không sử dụng.', 'warning');
+          }
+        } catch (e) {}
+      }, 5000);
 
       window.addEventListener('beforeunload', () => {
         persistSystemState(true);
@@ -4078,6 +4307,7 @@
 
         if (!appState.systemConfig.requireUniformPhoto) {
           appState.loggedInUserId = acc.id;
+          saveAuthSession(acc.id);
           document.getElementById('currentUserBadgeName').textContent = acc.name;
           document.getElementById('currentUserBadgeRole').textContent = `(${acc.role})`;
           applyUserPermissionsToNav();
@@ -4101,6 +4331,7 @@
       });
 
       document.getElementById('btnHeaderLogout').addEventListener('click', () => {
+        clearAuthSession();
         persistSystemState(true);
         openLoginGate();
         showToast('Đã sao lưu toàn bộ dữ liệu trước khi đăng xuất!');
@@ -4466,6 +4697,49 @@
         showToast('Đã xóa tài liệu.');
       });
 
+
+      // ---- GỬI ẢNH / CHỤP ẢNH TRỰC TIẾP TRÊN THẺ CÔNG VIỆC & CHỐT BÁO CÁO + XEM ẢNH PHÓNG TO ----
+      document.getElementById('taskListContainer').addEventListener('change', async (e) => {
+        const taskId = e.target.getAttribute('data-card-photo');
+        if (!taskId) return;
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const compressedUrl = await compressImageFileToDataUrl(file);
+        const t = appState.tasks.find(x => x.id === taskId);
+        if (t) {
+          t.reportPhotoUrl = compressedUrl;
+          appState.selectedTaskId = t.id;
+          appState.customUploadedPhotoDataUrl = compressedUrl;
+          persistSystemState(true);
+          renderTaskModule();
+          showToast(`Đã chụp/lưu ảnh vào báo cáo "${t.title}". Bấm "📤 Báo Cáo" để chốt gửi!`, 'success');
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('taskListContainer').addEventListener('click', (e) => {
+        const finBtn = e.target.closest('[data-finalize-task-report]');
+        if (finBtn) {
+          const task = appState.tasks.find(x => x.id === finBtn.getAttribute('data-finalize-task-report'));
+          if (task) finalizeAndSendTaskReport(task);
+        }
+      });
+
+      document.addEventListener('click', (e) => {
+        const zoomBtn = e.target.closest('[data-zoom-photo]');
+        if (zoomBtn) {
+          const url = zoomBtn.getAttribute('data-zoom-photo');
+          const title = zoomBtn.getAttribute('data-zoom-title') || 'Ảnh báo cáo từ nhân viên';
+          document.getElementById('lightboxImgEl').src = url;
+          document.getElementById('lightboxCaption').textContent = title;
+          document.getElementById('modalImageLightbox').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnCloseLightbox').addEventListener('click', () => {
+        document.getElementById('modalImageLightbox').classList.add('hidden');
+      });
+
       document.getElementById('btnBrandHome').addEventListener('click', () => switchMainTab('congviec'));
       document.getElementById('btnOpenLoginSwitch').addEventListener('click', () => switchMainTab('taikhoan'));
 
@@ -4522,6 +4796,37 @@
         });
       });
 
+      function finalizeAndSendTaskReport(task) {
+        if (!task) return;
+        const now = new Date();
+        const pad = n => String(n).padStart(2, '0');
+        const tStr = `${pad(now.getHours())}:${pad(now.getMinutes())}`;
+        task.reported = true;
+        task.reportedAt = tStr;
+        const doneItems = task.checklist.filter(c => c.done).map(c => c.text);
+        const totalCnt = task.checklist.length;
+        const photoToSave = task.reportPhotoUrl || appState.customUploadedPhotoDataUrl || svgElementToDataUrl(document.querySelector('#aiPhotoPreviewCanvas svg'));
+        task.reportPhotoUrl = photoToSave;
+        const detailText = `Hoàn thành ${doneItems.length}/${totalCnt} checklist (${doneItems.join(', ') || 'Chưa tick mục nào'}). ${task.aiScore ? 'Điểm AI: ' + task.aiScore + '/100.' : ''} ${task.aiComment || ''}`;
+        pushManagerJournal('task', task.assignee, task.dept, `Báo cáo công việc: ${task.title}`, detailText, photoToSave, task.aiScore);
+        renderTaskModule();
+        renderUniformLogs();
+        showToast(`Đã chốt Báo Cáo "${task.title}" và gửi cho Quản lý / Chủ khách sạn!`, 'success');
+      }
+
+      async function handleTaskPhotoFile(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const compressedUrl = await compressImageFileToDataUrl(file);
+        appState.customUploadedPhotoDataUrl = compressedUrl;
+        const curTask = appState.tasks.find(t => t.id === appState.selectedTaskId);
+        if (curTask) curTask.reportPhotoUrl = compressedUrl;
+        persistSystemState(true);
+        renderTaskModule();
+        showToast('Đã lưu ảnh chụp vào báo cáo công việc!', 'success');
+        e.target.value = '';
+      }
+      document.getElementById('inputTaskPhotoCamera').addEventListener('change', handleTaskPhotoFile);
       document.getElementById('inputTaskPhotoUpload').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -4585,15 +4890,7 @@
       document.getElementById('btnSubmitTaskReport').addEventListener('click', () => {
         const task = appState.tasks.find(t => t.id === appState.selectedTaskId);
         if (!task) return;
-        task.checklist.forEach(c => { c.done = true; });
-        if (task.aiScore === null) {
-          task.aiScore = 95;
-          task.aiBadge = 'Xuất sắc (95/100)';
-        }
-        pushManagerJournal('task', task.assignee, task.dept, `Gửi báo cáo ảnh: ${task.title}`, `Điểm AI: ${task.aiScore}/100 · ${task.aiComment}`);
-        renderTaskModule();
-        renderUniformLogs();
-        showToast(`Đã gửi báo cáo hình ảnh và hoàn thành 100% checklist cho ${task.assignee}!`, 'success');
+        finalizeAndSendTaskReport(task);
       });
 
       // Modal Giao việc mới
@@ -4659,6 +4956,11 @@
       });
 
       function cycleStaffShift(staffId, dayIdx) {
+        const cur = appState.staffAccounts.find(a => a.id === appState.loggedInUserId);
+        if (cur && cur.role !== 'Chủ khách sạn' && cur.role !== 'Quản lý KS') {
+          showToast('Chỉ Chủ khách sạn hoặc Quản lý mới có quyền điều chỉnh ca làm.', 'warning');
+          return;
+        }
         const staff = appState.staffAccounts.find(s => s.id === staffId);
         if (!staff) return;
         const current = staff.weekShifts[dayIdx];
@@ -4709,6 +5011,15 @@
       });
 
       // ---- SỰ KIỆN XIN NGHỈ PHÉP, ẢNH BÁO CÁO AI & TÍNH LƯƠNG THƯỞNG PHẠT ----
+      document.getElementById('inputLeavePhotoCamera').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const compressedUrl = await compressImageFileToDataUrl(file);
+        appState.leavePhotoDataUrl = compressedUrl;
+        document.getElementById('leavePhotoPreviewBox').innerHTML =
+          `<img src="${compressedUrl}" alt="Minh chứng" class="h-full w-auto object-contain" />`;
+        e.target.value = '';
+      });
       document.getElementById('inputLeavePhotoFile').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -5275,6 +5586,12 @@
         });
       });
 
+      document.getElementById('inputOcrInvoiceCamera').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        processUploadedInvoiceImage(file);
+        e.target.value = '';
+      });
       document.getElementById('inputOcrInvoiceFile').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -5547,6 +5864,13 @@ Danh mục kho hiện có: ${catalogHint}`;
         document.getElementById('uniformCheckinError').classList.add('hidden');
       }
 
+      document.getElementById('inputUniformCheckinCamera').addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const compressedUrl = await compressImageFileToDataUrl(file);
+        setUniformPhotoPreview(compressedUrl);
+        e.target.value = '';
+      });
       document.getElementById('inputUniformCheckinPhoto').addEventListener('change', (e) => {
         const file = e.target.files && e.target.files[0];
         if (!file) return;
@@ -5598,6 +5922,7 @@ Danh mục kho hiện có: ${catalogHint}`;
         const acc = appState.staffAccounts.find(a => a.id === appState.pendingCheckinUserId);
         if (acc) {
           appState.loggedInUserId = acc.id;
+          saveAuthSession(acc.id);
           const now = new Date();
           const pad = n => String(n).padStart(2, '0');
           appState.uniformLogs.unshift({
